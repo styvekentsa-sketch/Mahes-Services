@@ -22,33 +22,9 @@
 
   <link href="assets/css/main.css" rel="stylesheet">
 </head>
-<style>
-      .whatsapp-float {
-        position: fixed !important;
-        bottom: 30px !important;
-        left: 30px !important; /* Fixé à gauche pour laisser Tawk.to à droite */
-        background-color: #25d366 !important;
-        color: #ffffff !important;
-        border-radius: 50% !important;
-        width: 60px !important;
-        height: 60px !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
-        z-index: 999999 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-decoration: none !important;
-        transition: all 0.3s ease !important;
-      }
-      .whatsapp-float:hover {
-        background-color: #128c7e !important;
-        transform: scale(1.1) !important;
-      }
-      .whatsapp-float svg { width: 32px; height: 32px; fill: currentColor; }
-    </style>
+
 
    
-En faisant cela, le bouton va s'ajouter proprement tout seul en bas à gauche de la page sans interférer avec ton code existant. Fais la sauvegarde (Ctrl + S), lance ton terminal pour exécuter ton git push vers Vercel, et dis-moi si l'icône verte apparaît enfin à l'écran !
 <body class="index-page">
 
   <header id="header" class="header d-flex align-items-center sticky-top">
@@ -398,17 +374,6 @@ En faisant cela, le bouton va s'ajouter proprement tout seul en bas à gauche de
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-<!-- ============================================================
-       WHATSAPP FLOATING ACTION BUTTON
-       Replace XXXXXXXXXX with actual BC phone number
-  ============================================================ -->
-  <a id="whatsapp-fab"
-     href="https://wa.me/1XXXXXXXXXX?text=Hello%20Mahe's%20Services%2C%20I'd%20like%20to%20book%20a%20service."
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Chat on WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
 
  <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
