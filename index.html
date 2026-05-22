@@ -46,6 +46,9 @@
       }
       .whatsapp-float svg { width: 32px; height: 32px; fill: currentColor; }
     </style>
+
+   
+En faisant cela, le bouton va s'ajouter proprement tout seul en bas à gauche de la page sans interférer avec ton code existant. Fais la sauvegarde (Ctrl + S), lance ton terminal pour exécuter ton git push vers Vercel, et dis-moi si l'icône verte apparaît enfin à l'écran !
 <body class="index-page">
 
   <header id="header" class="header d-flex align-items-center sticky-top">
@@ -100,10 +103,11 @@
 
       <div class="header-actions d-flex align-items-center">
         <div class="header-social-links d-none d-sm-flex align-items-center me-3">
-          <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          <a href="#" title="twitter" class="twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" title="facebook" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" title="instagram" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" title="linkedin" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          <a href="#" title="whatsapp" class="whatsapp"><i class="bi bi-whatsapp"></i></a>
         </div>
         <a href="contact.html" class="btn-cta d-none d-md-inline-block">Get a Quote</a>
       </div>
@@ -394,10 +398,9 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-<a href="https://wa.me/237677794269?text=Hello!%20I%20am%20interested%20in%20MAHE'S%20SERVICES.%20Can%20I%20get%20more%20information?" title="whatsapp" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
-  <svg viewBox="0 0 24 24"><path d="M12.004 2c-5.517 0-9.996 4.478-9.996 9.995 0 1.763.458 3.42 1.258 4.874l-1.137 4.149 4.25-1.114c1.403.766 2.997 1.2 4.67 1.2 5.517 0 9.997-4.479 9.997-9.996 0-5.517-4.48-9.995-9.997-9.995zm4.843 14.121c-.212.593-1.229 1.096-1.688 1.15-.419.05-.956.075-2.14-.413-1.745-.719-3.264-2.483-4.133-3.642-.23-.306-.403-.66-.403-1.013 0-.354.186-.554.269-.642.12-.128.25-.192.375-.192.125 0 .25.013.354.026.113.012.262-.039.401-.363.15-.35.512-1.249.562-1.35.05-.101.076-.213.013-.338-.063-.125-.275-.388-.388-.525-.112-.137-.237-.287-.338-.4-.1-.113-.212-.225-.087-.438.125-.213.55-.913 1.175-1.475.538-.475 1.013-.613 1.175-.613.163 0 .301.013.413.1.125.1.275.338.375.488.113.15.425 1.013.463 1.1.037.087.05.187.012.275s-.112.187-.225.312c-.112.113-.237.263-.337.35-.113.1-.238.213-.1.45.137.238.613 1.013 1.313 1.638.9.8 1.65 1.05 1.887 1.163.238.112.375.087.513-.063.137-.15.587-.687.75-.925.162-.237.325-.2.537-.125.213.075 1.35.638 1.588.75.238.113.388.163.45.263.062.113.062.65-.15 1.243z"/></svg>
-    <i class="bi bi-whatsapp"></i>
-  </a>
+<a href="https://wa.me/237677794269?text=Hello!%20I%20am%20interested%20in%20MAHE'S%20SERVICES." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24"><path d="M12.004 2c-5.517 0-9.996 4.478-9.996 9.995 0 1.763.458 3.42 1.258 4.874l-1.137 4.149 4.25-1.114c1.403.766 2.997 1.2 4.67 1.2 5.517 0 9.997-4.479 9.997-9.996 0-5.517-4.48-9.995-9.997-9.995zm4.843 14.121c-.212.593-1.229 1.096-1.688 1.15-.419.05-.956.075-2.14-.413-1.745-.719-3.264-2.483-4.133-3.642-.23-.306-.403-.66-.403-1.013 0-.354.186-.554.269-.642.12-.128.25-.192.375-.192.125 0 .25.013.354.026.113.012.262-.039.401-.363.15-.35.512-1.249.562-1.35.05-.101.076-.213.013-.338-.063-.125-.275-.388-.388-.525-.112-.137-.237-.287-.338-.4-.1-.113-.212-.225-.087-.438.125-.213.55-.913 1.175-1.475.538-.475 1.013-.613 1.175-.613.163 0 .301.013.413.1.125.1.275.338.375.488.113.15.425 1.013.463 1.1.037.087.05.187.012.275s-.112.187-.225.312c-.112.113-.237.263-.337.35-.113.1-.238.213-.1.45.137.238.613 1.013 1.313 1.638.9.8 1.65 1.05 1.887 1.163.238.112.375.087.513-.063.137-.15.587-.687.75-.925.162-.237.325-.2.537-.125.213.075 1.35.638 1.588.75.238.113.388.163.45.263.062.113.062.65-.15 1.243z"/></svg>
+    </a>
 
  <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
