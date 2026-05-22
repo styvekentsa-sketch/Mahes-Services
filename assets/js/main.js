@@ -122,13 +122,26 @@
   window.addEventListener("load", initSwiper);
 
 
+// Calculateur d'estimation Dynamique Interactif
+  const serviceType = document.querySelector('#serviceType');
+  const serviceVolume = document.querySelector('#serviceVolume');
+  const totalEstimate = document.querySelector('#totalEstimate');
 
+  function calculateEstimate() {
+    if (serviceType && serviceVolume && totalEstimate) {
+      const cost = parseFloat(serviceType.value) * parseInt(serviceVolume.value);
+      totalEstimate.textContent = `$${cost.toFixed(2)}`;
+    }
+  }
+
+  if (serviceType && serviceVolume) {
+    serviceType.addEventListener('change', calculateEstimate);
+    serviceVolume.addEventListener('input', calculateEstimate);
+  }
   
 
-})();
 
-
-// 6. Asynchronous Card Filtering Engine Matrix
+  // 6. Asynchronous Card Filtering Engine Matrix
 const filterButtons = document.querySelectorAll('.filter-btn');
 const credentialCards = document.querySelectorAll('.cert-card');
 
@@ -164,5 +177,10 @@ if (filterButtons.length > 0 && credentialCards.length > 0) {
         });
     });
 }
+
+})();
+
+
+
 
 
