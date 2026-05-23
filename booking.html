@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Bespoke Booking Hub - MAHE'S SERVICES</title>
+  <meta name="description" content="Premium professional services booking catalog tailored to your scale.">
+  <meta name="keywords" content="booking, general cleaning, car detailing, shoe cleaning, refurbishment, errands, rideshare">
+
+  <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    .dynamic-hero-transparent {
+      position: relative;
+      height: 35vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+    }
+
+    .glass-title-card {
+      background: rgba(255, 255, 255, 0.07) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 16px;
+      color: #ffffff;
+    }
+
+    /* Styles de la galerie d'albums de services */
+    .service-album-card {
+      background: rgba(26, 43, 72, 0.4) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-album-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--brand-gold, #C5A048) !important;
+      box-shadow: 0 12px 30px rgba(197, 160, 72, 0.15) !important;
+    }
+
+    .service-album-card.active-album {
+      border-color: var(--brand-gold, #C5A048) !important;
+      background: rgba(197, 160, 72, 0.15) !important;
+      box-shadow: 0 0 20px rgba(197, 160, 72, 0.25) !important;
+    }
+
+    .album-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--brand-gold, #C5A048);
+      margin: 0 auto 15px auto;
+      transition: 0.3s;
+    }
+
+    .service-album-card:hover .album-icon-wrapper {
+      background: var(--brand-gold, #C5A048);
+      color: #1A2B48;
+      transform: scale(1.1);
+    }
+
+    /* Panneau de réservation en Verre Dépoli */
+    .glass-booking-panel {
+      background: rgba(26, 43, 72, 0.75) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(197, 160, 72, 0.25) !important;
+      border-radius: 16px;
+      color: #ffffff !important;
+    }
+
+    .custom-input {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      padding: 12px 16px !important;
+      border-radius: 6px !important;
+      transition: 0.3s !important;
+    }
+
+    .custom-input:focus {
+      border-color: var(--brand-gold, #C5A048) !important;
+      box-shadow: 0 0 8px rgba(197, 160, 72, 0.3) !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .custom-input::placeholder {
+      color: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    .btn-submit-gold {
+      background: var(--brand-gold, #C5A048) !important;
+      color: #ffffff !important;
+      border: 1px solid transparent !important;
+      padding: 14px 40px !important;
+      font-weight: 600 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 1px !important;
+      border-radius: 4px !important;
+      transition: 0.3s !important;
+    }
+
+    .btn-submit-gold:hover {
+      background: transparent !important;
+      border-color: var(--brand-gold, #C5A048) !important;
+      color: var(--brand-gold, #C5A048) !important;
+      transform: translateY(-2px) !important;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+        <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
+        <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li class="dropdown"><a href="#bento-services"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="service-cleaning.html">General Cleaning</a></li>
+              <li><a href="service-car-detailing.html">Vehicle Cleaning & Detailing</a></li>
+              <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
+              <li><a href="service-refurbishment.html">Interior & Exterior Refurbishment</a></li>
+              <li><a href="service-errands.html">Grocery Shopping & Errands</a></li>
+              <li><a href="service-rideshare.html">Rideshare & Transportation</a></li>
+            </ul>
+          </li>
+          <li><a href="certification.html">Certifications</a></li>
+          <li><a href="coverage.html">Coverage Area</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      <div class="header-actions d-flex align-items-center">
+        <a href="booking.html" class="btn-cta d-none d-md-inline-block">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="dynamic-hero">
+      <div class="container text-center">
+        <div class="p-4 p-md-5 glass-title-card d-inline-block text-center shadow-lg" data-aos="zoom-in" style="max-width: 800px;">
+          <h1 class="m-0 fw-bold" style="font-family: 'Montserrat', sans-serif; font-size: 36px; color: #ffffff;">Bespoke Booking Center</h1>
+          <p class="m-0 text-white-50 small mt-2">Select a catalog album below to open your customized high-priority booking portal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking-hub" class="py-5" style="background: linear-gradient(rgba(26,43,72,0.9), rgba(11,18,38,0.98)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200') center/cover fixed;">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row g-3 mb-5">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="p-3 text-center service-album-card active-album" onclick="selectServiceAlbum('cleaning', 'General Cleaning Catalog', 120)">
+              <div class="album-icon-wrapper"><i class="bi bi-house-heart-fill"></i></div>
+              <h6 class="text-white small m-0 fw-bold">Cleaning</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('detailing', 'Vehicle Detailing Catalog', 85)">
+              <div class="album-icon-wrapper"><i class="bi bi-car-front-fill"></i></div>
+              <h6 class="text-white small m-0 fw-bold">Auto Spa</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('shoes', 'Professional Shoe Cleaning', 45)">
+              <div class="album-icon-wrapper"><i class="bi bi-layers-half"></i></div>
+              <h6 class="text-white small m-0 fw-bold">Shoe Care</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('refurbishment', 'Property Refurbishment', 250)">
+              <div class="album-icon-wrapper"><i class="bi bi-tools"></i></div>
+              <h6 class="text-white small m-0 fw-bold">Refurbish</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('errands', 'Grocery &amp; Errands Dispatch', 35)">
+              <div class="album-icon-wrapper"><i class="bi bi-cart4"></i></div>
+              <h6 class="text-white small m-0 fw-bold">Errands</h6>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('rideshare', 'Premium Transportation Hub', 65)">
+              <div class="album-icon-wrapper"><i class="bi bi-airplane-engines-fill"></i></div>
+              <h6 class="text-white small m-0 fw-bold">Rideshare</h6>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9">
+            <div class="p-4 p-md-5 glass-booking-panel shadow-lg">
+              
+              <div class="text-center mb-4">
+                <span class="badge text-white px-3 py-2 rounded mb-2" id="albumBadge" style="background-color: var(--brand-gold, #C5A048) !important; box-shadow: 0 0 10px rgba(197,160,72,0.4);">General Cleaning Catalog</span>
+                <h3 class="fw-bold text-white" id="bookingTitle">Book General Cleaning</h3>
+                <p class="text-white-50 small m-0">Fill out your execution details below. No structural limits applied.</p>
+              </div>
+
+              <form action="forms/contact.php" method="post" class="php-email-form">
+                <div class="row g-3">
+                  
+                  <input type="hidden" id="mailSubject" name="subject" value="[HUB RESERVATION] General Cleaning Catalog">
+                  <input type="hidden" id="baseServicePrice" value="120">
+
+                  <div class="col-md-12">
+                    <label class="form-label fw-bold text-gold small" id="dynamicLabel"><i class="bi bi-pencil-square me-2"></i>Bespoke Specifications / Requirements</label>
+                    <input type="text" name="bespoke_specification" class="form-control custom-input" id="dynamicPlaceholder" placeholder="e.g., 3 Bedrooms Apartment, Porsche 911 Model, Leather Sneakers..." required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <input type="text" name="name" class="form-control custom-input" placeholder="Your Full Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="email" name="email" class="form-control custom-input" placeholder="Your Email Address" required>
+                  </div>
+
+                  <div class="col-md-12">
+                    <textarea class="form-control custom-input" name="message" rows="4" placeholder="Indicate the execution address in BC, your preferred deployment date/time slots, or any asset parameters..." required></textarea>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="p-3 text-center rounded border" style="background: rgba(255, 255, 255, 0.04); border-color: rgba(255,255,255,0.1) !important;">
+                      <span class="small text-uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Base Valuation for Selected Catalog :</span>
+                      <h2 class="fw-bold m-0 mt-1" id="autoLivePrice" style="color: var(--brand-gold, #C5A048) !important; font-family:'Montserrat', sans-serif; font-size: 32px;">$120.00</h2>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12 text-center mt-3">
+                    <div class="loading mb-3" style="color:white; display:none;">Processing security routing...</div>
+                    <div class="error-message mb-3" style="background:rgba(220,53,69,0.2); color:#ff6b6b; padding:10px; border-radius:4px; display:none;"></div>
+                    <div class="sent-message mb-3" style="background:rgba(37,211,102,0.2); color:#25d366; padding:10px; border-radius:4px; display:none;">Your premium bespoke order has been successfully dispatched! Our team will contact you shortly.</div>
+                    <button type="submit" class="btn-submit-gold">Confirm &amp; Dispatch Booking</button>
+                  </div>
+
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Mahe's Services</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    function selectServiceAlbum(type, catalogName, basePrice) {
+      // 1. Gérer les classes actives sur l'album cliqué
+      document.querySelectorAll('.service-album-card').forEach(card => {
+        card.classList.remove('active-album');
+      });
+      event.currentTarget.classList.add('active-album');
+
+      // 2. Mettre à jour les labels, titres et badges du formulaire
+      document.getElementById('albumBadge').innerText = catalogName;
+      document.getElementById('bookingTitle').innerText = "Book " + catalogName.split(" Catalog")[0];
+      document.getElementById('autoLivePrice').innerText = "$" + basePrice.toFixed(2);
+      document.getElementById('mailSubject').value = `[HUB RESERVATION] — ${catalogName.toUpperCase()}`;
+
+      // 3. Adapter dynamiquement le placeholder pour guider le client sans le limiter
+      const specField = document.getElementById('dynamicPlaceholder');
+      if(type === 'cleaning') specField.placeholder = "e.g., 3 Bedrooms House, Deep Oven Care, Commercial Office...";
+      if(type === 'detailing') specField.placeholder = "e.g., Tesla Model Y, Full Exterior Buff, BMW Leather Treatment...";
+      if(type === 'shoes') specField.placeholder = "e.g., Nike Air Force 1 Suede, Balenciaga Triple S Deep Wash...";
+      if(type === 'refurbishment') specField.placeholder = "e.g., Kitchen Drywall Repair, Deck Pressure Washing...";
+      if(type === 'errands') specField.placeholder = "e.g., Costco Grocery Run, Premium Package Pickup Richmond...";
+      if(type === 'rideshare') specField.placeholder = "e.g., Vancouver International Airport (YVR) Pickup Logistics...";
+    }
+  </script>
+
+</body>
+</html>
