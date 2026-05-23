@@ -2976,3 +2976,44 @@ section,
   70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(197, 160, 72, 0); }
   100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 72, 0); }
 }
+
+
+
+/*--------------------------------------------------------------
+# En-tête Transparent Ultra-Premium
+--------------------------------------------------------------*/
+.header-transparent {
+  background: transparent !important; /* Supprime le fond blanc ou noir */
+  box-shadow: none !important; /* Enlève l'ombre portée pour une transparence pure */
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* S'assure qu'il reste bien au-dessus de la vidéo */
+  transition: all 0.3s ease;
+}
+
+/* On force les textes du menu à devenir blancs pour contraster sur le fond sombre arrière */
+.header-transparent .navmenu a, 
+.header-transparent .navmenu a:focus {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Effet au survol des liens du menu sur fond transparent */
+.header-transparent .navmenu a:hover, 
+.header-transparent .navmenu .active {
+  color: var(--brand-gold, #C5A048) !important;
+}
+
+/* Optionnel : Si tu as des icônes de réseaux sociaux dans le header, on les passe en blanc */
+.header-transparent .social-links a {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+
+
+
+
+
+
