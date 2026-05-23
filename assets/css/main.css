@@ -2589,3 +2589,372 @@ section,
   transform: scale(1.1);
   color: #fff;
 }
+
+
+/*--------------------------------------------------------------
+# Premium Dynamic Layout Tokens
+--------------------------------------------------------------*/
+.dynamic-hero {
+  position: relative;
+  height: 90vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05); /* Évite les lignes blanches de bord */
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26, 43, 72, 0.92) 0%, rgba(17, 24, 39, 0.85) 100%);
+  z-index: -1;
+}
+
+/* Animations d'entrée cinématiques */
+.hero-content {
+  text-align: center;
+  color: #ffffff;
+  padding: 0 20px;
+  max-width: 850px;
+}
+
+.reveal-tag {
+  color: var(--brand-gold, #C5A048);
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 20px;
+  animation: fadeInDown 1s ease-out forwards;
+}
+
+.reveal-title {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 54px;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 25px;
+  animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+  opacity: 0;
+}
+
+.reveal-desc {
+  font-family: var(--default-font);
+  font-size: 18px;
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+  opacity: 0;
+}
+
+.btn-scroll-down {
+  color: #ffffff;
+  font-size: 28px;
+  animation: bounceVertical 2s infinite;
+  display: inline-block;
+  transition: var(--transition);
+}
+.btn-scroll-down:hover { color: var(--brand-gold); }
+
+/*--------------------------------------------------------------
+# Counters / Stats Ribbon
+--------------------------------------------------------------*/
+.stats-showcase {
+  background: #fdfbf7;
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(197, 160, 72, 0.15);
+}
+
+.stats-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 10px 20px;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 5px;
+  position: relative;
+}
+
+.stat-label {
+  font-family: var(--default-font);
+  font-size: 13px;
+  color: var(--brand-gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/*--------------------------------------------------------------
+# Interactive Cards (Hover 3D and Zoom Effects)
+--------------------------------------------------------------*/
+.interactive-grid-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.section-title-wrapper {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title-wrapper h2 {
+  font-family: var(--heading-font);
+  color: var(--brand-navy);
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.accent-line {
+  width: 60px;
+  height: 3px;
+  background: var(--brand-gold);
+  margin: 0 auto;
+}
+
+.bento-dynamic-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+.dynamic-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(26, 43, 72, 0.05);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+}
+
+.card-image-wrapper {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card-category {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(26, 43, 72, 0.95);
+  color: var(--brand-gold);
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-gold);
+}
+
+.card-body {
+  padding: 35px;
+  position: relative;
+}
+
+.card-icon {
+  position: absolute;
+  top: -30px;
+  left: 35px;
+  width: 60px;
+  height: 60px;
+  background: var(--brand-navy);
+  color: var(--brand-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 15px rgba(26, 43, 72, 0.2);
+  border: 2px solid var(--brand-gold);
+  transition: transform 0.4s ease;
+}
+
+.dynamic-card h3 {
+  font-family: var(--heading-font);
+  color: var(--brand-navy);
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.dynamic-card p {
+  font-family: var(--default-font);
+  color: var(--default-color);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card-features li {
+  font-size: 14px;
+  color: var(--default-color);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.card-features li:last-child { border: none; }
+
+.card-features li i {
+  color: var(--brand-gold);
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+/* INTERACTION EFFETS HOVER COMPLET */
+.dynamic-card:hover {
+  transform: translateY(-12px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+
+.dynamic-card:hover .card-image-wrapper img {
+  transform: scale(1.08);
+}
+
+.dynamic-card:hover .card-icon {
+  transform: rotate(360deg) scale(1.1);
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+}
+
+.dynamic-card:hover h3 {
+  color: var(--brand-gold);
+}
+
+/*--------------------------------------------------------------
+# Cinematic CTA (Call to Action) With Pulse Button
+--------------------------------------------------------------*/
+.cinematic-cta {
+  position: relative;
+  padding: 100px 20px;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=1200') center/cover fixed;
+  overflow: hidden;
+}
+
+.cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(26, 43, 72, 0.95));
+  z-index: 1;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cinematic-cta h3 {
+  font-family: var(--heading-font);
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.cinematic-cta p {
+  color: #cbd5e1;
+  font-size: 16px;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.premium-pulse-btn {
+  display: inline-block;
+  background-color: var(--brand-gold);
+  color: #ffffff;
+  padding: 14px 35px;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: 0 0 0 0 rgba(197, 160, 72, 0.7);
+  animation: pulseButton 2s infinite;
+  transition: var(--transition);
+}
+
+.premium-pulse-btn:hover {
+  transform: translateY(-3px);
+  background: var(--brand-gold-light);
+}
+
+/*--------------------------------------------------------------
+# KEYFRAMES CORE ANIMATIONS
+--------------------------------------------------------------*/
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceVertical {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+@keyframes pulseButton {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 72, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(197, 160, 72, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 72, 0); }
+}
