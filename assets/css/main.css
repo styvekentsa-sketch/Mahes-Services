@@ -725,6 +725,11 @@ h6 {
 --------------------------------------------------------------*/
 #preloader {
   position: fixed;
+  /* Fallback for Safari iOS < 14.5 which doesn't support 'inset' */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 999999;
   overflow: hidden;
