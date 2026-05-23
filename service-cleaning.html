@@ -4,63 +4,172 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>General Cleaning Services - MAHE'S SERVICES</title>
-  </head>
+  <style>
+    /*--------------------------------------------------------------
+    # Custom Dynamic Architecture CSS
+    --------------------------------------------------------------*/
+    .hero-parallax {
+      position: relative;
+      background-image: linear-gradient(rgba(26, 43, 72, 0.85), rgba(26, 43, 72, 0.95)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200');
+      background-attachment: fixed; /* Effet Parallaxe immersif */
+      background-position: center;
+      background-size: cover;
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      padding: 60px 0;
+    }
+
+    .premium-card {
+      background: var(--surface-color, #ffffff);
+      border-radius: var(--radius-md, 12px);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      border: 1px solid rgba(26, 43, 72, 0.05);
+    }
+
+    .premium-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--brand-gold);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .premium-card:hover .card-img-wrapper img {
+      transform: scale(1.1); /* Zoom fluide sur l'image au survol */
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--brand-navy);
+      color: var(--brand-gold);
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 20px;
+      border: 1px solid var(--brand-gold);
+    }
+
+    .video-showcase {
+      background: #0f172a;
+      border-radius: var(--radius-lg, 20px);
+      padding: 50px;
+      margin-top: 60px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .video-showcase { grid-template-columns: 1fr; padding: 30px; }
+      .hero-parallax { background-attachment: scroll; /* Désactive parallaxe sur mobile pour fluidité */ }
+    }
+
+    .video-container {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      aspect-ratio: 16/9;
+    }
+
+    .video-container iframe, .video-container video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
 <body>
 
   <main class="main">
 
-    <section class="services-hero" style="background: linear-gradient(rgba(26, 43, 72, 0.9), rgba(26, 43, 72, 0.95)), url('assets/img/cleaning-bg.jpg') center/cover; padding: 80px 0; text-align: center; color: white;">
-      <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-        <span style="color: var(--brand-gold); text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 600; display: block; margin-bottom: 10px;">Premium Maintenance</span>
-        <h1 style="font-family: var(--heading-font); color: white; font-weight: 700; font-size: 42px; margin-bottom: 15px;">General Cleaning Solutions</h1>
-        <p style="color: #e5e7eb; max-width: 600px; margin: 0 auto; font-size: 16px; line-height: 1.6;">Spotless excellence for residential and commercial spaces. Crafted for demanding clients who value pristine environments.</p>
+    <section class="hero-parallax">
+      <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; color: white;">
+        <span style="color: var(--brand-gold); text-transform: uppercase; letter-spacing: 4px; font-size: 12px; font-weight: 700; display: block; margin-bottom: 15px;">Elite Property Maintenance</span>
+        <h1 style="font-family: var(--heading-font); color: white; font-weight: 700; font-size: 48px; margin-bottom: 20px; letter-spacing: -1px;">General Cleaning Solutions</h1>
+        <p style="color: #f3f4f6; max-width: 650px; margin: 0 auto; font-size: 18px; line-height: 1.7; font-weight: 300;">Experience architectural purity. Absolute cleanliness tailored for luxury residences and corporate headquarters across British Columbia.</p>
       </div>
     </section>
 
-    <section class="services-details" style="padding: 80px 0; background-color: var(--background-color);">
+    <section style="padding: 40px 0; background-color: var(--background-color);">
       <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+        <div class="bento-grid">
           
-          <div style="background: var(--surface-color); padding: 40px; border-radius: var(--radius-md); box-shadow: var(--shadow-card); border-left: 4px solid var(--brand-gold); transition: var(--transition);">
-            <div style="color: var(--brand-gold); font-size: 32px; margin-bottom: 15px;"><i class="bi bi-house-heart"></i></div>
-            <h3 style="font-family: var(--heading-font); color: var(--brand-navy); font-size: 22px; font-weight: 600; margin-bottom: 15px;">Residential Deep Cleaning</h3>
-            <p style="color: var(--default-color); line-height: 1.6; font-size: 14px; margin-bottom: 20px;">Comprehensive sanitation designed for high-end homes, apartments, and estates. We treat every corner with absolute care.</p>
-            <ul style="list-style: none; padding: 0; margin: 0; color: var(--default-color); font-size: 14px;">
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Kitchen & Bathroom Sterilization</li>
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Floor buffing & Premium carpet vacuuming</li>
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> High-dusting, baseboards & interior windows</li>
-            </ul>
+          <div class="premium-card">
+            <div class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1603712446979-9954bf43d197?q=80&w=600" alt="Residential Deep Cleaning">
+              <span class="card-badge">Estate Care</span>
+            </div>
+            <div style="padding: 30px;">
+              <h3 style="font-family: var(--heading-font); color: var(--brand-navy); font-size: 22px; font-weight: 600; margin-bottom: 15px;">Residential Deep Cleaning</h3>
+              <p style="color: var(--default-color); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">Surgical precision for luxury spaces. We handle delicate materials, fine surfaces, and high-end layouts with calculated expertise.</p>
+              <ul style="list-style: none; padding: 0; margin: 0; color: var(--default-color); font-size: 14px;">
+                <li style="padding: 6px 0;"><i class="bi bi-shield-check" style="color: var(--brand-gold); margin-right: 8px;"></i> Marble & Hardwood safe treatment</li>
+                <li style="padding: 6px 0;"><i class="bi bi-shield-check" style="color: var(--brand-gold); margin-right: 8px;"></i> HEPA-filter air dusting & sanitation</li>
+              </ul>
+            </div>
           </div>
 
-          <div style="background: var(--surface-color); padding: 40px; border-radius: var(--radius-md); box-shadow: var(--shadow-card); border-left: 4px solid var(--brand-gold); transition: var(--transition);">
-            <div style="color: var(--brand-gold); font-size: 32px; margin-bottom: 15px;"><i class="bi bi-building"></i></div>
-            <h3 style="font-family: var(--heading-font); color: var(--brand-navy); font-size: 22px; font-weight: 600; margin-bottom: 15px;">Commercial & Office Care</h3>
-            <p style="color: var(--default-color); line-height: 1.6; font-size: 14px; margin-bottom: 20px;">Maintain a sharp, professional workplace that reflects your corporate standards. Flexible hours to ensure zero business disruption.</p>
-            <ul style="list-style: none; padding: 0; margin: 0; color: var(--default-color); font-size: 14px;">
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Office desk & tech surface sanitization</li>
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Reception areas & meeting room polishing</li>
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Waste management & eco-friendly products</li>
-            </ul>
-          </div>
-
-          <div style="background: var(--surface-color); padding: 40px; border-radius: var(--radius-md); box-shadow: var(--shadow-card); border-left: 4px solid var(--brand-gold); transition: var(--transition);">
-            <div style="color: var(--brand-gold); font-size: 32px; margin-bottom: 15px;"><i class="bi bi-box-arrow-in-right"></i></div>
-            <h3 style="font-family: var(--heading-font); color: var(--brand-navy); font-size: 22px; font-weight: 600; margin-bottom: 15px;">Move-In / Move-Out Services</h3>
-            <p style="color: var(--default-color); line-height: 1.6; font-size: 14px; margin-bottom: 20px;">Transitioning into a new property or preparing for a lease return? We make the space look completely brand new.</p>
-            <ul style="list-style: none; padding: 0; margin: 0; color: var(--default-color); font-size: 14px;">
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Full interior cabinet and appliance detailing</li>
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Wall wash & scuff mark removal</li>
-              <li style="padding: 6px 0;"><i class="bi bi-check2" style="color: var(--brand-gold); margin-right: 8px;"></i> Post-construction dust eradication</li>
-            </ul>
+          <div class="premium-card">
+            <div class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600" alt="Corporate Office Care">
+              <span class="card-badge">Corporate</span>
+            </div>
+            <div style="padding: 30px;">
+              <h3 style="font-family: var(--heading-font); color: var(--brand-navy); font-size: 22px; font-weight: 600; margin-bottom: 15px;">Commercial & Office Care</h3>
+              <p style="color: var(--default-color); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">Reflect your strict business standards. Flawless maintenance designed around your operations for zero office downtime.</p>
+              <ul style="list-style: none; padding: 0; margin: 0; color: var(--default-color); font-size: 14px;">
+                <li style="padding: 6px 0;"><i class="bi bi-shield-check" style="color: var(--brand-gold); margin-right: 8px;"></i> Boardroom & technology desk cleaning</li>
+                <li style="padding: 6px 0;"><i class="bi bi-shield-check" style="color: var(--brand-gold); margin-right: 8px;"></i> High-traffic glass & surface polishing</li>
+              </ul>
+            </div>
           </div>
 
         </div>
 
-        <div style="margin-top: 60px; text-align: center; background: var(--brand-navy); padding: 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-hover);">
-          <h4 style="font-family: var(--heading-font); color: white; font-size: 24px; font-weight: 600; margin-bottom: 10px;">Ready for Immaculate Standards?</h4>
-          <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 25px; max-width: 500px; margin-left: auto; margin-right: auto;">Book a personalized session or request an immediate corporate estimate tailored to your square footage.</p>
-          <a href="contact.html" style="display: inline-block; background-color: var(--brand-gold); color: white; padding: 12px 30px; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; border-radius: var(--radius-sm); text-decoration: none; transition: var(--transition);">Get an Estimate</a>
+        <div class="video-showcase">
+          <div>
+            <span style="color: var(--brand-gold); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Cinematic Showcase</span>
+            <h2 style="font-family: var(--heading-font); font-size: 32px; font-weight: 700; margin: 10px 0 20px 0; color: white;">Watch Us In Action</h2>
+            <p style="color: #94a3b8; font-size: 15px; line-height: 1.7; margin-bottom: 15px;">Discover the rigorous protocols that make MAHE'S SERVICES the trusted choice for demanding individuals in Canada.</p>
+            <p style="color: #94a3b8; font-size: 15px; line-height: 1.7;">From specialized industrial tools to high-end eco-friendly compounds, we deploy cutting-edge methods to preserve and refresh your assets.</p>
+          </div>
+          
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Process Video" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div style="margin-top: 60px; text-align: center; background: linear-gradient(135deg, var(--brand-navy), #0f1c30); padding: 50px; border-radius: var(--radius-lg); box-shadow: var(--shadow-hover); border: 1px solid rgba(197,160,72,0.2);">
+          <h4 style="font-family: var(--heading-font); color: white; font-size: 26px; font-weight: 600; margin-bottom: 12px;">Require Custom Execution Standards?</h4>
+          <p style="color: #94a3b8; font-size: 15px; margin-bottom: 30px; max-width: 550px; margin-left: auto; margin-right: auto;">Connect directly with our logistics team to design a routine or deep maintenance manifest.</p>
+          <a href="contact.html" style="display: inline-block; background-color: var(--brand-gold); color: white; padding: 14px 35px; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: var(--radius-sm); text-decoration: none; transition: var(--transition); box-shadow: 0 4px 15px rgba(197,160,72,0.3);">Secure Your Appointment</a>
         </div>
 
       </div>
