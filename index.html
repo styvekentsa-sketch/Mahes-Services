@@ -4,15 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Mahe's Services - Professional Solutions</title>
+  <title>MAHE'S SERVICES - Premium Professional Multi-Hub</title>
   <meta name="description" content="Premium professional services tailored to your needs.">
   <meta name="keywords" content="services, professional, certification, coverage">
 
-  <!-- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><circle cx='256' cy='256' r='240' fill='%231A2B48' stroke='%23C5A048' stroke-width='12'/><text x='51%27 y='285' font-family='sans-serif' font-size='190' font-weight='900' fill='%23ffffff' text-anchor='middle'>M</text><text x='53%27 y='430' font-family='sans-serif' font-size='140' font-weight='400' fill='%23C5A048' text-anchor='middle'>S</text></svg>"> -->
-
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -21,20 +19,78 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <link href="assets/css/main.css" rel="stylesheet">
+  
+  <style>
+    /* Effet de Verre Dépoli - Glassmorphism Premium */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(16px) saturate(120%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      border-radius: var(--radius-md, 12px);
+    }
+    
+    .glass-card-dark {
+      background: rgba(26, 43, 72, 0.65) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(197, 160, 78, 0.2) !important;
+      color: #ffffff !important;
+    }
+
+    /* Bento Grid Hover Effects */
+    .bento-card {
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.3s !important;
+      overflow: hidden;
+      position: relative;
+    }
+    .bento-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-hover, 0 12px 40px rgba(26,43,72,0.15)) !important;
+      border-color: var(--brand-gold, #C5A048) !important;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 100%);
+      transform: skewX(-25deg);
+      transition: 0.75s;
+    }
+    .bento-card:hover::before {
+      left: 125%;
+    }
+
+    /* Swiper Content Glass Overlay Alignment */
+    .swiper-slide .content {
+      max-width: 700px;
+      padding: 40px !important;
+      border-radius: var(--radius-lg, 20px);
+      text-align: left;
+    }
+    
+    .img-zoom-wrapper {
+      overflow: hidden;
+      border-radius: var(--radius-sm, 6px);
+    }
+    .img-zoom-wrapper img {
+      transition: transform 0.5s ease;
+    }
+    .bento-card:hover .img-zoom-wrapper img {
+      transform: scale(1.1);
+    }
+  </style>
 </head>
 
-
-   
 <body class="index-page">
 
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-        
-
         <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
-
         <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
       </a>
 
@@ -43,14 +99,14 @@
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li class="dropdown"><a href="#bento-services"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-           <ul>
-  <li><a href="service-cleaning.html">General Cleaning</a></li>
-  <li><a href="service-car-detailing.html">Vehicle Cleaning &amp; Detailing</a></li>
-  <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
-  <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbishment</a></li>
-  <li><a href="service-errands.html">Grocery Shopping &amp; Errands</a></li>
-  <li><a href="service-rideshare.html">Rideshare &amp; Transportation</a></li>
-</ul>
+            <ul>
+              <li><a href="service-cleaning.html">General Cleaning</a></li>
+              <li><a href="service-car-detailing.html">Vehicle Cleaning &amp; Detailing</a></li>
+              <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
+              <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbishment</a></li>
+              <li><a href="service-errands.html">Grocery Shopping &amp; Errands</a></li>
+              <li><a href="service-rideshare.html">Rideshare &amp; Transportation</a></li>
+            </ul>
           </li>
           <li><a href="certification.html">Certifications</a></li>
           <li><a href="coverage.html">Coverage Area</a></li>
@@ -74,193 +130,245 @@
     </div>
   </header>
 
-</body>
-</html>
-
-
   <main class="main">
 
-    <section id="slider" class="slider section dark-background">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
+    <section id="slider" class="slider section dark-background p-0" style="height: 80vh;">
+      <div class="container-fluid h-100 p-0" data-aos="fade-in">
+        <div class="swiper init-swiper h-100">
 
           <script type="application/json" class="swiper-config">
             {
               "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "centeredSlides": true,
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "navigation": {
-                "nextEl": ".swiper-button-next",
-                "prevEl": ".swiper-button-prev"
-              }
+              "speed": 800,
+              "autoplay": { "delay": 6000, "disableOnInteraction": false },
+              "slidesPerView": 1,
+              "effect": "fade",
+              "pagination": { "el": ".swiper-pagination", "type": "bullets", "clickable": true },
+              "navigation": { "nextEl": ".swiper-button-next", "prevEl": ".swiper-button-prev" }
             }
           </script>
 
-          <div class="swiper-wrapper">
-            <div class="swiper-slide" style="background-image: linear-gradient(rgba(26,43,72,0.4), rgba(26,43,72,0.75)), url('assets/img/hero-cleaning.jpg');">
-              <div class="content">
-                <span class="video-banner-tag"><i class="bi bi-play-circle-fill me-2"></i>LIVE DEMO VIDEO</span>
-                <h2>Your Trusted Partner for Everyday Solutions!</h2>
-                <p>See exactly how our premium care convenience brings absolute pristine order to your houses and commercial buildings.</p>
-                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="btn-video-play glightbox"><i class="bi bi-play-fill"></i> Watch Live Demo</a>
+          <div class="swiper-wrapper h-100">
+            
+            <div class="swiper-slide d-flex align-items-center" style="background: linear-gradient(rgba(26,43,72,0.35), rgba(17,24,39,0.6)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600') center/cover; height: 100%;">
+              <div class="container">
+                <div class="content glass-panel glass-card-dark" data-aos="fade-right">
+                  <span class="video-banner-tag" style="color: var(--brand-gold, #C5A048); font-weight:600; letter-spacing:2px;"><i class="bi bi-stars me-2"></i>PREMIUM SANITATION</span>
+                  <h2 style="font-family: 'Montserrat', sans-serif; font-weight:700;">Immaculate Spaces. Structured Perfection.</h2>
+                  <p>Discover deep environmental hygiene tailored for executive corporate offices, architectural estates, and luxury residential backdrops.</p>
+                  <a href="service-cleaning.html" class="btn btn-outline-light px-4 py-2 mt-2" style="border-radius: var(--radius-sm); border-color: var(--brand-gold); color: white;"><i class="bi bi-arrow-right-circle me-2"></i>Explore Solutions</a>
+                </div>
               </div>
             </div>
 
-            <div class="swiper-slide" style="background-image: linear-gradient(rgba(26,43,72,0.4), rgba(26,43,72,0.75)), url('assets/img/hero-carwash.jpg');">
-              <div class="content">
-                <span class="video-banner-tag"><i class="bi bi-play-circle-fill me-2"></i>PROCESS SHOWCASE</span>
-                <h2>High-End Car Detailing &amp; Renewals</h2>
-                <p>Watch our step-by-step extraction and steam cleaning process that removes deep bacteria and restores factory shine to your car interiors.</p>
-                <a href="#car-detailing" class="btn-video-play"><i class="bi bi-play-fill"></i> View Detailing Process</a>
+            <div class="swiper-slide d-flex align-items-center" style="background: linear-gradient(rgba(26,43,72,0.35), rgba(17,24,39,0.6)), url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1600') center/cover; height: 100%;">
+              <div class="container">
+                <div class="content glass-panel glass-card-dark">
+                  <span class="video-banner-tag" style="color: var(--brand-gold, #C5A048); font-weight:600; letter-spacing:2px;"><i class="bi bi-ev-front me-2"></i>AUTOMOTIVE SPA</span>
+                  <h2 style="font-family: 'Montserrat', sans-serif; font-weight:700;">High-End Automotive Refurbishment &amp; Detail</h2>
+                  <p>Hydrophobic ceramic coatings, meticulous steam stain extraction, and paint correction formulas dedicated to high-value investment vehicles.</p>
+                  <a href="service-car-detailing.html" class="btn btn-outline-light px-4 py-2 mt-2" style="border-radius: var(--radius-sm); border-color: var(--brand-gold);"><i class="bi bi-shield-check me-2"></i>Book Auto Session</a>
+                </div>
               </div>
             </div>
+
+            <div class="swiper-slide d-flex align-items-center" style="background: linear-gradient(rgba(26,43,72,0.35), rgba(17,24,39,0.6)), url('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1600') center/cover; height: 100%;">
+              <div class="container">
+                <div class="content glass-panel glass-card-dark">
+                  <span class="video-banner-tag" style="color: var(--brand-gold, #C5A048); font-weight:600; letter-spacing:2px;"><i class="bi bi-gem me-2"></i>MATERIAL LAB</span>
+                  <h2 style="font-family: 'Montserrat', sans-serif; font-weight:700;">Professional Footwear Restoration &amp; Guard</h2>
+                  <p>Revive delicate suede, premium leather conditioning, and secure complete dynamic stain extraction for your corporate pairs and luxury sneakers.</p>
+                  <a href="service-shoes.html" class="btn btn-outline-light px-4 py-2 mt-2" style="border-radius: var(--radius-sm); border-color: var(--brand-gold);"><i class="bi bi-stars me-2"></i>View Footwear Treatment</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide d-flex align-items-center" style="background: linear-gradient(rgba(26,43,72,0.35), rgba(17,24,39,0.6)), url('https://images.unsplash.com/photo-1473186578172-c141e6798cf4?q=80&w=1600') center/cover; height: 100%;">
+              <div class="container">
+                <div class="content glass-panel glass-card-dark">
+                  <span class="video-banner-tag" style="color: var(--brand-gold, #C5A048); font-weight:600; letter-spacing:2px;"><i class="bi bi-clock-history me-2"></i>LIFESTYLE CONCIERGE</span>
+                  <h2 style="font-family: 'Montserrat', sans-serif; font-weight:700;">Personal Assistant Logistics &amp; Errand Runs</h2>
+                  <p>Reclaim your time assets. Vetted parcel dispatch, structured grocery provisioning, and confidential daily task support systems executed on schedule.</p>
+                  <a href="service-errands.html" class="btn btn-outline-light px-4 py-2 mt-2" style="border-radius: var(--radius-sm); border-color: var(--brand-gold);"><i class="bi bi-check2-all me-2"></i>Delegate Tasks</a>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next" style="color: var(--brand-gold);"></div>
+          <div class="swiper-button-prev" style="color: var(--brand-gold);"></div>
           <div class="swiper-pagination"></div>
         </div>
       </div>
     </section>
 
-    <section id="highlights-bar" class="py-4 light-background">
+    <section id="highlights-bar" class="py-5 light-background">
       <div class="container">
-        <div class="row text-center gy-3">
+        <div class="row text-center g-4">
           <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
-            <div class="p-3 bg-card rounded shadow-sm border-top border-3 border-navy">
-              <i class="bi bi-shield-check text-navy fs-2 mb-2 d-block"></i>
-              <h6 class="fw-bold mb-1">Professional &amp; Reliable</h6>
+            <div class="p-4 bg-card rounded shadow-sm border-top border-3" style="border-color: var(--brand-navy) !important; background:#ffffff;">
+              <i class="bi bi-shield-check fs-1 mb-2 d-block" style="color: var(--brand-navy);"></i>
+              <h6 class="fw-bold m-0" style="font-family:'Montserrat';">Licensed &amp; Vetted Care</h6>
             </div>
           </div>
           <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
-            <div class="p-3 bg-card rounded shadow-sm border-top border-3 border-gold">
-              <i class="bi bi-tags text-gold fs-2 mb-2 d-block"></i>
-              <h6 class="fw-bold mb-1">Affordable Pricing</h6>
+            <div class="p-4 bg-card rounded shadow-sm border-top border-3" style="border-color: var(--brand-gold) !important; background:#ffffff;">
+              <i class="bi bi-shield-shaded fs-1 mb-2 d-block" style="color: var(--brand-gold);"></i>
+              <h6 class="fw-bold m-0" style="font-family:'Montserrat';">Fully Bonded &amp; Insured</h6>
             </div>
           </div>
           <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
-            <div class="p-3 bg-card rounded shadow-sm border-top border-3 border-green">
-              <i class="bi bi-hand-thumbs-up text-green fs-2 mb-2 d-block"></i>
-              <h6 class="fw-bold mb-1">Satisfaction Guaranteed</h6>
+            <div class="p-4 bg-card rounded shadow-sm border-top border-3" style="border-color: #25d366 !important; background:#ffffff;">
+              <i class="bi bi-hand-thumbs-up fs-1 mb-2 d-block" style="color: #25d366;"></i>
+              <h6 class="fw-bold m-0" style="font-family:'Montserrat';">5-Star Elite Rating</h6>
             </div>
           </div>
           <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
-            <div class="p-3 bg-card rounded shadow-sm border-top border-3 border-navy">
-              <i class="bi bi-calendar-check text-navy fs-2 mb-2 d-block"></i>
-              <h6 class="fw-bold mb-1">Available 7 Days A Week</h6>
+            <div class="p-4 bg-card rounded shadow-sm border-top border-3" style="border-color: var(--brand-navy) !important; background:#ffffff;">
+              <i class="bi bi-calendar-check fs-1 mb-2 d-block" style="color: var(--brand-navy);"></i>
+              <h6 class="fw-bold m-0" style="font-family:'Montserrat';">Operational 7 Days</h6>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="bento-services" class="section">
+    <section id="bento-services" class="section bg-white py-5">
       <div class="container">
-        <div class="section-title text-center" data-aos="fade-up">
-          <h2>Our Services</h2>
-          <p class="text-muted">Clean Care Convenience — We do it all!</p>
+        <div class="section-title text-center mb-5" data-aos="fade-up">
+          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Multi-Service Operations Hub</span>
+          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">Bespoke Solutions Catalog</h2>
+          <div style="width:50px; height:3px; background:var(--brand-gold); margin: 10px auto 0 auto;"></div>
         </div>
 
         <div class="row g-4">
-          <div class="col-lg-4 col-md-6" id="cleaning" data-aos="fade-up" data-aos-delay="100">
-            <div class="bento-card h-100 p-4 bg-surface rounded shadow-sm border">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-box bg-navy-light text-white rounded p-3 me-3"><i class="bi bi-house-heart fs-4"></i></div>
-                <h4 class="m-0 fw-bold">General Cleaning</h4>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border">
+              <div class="img-zoom-wrapper">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=600" class="w-100" style="height:180px; object-fit:cover;" alt="General Cleaning">
               </div>
-              <p class="text-muted small">Complete, structural cleaning solutions optimized for residential homes, apartments, offices, and heavy commercial spaces.</p>
+              <div class="p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="icon-box rounded-circle p-2 me-2" style="background: rgba(26,43,72,0.1); color: var(--brand-navy);"><i class="bi bi-house-heart fs-5"></i></div>
+                  <h4 class="m-0 fw-bold" style="font-family:'Montserrat'; font-size:18px;">General Cleaning</h4>
+                </div>
+                <p class="text-muted small">Complete sanitization maps designed for corporate zones, retail footprints, post-construction sites, and estate residential maintenance.</p>
+                <a href="service-cleaning.html" class="small fw-bold text-decoration-none" style="color: var(--brand-gold);">Configure Program <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" id="car-detailing" data-aos="fade-up" data-aos-delay="200">
-            <div class="bento-card h-100 p-4 bg-surface rounded shadow-sm border">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-box bg-gold text-white rounded p-3 me-3"><i class="bi bi-car-front-fill fs-4"></i></div>
-                <h4 class="m-0 fw-bold">Vehicle Detailing</h4>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border">
+              <div class="img-zoom-wrapper">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600" class="w-100" style="height:180px; object-fit:cover;" alt="Vehicle Detailing">
               </div>
-              <p class="text-muted small">Premium interior and exterior deep washing, paint restoration, engine bay decontamination, and full aesthetic renewals.</p>
+              <div class="p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="icon-box rounded-circle p-2 me-2" style="background: rgba(197,160,72,0.1); color: var(--brand-gold);"><i class="bi bi-car-front-fill fs-5"></i></div>
+                  <h4 class="m-0 fw-bold" style="font-family:'Montserrat'; font-size:18px;">Vehicle Detailing</h4>
+                </div>
+                <p class="text-muted small">Showroom paint restoration, interior steam germ extraction, alloy de-ironing, and long-term protective polymer coatings application.</p>
+                <a href="service-car-detailing.html" class="small fw-bold text-decoration-none" style="color: var(--brand-gold);">Configure Program <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" id="shoes" data-aos="fade-up" data-aos-delay="300">
-            <div class="bento-card h-100 p-4 bg-surface rounded shadow-sm border">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-box bg-green text-white rounded p-3 me-3"><i class="bi bi-layer-forward fs-4"></i></div>
-                <h4 class="m-0 fw-bold">Shoe Cleaning</h4>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border">
+              <div class="img-zoom-wrapper">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600" class="w-100" style="height:180px; object-fit:cover;" alt="Shoe Care">
               </div>
-              <p class="text-muted small">Convenient doorstep pick-up, deep stain removal, premium material conditioning, and complete restoration for all shoe types.</p>
+              <div class="p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="icon-box rounded-circle p-2 me-2" style="background: rgba(37,211,102,0.1); color: #25d366;"><i class="bi bi-layer-forward fs-5"></i></div>
+                  <h4 class="m-0 fw-bold" style="font-family:'Montserrat'; font-size:18px;">Shoe Cleaning</h4>
+                </div>
+                <p class="text-muted small">Luxury leather nourishment, careful suede fiber revival, and hydrophobic shield defenses integrated for designer assets.</p>
+                <a href="service-shoes.html" class="small fw-bold text-decoration-none" style="color: var(--brand-gold);">Configure Program <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" id="rideshare" data-aos="fade-up" data-aos-delay="400">
-            <div class="bento-card h-100 p-4 bg-surface rounded shadow-sm border">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-box bg-gold text-white rounded p-3 me-3"><i class="bi bi-cursor-fill fs-4"></i></div>
-                <h4 class="m-0 fw-bold">Rideshare &amp; Transport</h4>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border">
+              <div class="img-zoom-wrapper">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600" class="w-100" style="height:180px; object-fit:cover;" alt="Rideshare">
               </div>
-              <p class="text-muted small">Safe, highly structured, and punctual private transportation systems for business appointments, hospital errands, and daily logistics.</p>
+              <div class="p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="icon-box rounded-circle p-2 me-2" style="background: rgba(197,160,72,0.1); color: var(--brand-gold);"><i class="bi bi-cursor-fill fs-5"></i></div>
+                  <h4 class="m-0 fw-bold" style="font-family:'Montserrat'; font-size:18px;">Rideshare &amp; Transit</h4>
+                </div>
+                <p class="text-muted small">Punctual private airport transfers, corporate chauffeur schedules, and dedicated high-value point-to-point secure couriers.</p>
+                <a href="service-rideshare.html" class="small fw-bold text-decoration-none" style="color: var(--brand-gold);">Configure Program <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" id="refurbishment" data-aos="fade-up" data-aos-delay="500">
-            <div class="bento-card h-100 p-4 bg-surface rounded shadow-sm border">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-box bg-navy-light text-white rounded p-3 me-3"><i class="bi bi-brush fs-4"></i></div>
-                <h4 class="m-0 fw-bold">Refurbishment</h4>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+            <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border">
+              <div class="img-zoom-wrapper">
+                <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=600" class="w-100" style="height:180px; object-fit:cover;" alt="Refurbishment">
               </div>
-              <p class="text-muted small">Light property renovations, precise room painting, minor domestic repairs, and comprehensive home value improvements.</p>
+              <div class="p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="icon-box rounded-circle p-2 me-2" style="background: rgba(26,43,72,0.1); color: var(--brand-navy);"><i class="bi bi-brush fs-5"></i></div>
+                  <h4 class="m-0 fw-bold" style="font-family:'Montserrat'; font-size:18px;">Refurbishment</h4>
+                </div>
+                <p class="text-muted small">Aesthetic wall paint renewals, precision drywall patchings, structural assemblies, and domestic home value upgrades.</p>
+                <a href="service-refurbishment.html" class="small fw-bold text-decoration-none" style="color: var(--brand-gold);">Configure Program <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6" id="errands" data-aos="fade-up" data-aos-delay="600">
-            <div class="bento-card h-100 p-4 bg-surface rounded shadow-sm border">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-box bg-green text-white rounded p-3 me-3"><i class="bi bi-bag-check-fill fs-4"></i></div>
-                <h4 class="m-0 fw-bold">Grocery &amp; Errands</h4>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+            <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border">
+              <div class="img-zoom-wrapper">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600" class="w-100" style="height:180px; object-fit:cover;" alt="Errands">
               </div>
-              <p class="text-muted small">Fast, itemized personal shopping, secure pharmaceutical handling, document dispatch, and rapid custom local errand tracking.</p>
+              <div class="p-4">
+                <div class="d-flex align-items-center mb-2">
+                  <div class="icon-box rounded-circle p-2 me-2" style="background: rgba(37,211,102,0.1); color: #25d366;"><i class="bi bi-bag-check-fill fs-5"></i></div>
+                  <h4 class="m-0 fw-bold" style="font-family:'Montserrat'; font-size:18px;">Grocery &amp; Errands</h4>
+                </div>
+                <p class="text-muted small">Itemized market grocery shopping tracking, pharmaceutical logistics, and express parcel management executed with total discretion.</p>
+                <a href="service-errands.html" class="small fw-bold text-decoration-none" style="color: var(--brand-gold);">Configure Program <i class="bi bi-arrow-right"></i></a>
+              </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <section id="calculator" class="section light-background">
+    <section id="calculator" class="section py-5" style="background: linear-gradient(rgba(26,43,72,0.85), rgba(11,18,38,0.95)), url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1200') center/cover fixed;">
       <div class="container" data-aos="fade-up">
         <div class="row justify-content-center">
           <div class="col-lg-8">
-            <div class="p-5 bg-card rounded shadow-lg border">
-              <h3 class="fw-bold text-center text-navy mb-4"><i class="bi bi-calculator me-2"></i>Instant Service Cost Estimator</h3>
+            <div class="p-5 glass-panel glass-card-dark shadow-lg">
+              <h3 class="fw-bold text-center mb-4" style="font-family:'Montserrat'; color: #ffffff !important;"><i class="bi bi-calculator me-2" style="color:var(--brand-gold);"></i>Instant Service Cost Estimator</h3>
               <form id="calcForm">
                 <div class="row g-3">
                   <div class="col-md-6">
-                    <label class="form-label fw-bold">Select Service Core</label>
-                    <select class="form-select bg-surface text-default" id="serviceType">
-                      <option value="45">General Cleaning (Base / hr)</option>
-                      <option value="85">Full Vehicle Detailing Package</option>
-                      <option value="25">Premium Shoe Restoration / pair</option>
-                      <option value="55">Refurbishment &amp; Maintenance / hr</option>
+                    <label class="form-label fw-bold text-white">Select Service Core</label>
+                    <select class="form-select text-white border-0" id="serviceType" style="background: rgba(255,255,255,0.1); border-radius:6px; padding:12px;">
+                      <option value="45" style="background:#1A2B48;">General Cleaning (Base / hr)</option>
+                      <option value="85" style="background:#1A2B48;">Full Vehicle Detailing Package</option>
+                      <option value="25" style="background:#1A2B48;">Premium Shoe Restoration / pair</option>
+                      <option value="55" style="background:#1A2B48;">Refurbishment &amp; Maintenance / hr</option>
                     </select>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label fw-bold">Volume / Scale / Hours</label>
-                    <input type="number" class="form-control bg-surface text-default" id="serviceVolume" value="1" min="1">
+                    <label class="form-label fw-bold text-white">Volume / Scale / Hours</label>
+                    <input type="number" class="form-control text-white border-0" id="serviceVolume" value="1" min="1" style="background: rgba(255,255,255,0.1); border-radius:6px; padding:12px;">
                   </div>
                 </div>
-                <div class="mt-4 text-center bg-surface p-3 rounded border">
-                  <span class="fs-6 text-muted uppercase tracking-wider">Estimated Subtotal :</span>
-                  <h2 class="fw-bold text-navy m-0" id="totalEstimate">$45.00</h2>
+                <div class="mt-4 text-center p-3 rounded" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                  <span class="fs-6 text-uppercase tracking-wider" style="color: rgba(255,255,255,0.6);">Estimated Subtotal :</span>
+                  <h2 class="fw-bold m-0" id="totalEstimate" style="color: var(--brand-gold, #C5A048) !important; font-family:'Montserrat'; font-size:36px;">$45.00</h2>
                 </div>
               </form>
             </div>
@@ -271,106 +379,115 @@
   </main>
 
   <footer id="footer" class="footer dark-background">
-
-  <div class="container footer-top">
-    <div class="row gy-4">
-      
-      <div class="col-lg-4 col-md-6 footer-about">
-        <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height: 38px; width: 38px; margin-right: 12px; display: inline-block; vertical-align: middle;">
-            <circle cx="256" cy="256" r="240" fill="#1A2B48" stroke="#C5A048" stroke-width="16"/>
-            <text x="51%" y="285" font-family="'Montserrat', sans-serif" font-size="190" font-weight="900" letter-spacing="-10" fill="#ffffff" text-anchor="middle">M</text>
-            <text x="53%" y="430" font-family="'Montserrat', sans-serif" font-size="140" font-weight="400" fill="#C5A048" text-anchor="middle">S</text>
-          </svg>
-          <span class="sitename">MAHE'S <span>SERVICES</span></span>
-        </a>
+    <div class="container footer-top">
+      <div class="row gy-4">
         
-        <div class="footer-contact pt-3">
-          <p>A108 Adam Street</p>
-          <p>New York, NY 535022</p>
-          <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-          <p><strong>Email:</strong> <span>info@mahesservices.com</span></p>
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height: 38px; width: 38px; margin-right: 12px; display: inline-block; vertical-align: middle;">
+              <circle cx="256" cy="256" r="240" fill="#1A2B48" stroke="#C5A048" stroke-width="16"/>
+              <text x="51%" y="285" font-family="'Montserrat', sans-serif" font-size="190" font-weight="900" letter-spacing="-10" fill="#ffffff" text-anchor="middle">M</text>
+              <text x="53%" y="430" font-family="'Montserrat', sans-serif" font-size="140" font-weight="400" fill="#C5A048" text-anchor="middle">S</text>
+            </svg>
+            <span class="sitename">MAHE'S <span>SERVICES</span></span>
+          </a>
+          
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@mahesservices.com</span></p>
+          </div>
+          
+          <div class="social-links d-flex mt-4">
+            <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          </div>
         </div>
-        
-        <div class="social-links d-flex mt-4">
-          <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="certification.html">Certifications</a></li>
+            <li><a href="coverage.html">Coverage Area</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+          </ul>
         </div>
-      </div>
 
-      <div class="col-lg-2 col-md-3 footer-links">
-        <h4>Useful Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="certification.html">Certifications</a></li>
-          <li><a href="coverage.html">Coverage Area</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
-        </ul>
-      </div>
+        <div class="col-lg-3 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="service-cleaning.html">General Cleaning</a></li>
+            <li><a href="service-car-detailing.html">Vehicle Detailing</a></li>
+            <li><a href="service-shoes.html">Shoe Cleaning</a></li>
+            <li><a href="service-refurbishment.html">Refurbishment</a></li>
+            <li><a href="service-errands.html">Errands &amp; Shopping</a></li>
+          </ul>
+        </div>
 
-      <div class="col-lg-3 col-md-3 footer-links">
-        <h4>Our Services</h4>
-        <ul>
-          <li><a href="#">Service Type 1</a></li>
-          <li><a href="#">Service Type 2</a></li>
-          <li><a href="#">Service Type 3</a></li>
-          <li><a href="#">Custom Solutions</a></li>
-          <li><a href="#">Specialized Care</a></li>
-        </ul>
-      </div>
+        <div class="col-lg-3 col-md-12 footer-links footer-cta-block">
+          <h4>Need Expert Solutions?</h4>
+          <p class="cta-desc">Get in touch with us today to receive a fully customized, premium service estimation tailored directly to your operational scale.</p>
+          <a href="contact.html" class="footer-btn-cta mt-2">Get a Free Quote</a>
+        </div>
 
-      <div class="col-lg-3 col-md-12 footer-links footer-cta-block">
-        <h4>Need Expert Solutions?</h4>
-        <p class="cta-desc">Get in touch with us today to receive a fully customized, premium service estimation tailored directly to your operational scale.</p>
-        <a href="contact.html" class="footer-btn-cta mt-2">Get a Free Quote</a>
       </div>
-
     </div>
-  </div>
 
-  <div class="container copyright text-center mt-4">
-    <p>© <span>Copyright</span> <strong class="px-1 sitename">Mahe's Services</strong> <span>All Rights Reserved</span></p>
-    <div class="credits">
-      Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Mahe's Services</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
     </div>
-  </div>
+  </footer>
 
-</footer>
-
-<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
-  <!-- Preloader -->
   <div id="preloader"></div>
 
-  <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
-  <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const serviceType = document.getElementById('serviceType');
+      const serviceVolume = document.getElementById('serviceVolume');
+      const totalEstimate = document.getElementById('totalEstimate');
 
- <script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6a10a017db67011c34f84f57/1jp8f2n2a';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
+      function calculateCost() {
+        const basePrice = parseFloat(serviceType.value) || 0;
+        const volume = parseInt(serviceVolume.value) || 1;
+        const subtotal = basePrice * volume;
+        totalEstimate.innerText = '$' + subtotal.toFixed(2);
+      }
 
+      if(serviceType && serviceVolume) {
+        serviceType.addEventListener('change', calculateCost);
+        serviceVolume.addEventListener('input', calculateCost);
+      }
+    });
+  </script>
 
+  <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a10a017db67011c34f84f57/1jp8f2n2a';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+  </script>
 
 </body>
 </html>
