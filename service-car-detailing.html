@@ -182,21 +182,17 @@
         <div class="p-4 p-md-5 glass-contact-panel shadow-lg" style="background: rgba(26, 43, 72, 0.7) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(197, 160, 72, 0.25); border-radius: 16px;">
           
           <div class="text-center mb-4">
-            <span class="badge bg-gold text-white px-3 py-2 rounded mb-2" style="background-color: var(--brand-gold, #C5A048) !important; box-shadow: 0 0 10px rgba(197,160,72,0.4);">Instant Booking Hub</span>
+            <span class="badge bg-gold text-white px-3 py-2 rounded mb-2" style="background-color: var(--brand-gold, #C5A048) !important; box-shadow: 0 0 10px rgba(197,160,72,0.4);">Bespoke Booking Hub</span>
             <h2 class="fw-bold text-white" style="font-family:'Montserrat', sans-serif;">Book Your Detailing Session</h2>
-            <p class="text-white-50 small">Configure your treatment options below to send an immediate high-priority dispatch order to our mobile teams.</p>
+            <p class="text-white-50 small">Specify your exact vehicle credentials and select your premium formula package below to dispatch our mobile units.</p>
           </div>
 
           <form action="forms/contact.php" method="post" class="php-email-form">
             <div class="row g-4">
               
               <div class="col-md-6">
-                <label class="form-label fw-bold text-white small"><i class="bi bi-car-front-fill text-gold me-2"></i>1. Vehicle Size / Type</label>
-                <select class="form-select custom-input" id="vehicleSize" name="vehicle_size" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
-                  <option value="sedan" style="background:#1A2B48;" selected>Sedan / Compact Sport ($0.00 base shift)</option>
-                  <option value="suv" style="background:#1A2B48;">Luxury SUV / Crossover (+$25.00)</option>
-                  <option value="truck" style="background:#1A2B48;">Pickup Truck / Heavy Duty (+$40.00)</option>
-                </select>
+                <label class="form-label fw-bold text-white small"><i class="bi bi-car-front-fill text-gold me-2"></i>1. Vehicle Brand &amp; Model</label>
+                <input type="text" name="vehicle_model" class="form-control custom-input" placeholder="e.g., Porsche 911, Tesla Model X..." style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
               </div>
 
               <div class="col-md-6">
@@ -216,15 +212,15 @@
                 <input type="email" name="email" class="form-control custom-input" placeholder="Your Email Address" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
               </div>
 
-              <input type="hidden" id="mailSubject" name="subject" value="[HIGH-PRIORITY] New Booking Order - Vehicle Detailing">
+              <input type="hidden" id="mailSubject" name="subject" value="[BESPOKE ORDER] New Auto Spa Request">
 
               <div class="col-md-12">
-                <textarea class="form-control custom-input" id="clientMessage" name="message" rows="4" placeholder="Specify your car model, preferred deployment address, and desired date/time slots..." style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required></textarea>
+                <textarea class="form-control custom-input" id="clientMessage" name="message" rows="4" placeholder="Please specify the deployment address, your preferred date/time slots, and any specific material care your vehicle requires..." style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required></textarea>
               </div>
 
               <div class="col-md-12">
                 <div class="p-3 text-center rounded border" style="background: rgba(255, 255, 255, 0.04); border-color: rgba(255,255,255,0.1) !important;">
-                  <span class="small text-uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Total Booking Value Estimation :</span>
+                  <span class="small text-uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Total Package Price :</span>
                   <h2 class="fw-bold m-0 mt-1" id="autoLivePrice" style="color: var(--brand-gold, #C5A048) !important; font-family:'Montserrat', sans-serif; font-size: 32px;">$85.00</h2>
                 </div>
               </div>
@@ -332,6 +328,33 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+
+
+<script>
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const detailingPackage = document.getElementById('detailingPackage');
+    const autoLivePrice = document.getElementById('autoLivePrice');
+    const mailSubject = document.getElementById('mailSubject');
+
+    function updateLiveEstimate() {
+      let packagePrice = parseFloat(detailingPackage.value) || 0;
+      
+      // Affiche le prix brut instantanément
+      autoLivePrice.innerText = '$' + packagePrice.toFixed(2);
+      
+      // Ajuste l'objet pour ton administration
+      mailSubject.value = `[BESPOKE ORDER] Auto Spa Package — $${packagePrice}`;
+    }
+
+    if (detailingPackage) {
+      detailingPackage.addEventListener('change', updateLiveEstimate);
+    }
+  });
+</script>
+
+
 
 
  <script type="text/javascript">
