@@ -174,14 +174,78 @@
       </div>
     </section>
 
-    <section class="cinematic-cta" style="background: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200') center/cover fixed;">
-      <div class="cta-overlay"></div>
-      <div class="cta-content">
-        <h3>Give Your Ride the Elite Treatment</h3>
-        <p>From daily premium drivers to high-end luxury supercars, we tailor our detailing formulas to your vehicle's specific material needs.</p>
-        <a href="contact.html" class="premium-pulse-btn">Book An Auto Session</a>
+    <section id="instant-booking" class="py-5" style="background: linear-gradient(rgba(17,24,39,0.2), rgba(26,43,72,0.4));">
+  <div class="container" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-8">
+        
+        <div class="p-4 p-md-5 glass-contact-panel shadow-lg" style="background: rgba(26, 43, 72, 0.7) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(197, 160, 72, 0.25); border-radius: 16px;">
+          
+          <div class="text-center mb-4">
+            <span class="badge bg-gold text-white px-3 py-2 rounded mb-2" style="background-color: var(--brand-gold, #C5A048) !important; box-shadow: 0 0 10px rgba(197,160,72,0.4);">Instant Booking Hub</span>
+            <h2 class="fw-bold text-white" style="font-family:'Montserrat', sans-serif;">Book Your Detailing Session</h2>
+            <p class="text-white-50 small">Configure your treatment options below to send an immediate high-priority dispatch order to our mobile teams.</p>
+          </div>
+
+          <form action="forms/contact.php" method="post" class="php-email-form">
+            <div class="row g-4">
+              
+              <div class="col-md-6">
+                <label class="form-label fw-bold text-white small"><i class="bi bi-car-front-fill text-gold me-2"></i>1. Vehicle Size / Type</label>
+                <select class="form-select custom-input" id="vehicleSize" name="vehicle_size" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
+                  <option value="sedan" style="background:#1A2B48;" selected>Sedan / Compact Sport ($0.00 base shift)</option>
+                  <option value="suv" style="background:#1A2B48;">Luxury SUV / Crossover (+$25.00)</option>
+                  <option value="truck" style="background:#1A2B48;">Pickup Truck / Heavy Duty (+$40.00)</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold text-white small"><i class="bi bi-sliders text-gold me-2"></i>2. Select Formula Package</label>
+                <select class="form-select custom-input" id="detailingPackage" name="detailing_package" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
+                  <option value="85" style="background:#1A2B48;" selected>Showroom Paint Maintenance Wash ($85.00)</option>
+                  <option value="150" style="background:#1A2B48;">Deep Steam &amp; Bacteria Extraction ($150.00)</option>
+                  <option value="350" style="background:#1A2B48;">Elite Paint Correction &amp; Ceramic Guard ($350.00)</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <input type="text" name="name" class="form-control custom-input" placeholder="Your Full Name" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
+              </div>
+
+              <div class="col-md-6">
+                <input type="email" name="email" class="form-control custom-input" placeholder="Your Email Address" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required>
+              </div>
+
+              <input type="hidden" id="mailSubject" name="subject" value="[HIGH-PRIORITY] New Booking Order - Vehicle Detailing">
+
+              <div class="col-md-12">
+                <textarea class="form-control custom-input" id="clientMessage" name="message" rows="4" placeholder="Specify your car model, preferred deployment address, and desired date/time slots..." style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 12px;" required></textarea>
+              </div>
+
+              <div class="col-md-12">
+                <div class="p-3 text-center rounded border" style="background: rgba(255, 255, 255, 0.04); border-color: rgba(255,255,255,0.1) !important;">
+                  <span class="small text-uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Total Booking Value Estimation :</span>
+                  <h2 class="fw-bold m-0 mt-1" id="autoLivePrice" style="color: var(--brand-gold, #C5A048) !important; font-family:'Montserrat', sans-serif; font-size: 32px;">$85.00</h2>
+                </div>
+              </div>
+
+              <div class="col-md-12 text-center mt-3">
+                <div class="loading mb-3" style="color:white; display:none;">Processing security routing...</div>
+                <div class="error-message mb-3" style="background:rgba(220,53,69,0.2); color:#ff6b6b; padding:10px; border-radius:4px; display:none;"></div>
+                <div class="sent-message mb-3" style="background:rgba(37,211,102,0.2); color:#25d366; padding:10px; border-radius:4px; display:none;">Your premium booking order has been successfully dispatched! Our team will call you within 15 minutes.</div>
+                
+                <button type="submit" class="btn-submit-gold" style="background: var(--brand-gold, #C5A048); color: white; border: 1px solid transparent; padding: 14px 40px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; transition: all 0.3s ease;">Confirm &amp; Dispatch Order</button>
+              </div>
+
+            </div>
+          </form>
+
+        </div>
+        
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 <footer id="footer" class="footer dark-background">
 
   <div class="container footer-top">
