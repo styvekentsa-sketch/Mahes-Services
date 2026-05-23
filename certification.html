@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Mahe's Services - Professional Solutions</title>
+  <title>Certifications &amp; Compliance - MAHE'S SERVICES</title>
   <meta name="description" content="Premium professional services tailored to your needs.">
   <meta name="keywords" content="services, professional, certification, coverage">
 
   <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -19,6 +19,64 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* Section de titre avec effet de Transparence Global */
+    .dynamic-hero-transparent {
+      position: relative;
+      height: 40vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent !important;
+    }
+
+    .glass-title-card {
+      background: rgba(255, 255, 255, 0.07) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: var(--radius-lg, 20px);
+      color: #ffffff;
+    }
+
+    /* Cartes Bento de Certification en Verre Dépoli */
+    .glass-bento-card {
+      background: rgba(26, 43, 72, 0.65) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid rgba(197, 160, 72, 0.2) !important;
+      border-radius: var(--radius-md, 12px);
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.3s;
+    }
+
+    .glass-bento-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 35px rgba(197, 160, 72, 0.2) !important;
+      border-color: var(--brand-gold, #C5A048) !important;
+    }
+
+    .badge-gold-glow {
+      background-color: var(--brand-gold, #C5A048) !important;
+      box-shadow: 0 0 12px rgba(197, 160, 72, 0.5);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    .icon-glow-box {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: 0.3s;
+    }
+
+    .glass-bento-card:hover .icon-glow-box {
+      color: var(--brand-navy, #1A2B48) !important;
+      background: var(--brand-gold, #C5A048) !important;
+      transform: rotate(360deg) scale(1.1);
+    }
+  </style>
 </head>
 
 <body class="index-page">
@@ -27,45 +85,25 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-        <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height: 38px; width: 38px; margin-right: 12px; display: inline-block; vertical-align: middle;">
-          <circle cx="256" cy="256" r="240" fill="#1A2B48" stroke="#C5A048" stroke-width="16"/>
-          
-          <text x="51%" y="285" 
-                font-family="'Montserrat', 'Arial Black', sans-serif" 
-                font-size="190" 
-                font-weight="900" 
-                letter-spacing="-10"
-                fill="#ffffff" 
-                text-anchor="middle">M</text>
-                
-          <text x="53%" y="430" 
-                font-family="'Montserrat', 'Arial Black', sans-serif" 
-                font-size="140" 
-                font-weight="400" 
-                fill="#C5A048" 
-                text-anchor="middle">S</text>
-        </svg> -->
-
         <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
-
         <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br><span>SERVICES</span></h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-         <li class="dropdown"><a href="#bento-services"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li class="dropdown"><a href="#bento-services"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#cleaning">General Cleaning</a></li>
-              <li><a href="#car-detailing">Vehicle Cleaning &amp; Detailing</a></li>
-              <li><a href="#shoes">Professional Shoe Cleaning</a></li>
-              <li><a href="#refurbishment">Interior &amp; Exterior Refurbishment</a></li>
-              <li><a href="#errands">Grocery Shopping &amp; Errands</a></li>
-              <li><a href="#rideshare">Rideshare &amp; Transportation</a></li>
+              <li><a href="service-cleaning.html">General Cleaning</a></li>
+              <li><a href="service-car-detailing.html">Vehicle Cleaning &amp; Detailing</a></li>
+              <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
+              <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbishment</a></li>
+              <li><a href="service-errands.html">Grocery Shopping &amp; Errands</a></li>
+              <li><a href="service-rideshare.html">Rideshare &amp; Transportation</a></li>
             </ul>
           </li>
-          <li><a href="certification.html">Certifications</a></li>
+          <li><a href="certification.html" class="active">Certifications</a></li>
           <li><a href="coverage.html">Coverage Area</a></li>
           <li><a href="reviews.html">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -79,6 +117,7 @@
           <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
           <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
           <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          <a href="https://wa.me/237677794269?text=Hello!%20I%20am%20interested%20in%20MAHE'S%20SERVICES.%20Can%20I%20get%20more%20information?" title="whatsapp" class="whatsapp" target="_blank" rel="noopener noreferrer"> <i class="bi bi-whatsapp"></i></a>
         </div>
         <a href="contact.html" class="btn-cta d-none d-md-inline-block">Get a Quote</a>
       </div>
@@ -86,196 +125,179 @@
     </div>
   </header>
 
-
-
-<!-- Page Title -->
-    <!-- End Page Title -->
-
-<!-- ============================================================
-       CERTIFICATIONS / TRUST SECTION
-  ============================================================ -->
   <main class="main">
-    <div class="page-title py-4 border-bottom">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="m-0 fw-bold">Legal Credentials &amp; Verification</h1>
-        <nav class="breadcrumbs"><ol class="m-0"><li class="d-inline"><a href="index2.html">Home</a> / </li><li class="d-inline text-muted">Certifications</li></ol></nav>
+    
+    <section class="dynamic-hero-transparent">
+      <div class="container text-center">
+        <div class="p-4 p-md-5 glass-title-card d-inline-block text-center shadow-lg" data-aos="zoom-in" style="max-width: 800px;">
+          <h1 class="m-0 fw-bold" style="font-family: 'Montserrat', sans-serif; font-size: 38px; color: #ffffff;">Legal Credentials &amp; Verification</h1>
+          <nav class="breadcrumbs mt-2"><ol class="m-0 p-0" style="list-style: none;"><li class="d-inline"><a href="index.html" style="color: var(--brand-gold); text-decoration: none;">Home</a> <span class="text-white-50">/</span> </li><li class="d-inline text-white-50">Certifications</li></ol></nav>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <section class="container py-5">
-      <div class="text-center max-width-700 mx-auto mb-5" data-aos="fade-up">
-        <span class="badge bg-gold text-white px-3 py-2 rounded mb-2">Verified Frameworks</span>
-        <h2 class="fw-bold text-navy">Compliance &amp; Public Safety</h2>
-        <p class="text-muted">We hold industrial and administrative certifications crucial for operations across British Columbia.</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-          <div class="p-4 bg-surface rounded shadow-sm border h-100 d-flex flex-column justify-content-between bento-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="icon-box text-navy bg-light p-2 rounded"><i class="bi bi-shield-lock-fill fs-3"></i></div>
-                <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small">Active</span>
-              </div>
-              <h4 class="fw-bold text-dark fs-5">TDG Certified</h4>
-              <p class="text-muted small mt-2">Transport of Dangerous Goods credential fully compliant with Transport Canada safety regulations.</p>
-            </div>
-            <div class="border-top pt-2 mt-3 text-muted small">Authority: Transport Canada</div>
-          </div>
+    <section class="py-5" style="background: linear-gradient(rgba(26,43,72,0.85), rgba(11,18,38,0.95)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200') center/cover fixed;">
+      <div class="container">
+        
+        <div class="text-center max-width-700 mx-auto mb-5" data-aos="fade-up">
+          <span class="badge badge-gold-glow text-white px-3 py-2 rounded mb-2">Verified Frameworks</span>
+          <h2 class="fw-bold text-white" style="font-family: 'Montserrat';">Compliance &amp; Public Safety</h2>
+          <p class="text-white-50">We hold industrial and administrative certifications crucial for operations across British Columbia.</p>
         </div>
 
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
-          <div class="p-4 bg-surface rounded shadow-sm border h-100 d-flex flex-column justify-content-between bento-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="icon-box text-gold bg-light p-2 rounded"><i class="bi bi-exclamation-triangle-fill fs-3"></i></div>
-                <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small">Verified</span>
+        <div class="row g-4">
+          
+          <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+            <div class="p-4 glass-bento-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="icon-glow-box text-white p-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-shield-lock-fill fs-4"></i></div>
+                  <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small" style="background: rgba(37,211,102,0.15); font-family: 'Montserrat'; font-weight: 600;">Active</span>
+                </div>
+                <h4 class="fw-bold text-white fs-5" style="font-family:'Montserrat';">TDG Certified</h4>
+                <p class="text-white-50 small mt-2">Transport of Dangerous Goods credential fully compliant with Transport Canada safety regulations.</p>
               </div>
-              <h4 class="fw-bold text-dark fs-5">WHMIS 2015</h4>
-              <p class="text-muted small mt-2">Workplace Hazardous Materials Information System certified for total dynamic chemical safety containment.</p>
+              <div class="border-top pt-2 mt-3 text-white-50 small" style="border-color: rgba(255,255,255,0.1) !important;">Authority: Transport Canada</div>
             </div>
-            <div class="border-top pt-2 mt-3 text-muted small">Standard: WorkSafeBC</div>
           </div>
-        </div>
 
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
-          <div class="p-4 bg-surface rounded shadow-sm border h-100 d-flex flex-column justify-content-between bento-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="icon-box text-green bg-light p-2 rounded"><i class="bi bi-heart-pulse-fill fs-3"></i></div>
-                <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small">Compliant</span>
+          <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+            <div class="p-4 glass-bento-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="icon-glow-box text-white p-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-exclamation-triangle-fill fs-4"></i></div>
+                  <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small" style="background: rgba(37,211,102,0.15); font-family: 'Montserrat'; font-weight: 600;">Verified</span>
+                </div>
+                <h4 class="fw-bold text-white fs-5" style="font-family:'Montserrat';">WHMIS 2015</h4>
+                <p class="text-white-50 small mt-2">Workplace Hazardous Materials Information System certified for total dynamic chemical safety containment.</p>
               </div>
-              <h4 class="fw-bold text-dark fs-5">Medical Logistics</h4>
-              <p class="text-muted small mt-2">Non-emergency medical logistics validation in line with BC Health and regional sanitary guidelines.</p>
+              <div class="border-top pt-2 mt-3 text-white-50 small" style="border-color: rgba(255,255,255,0.1) !important;">Standard: WorkSafeBC</div>
             </div>
-            <div class="border-top pt-2 mt-3 text-muted small">Guideline: BC Health Authority</div>
           </div>
-        </div>
 
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
-          <div class="p-4 bg-surface rounded shadow-sm border h-100 d-flex flex-column justify-content-between bento-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="icon-box text-navy bg-light p-2 rounded"><i class="bi bi-building-check fs-3"></i></div>
-                <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small">Registered</span>
+          <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+            <div class="p-4 glass-bento-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="icon-glow-box text-white p-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-heart-pulse-fill fs-4"></i></div>
+                  <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small" style="background: rgba(37,211,102,0.15); font-family: 'Montserrat'; font-weight: 600;">Compliant</span>
+                </div>
+                <h4 class="fw-bold text-white fs-5" style="font-family:'Montserrat';">Medical Logistics</h4>
+                <p class="text-white-50 small mt-2">Non-emergency medical logistics validation in line with BC Health and regional sanitary guidelines.</p>
               </div>
-              <h4 class="fw-bold text-dark fs-5">BC Registered</h4>
-              <p class="text-muted small mt-2">Official corporate recording under **Reg # FM1071979** — Fully licensed and bonded for operational security.</p>
+              <div class="border-top pt-2 mt-3 text-white-50 small" style="border-color: rgba(255,255,255,0.1) !important;">Guideline: BC Health Authority</div>
             </div>
-            <div class="border-top pt-2 mt-3 text-muted small">Registry: BC Corporate Hub</div>
           </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+            <div class="p-4 glass-bento-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="icon-glow-box text-white p-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-building-check fs-4"></i></div>
+                  <span class="badge bg-success-light text-success rounded-pill px-2 py-1 small" style="background: rgba(37,211,102,0.15); font-family: 'Montserrat'; font-weight: 600;">Registered</span>
+                </div>
+                <h4 class="fw-bold text-white fs-5" style="font-family:'Montserrat';">BC Registered</h4>
+                <p class="text-white-50 small mt-2">Official corporate recording under **Reg # FM1071979** — Fully licensed and bonded for operational security.</p>
+              </div>
+              <div class="border-top pt-2 mt-3 text-white-50 small" style="border-color: rgba(255,255,255,0.1) !important;">Registry: BC Corporate Hub</div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
   </main>
 
-    <script src="script.js"></script>
-
-
-
-
-
-     <footer id="footer" class="footer dark-background">
-
-  <div class="container footer-top">
-    <div class="row gy-4">
-      
-      <div class="col-lg-4 col-md-6 footer-about">
-        <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height: 38px; width: 38px; margin-right: 12px; display: inline-block; vertical-align: middle;">
-            <circle cx="256" cy="256" r="240" fill="#1A2B48" stroke="#C5A048" stroke-width="16"/>
-            <text x="51%" y="285" font-family="'Montserrat', sans-serif" font-size="190" font-weight="900" letter-spacing="-10" fill="#ffffff" text-anchor="middle">M</text>
-            <text x="53%" y="430" font-family="'Montserrat', sans-serif" font-size="140" font-weight="400" fill="#C5A048" text-anchor="middle">S</text>
-          </svg>
-          <span class="sitename">MAHE'S <span>SERVICES</span></span>
-        </a>
+  <footer id="footer" class="footer dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
         
-        <div class="footer-contact pt-3">
-          <p>A108 Adam Street</p>
-          <p>New York, NY 535022</p>
-          <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-          <p><strong>Email:</strong> <span>info@mahesservices.com</span></p>
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height: 38px; width: 38px; margin-right: 12px; display: inline-block; vertical-align: middle;">
+              <circle cx="256" cy="256" r="240" fill="#1A2B48" stroke="#C5A048" stroke-width="16"/>
+              <text x="51%" y="285" font-family="'Montserrat', sans-serif" font-size="190" font-weight="900" letter-spacing="-10" fill="#ffffff" text-anchor="middle">M</text>
+              <text x="53%" y="430" font-family="'Montserrat', sans-serif" font-size="140" font-weight="400" fill="#C5A048" text-anchor="middle">S</text>
+            </svg>
+            <span class="sitename">MAHE'S <span>SERVICES</span></span>
+          </a>
+          
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@mahesservices.com</span></p>
+          </div>
+          
+          <div class="social-links d-flex mt-4">
+            <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          </div>
         </div>
-        
-        <div class="social-links d-flex mt-4">
-          <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="certification.html">Certifications</a></li>
+            <li><a href="coverage.html">Coverage Area</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+          </ul>
         </div>
-      </div>
 
-      <div class="col-lg-2 col-md-3 footer-links">
-        <h4>Useful Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="certification.html">Certifications</a></li>
-          <li><a href="coverage.html">Coverage Area</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
-        </ul>
-      </div>
+        <div class="col-lg-3 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="service-cleaning.html">General Cleaning</a></li>
+            <li><a href="service-car-detailing.html">Vehicle Detailing</a></li>
+            <li><a href="service-shoes.html">Shoe Cleaning</a></li>
+            <li><a href="service-refurbishment.html">Refurbishment</a></li>
+            <li><a href="service-errands.html">Errands &amp; Shopping</a></li>
+          </ul>
+        </div>
 
-      <div class="col-lg-3 col-md-3 footer-links">
-        <h4>Our Services</h4>
-        <ul>
-          <li><a href="#">Service Type 1</a></li>
-          <li><a href="#">Service Type 2</a></li>
-          <li><a href="#">Service Type 3</a></li>
-          <li><a href="#">Custom Solutions</a></li>
-          <li><a href="#">Specialized Care</a></li>
-        </ul>
-      </div>
+        <div class="col-lg-3 col-md-12 footer-links footer-cta-block">
+          <h4>Need Expert Solutions?</h4>
+          <p class="cta-desc">Get in touch with us today to receive a fully customized, premium service estimation tailored directly to your operational scale.</p>
+          <a href="contact.html" class="footer-btn-cta mt-2">Get a Free Quote</a>
+        </div>
 
-      <div class="col-lg-3 col-md-12 footer-links footer-cta-block">
-        <h4>Need Expert Solutions?</h4>
-        <p class="cta-desc">Get in touch with us today to receive a fully customized, premium service estimation tailored directly to your operational scale.</p>
-        <a href="contact.html" class="footer-btn-cta mt-2">Get a Free Quote</a>
       </div>
-
     </div>
-  </div>
 
-  <div class="container copyright text-center mt-4">
-    <p>© <span>Copyright</span> <strong class="px-1 sitename">Mahe's Services</strong> <span>All Rights Reserved</span></p>
-    <div class="credits">
-      Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Mahe's Services</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
     </div>
-  </div>
+  </footer>
 
-</footer>
-
-  <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
-  <!-- Preloader -->
   <div id="preloader"></div>
 
-  <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
-  <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-
-
-
-  <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6a10a017db67011c34f84f57/1jp8f2n2a';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
-
+  <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a10a017db67011c34f84f57/1jp8f2n2a';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+  </script>
 </body>
+
 </html>
