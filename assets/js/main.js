@@ -59,14 +59,26 @@
   });
 
   /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
+ * Preloader Management with Safety Timeout Override
+ */
+const preloader = document.querySelector('#preloader');
+if (preloader) {
+  // 1. Suppression normale dès que la page est prête
+  window.addEventListener('load', () => {
+    setTimeout(() => {
       preloader.remove();
-    });
-  }
+    }, 50); // Petit délai de 50ms pour une transition fluide
+  });
+
+  // 2. SÉCURITÉ CRUCIALE : Si après 1.2 seconde le site n'a pas fini de tout charger,
+  // on force la destruction du preloader pour afficher le site immédiatement au client.
+  setTimeout(() => {
+    if (document.body.contains(preloader)) {
+      preloader.remove();
+      console.log("Preloader forced down by safety timeout for better performance.");
+    }
+  }, 1200); // 1200 millisecondes (1.2s) d'attente maximum tolérée
+}
 
   /**
    * Scroll top button
