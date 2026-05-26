@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /*--------------------------------------------------------------
+# Mega Menu Panel Architecture (Glassmorphism Variant)
+--------------------------------------------------------------*/
+@media (min-width: 1200px) {
+  .navmenu li.mega-menu-trigger {
+    position: static !important;
+  }
+  
+  .mega-menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 40px 0;
+    background: rgba(26, 43, 72, 0.95) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 2px solid var(--brand-gold, #C5A048) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .navmenu li.mega-menu-trigger:hover .mega-menu-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.mega-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff !important;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mega-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-links li {
+  padding: 0 !important;
+  margin-bottom: 15px;
+}
+
+.mega-links li a {
+  color: #ffffff !important;
+  text-decoration: none;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.mega-links li a strong {
+  font-size: 14px;
+  display: inline-block;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.mega-links li a .text-muted {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5) !important;
+  margin-top: 2px;
+}
+
+.mega-links li a:hover strong {
+  color: var(--brand-gold, #C5A048) !important;
+  transform: translateX(4px);
+}
+
+/*--------------------------------------------------------------
+# Action Controls (Search, Language, Account Buttons)
+--------------------------------------------------------------*/
+.btn-search-trigger {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+.btn-search-trigger:hover {
+  border-color: var(--brand-gold, #C5A048);
+  color: var(--brand-gold, #C5A048);
+}
+
+.btn-lang {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+.btn-lang:hover { color: #ffffff; }
+
+.active-lang {
+  background: var(--brand-gold, #C5A048) !important;
+  color: #1A2B48 !important;
+}
+
+.btn-auth {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.3s;
+}
+.btn-auth:hover {
+  background: #ffffff;
+  color: var(--brand-navy, #1A2B48);
+}
+
+/*--------------------------------------------------------------
+# Fullscreen Smart Search Overlay HUD
+--------------------------------------------------------------*/
+.fullscreen-search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fullscreen-search-overlay.id-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.05);
+}
+
+.search-overlay-content {
+  width: 100%;
+  max-width: 650px;
+  padding: 20px;
+  text-align: center;
+}
+
+.search-field-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-field-box .form-control {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  padding: 16px 50px 16px 20px !important;
+  border-radius: 30px !important;
+  font-size: 18px !important;
+}
+
+.search-field-box .form-control:focus {
+  border-color: var(--brand-gold, #C5A048) !important;
+  box-shadow: 0 0 15px rgba(197, 160, 72, 0.4) !important;
+}
+
+.search-field-icon {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: rgba(255,255,255,0.4);
+}
+
+.btn-close-search {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 28px;
+  transition: 0.3s;
+}
+.btn-close-search:hover { color: var(--brand-gold, #C5A048); transform: rotate(90deg); }
+</style>
+<body>
+    <header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+      <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
+      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        
+        <li class="dropdown mega-menu-trigger"><a href="booking.html"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <div class="mega-menu-panel glass-panel">
+            <div class="container">
+              <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-12 mega-col border-end border-secondary border-opacity-10">
+                  <h5 class="mega-title"><i class="bi bi-stars text-gold me-2"></i>Cleaning &amp; Care</h5>
+                  <ul class="mega-links">
+                    <li><a href="service-cleaning.html"><strong>General Cleaning</strong> <span class="d-block text-muted">Houses, Apartments, Offices &amp; Commercial</span></a></li>
+                    <li><a href="service-car-detailing.html"><strong>Vehicle Cleaning &amp; Detailing</strong> <span class="d-block text-muted">Interior Extraction, Exterior Wash &amp; Restoration</span></a></li>
+                    <li><a href="service-shoes.html"><strong>Professional Shoe Cleaning</strong> <span class="d-block text-muted">Deep Stain Clean, Material Conditioning &amp; Pick-up</span></a></li>
+                  </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-12 mega-col border-end border-secondary border-opacity-10">
+                  <h5 class="mega-title"><i class="bi bi-truck text-gold me-2"></i>Professional Logistics</h5>
+                  <ul class="mega-links">
+                    <li><a href="service-rideshare.html"><strong>Medical Transport &amp; Courier</strong> <span class="d-block text-muted">Appointments, Lab Samples &amp; Medical Documents</span></a></li>
+                    <li><a href="service-rideshare.html"><strong>Dangerous Goods Transport</strong> <span class="d-block text-muted">TDG Certified Saffety &amp; WHMIS 2015 Compliant</span></a></li>
+                    <li><a href="service-rideshare.html"><strong>Rideshare &amp; Transportation</strong> <span class="d-block text-muted">Safe Local Travel, Errands &amp; Private Driving</span></a></li>
+                  </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-12 mega-col">
+                  <h5 class="mega-title"><i class="bi bi-grid-1x2 text-gold me-2"></i>Lifestyle &amp; Craft</h5>
+                  <ul class="mega-links">
+                    <li><a href="service-refurbishment.html"><strong>Interior &amp; Exterior Refurbishment</strong> <span class="d-block text-muted">Painting, Minor Repairs &amp; Mirror Installation</span></a></li>
+                    <li><a href="service-errands.html"><strong>Grocery Shopping &amp; Errands</strong> <span class="d-block text-muted">Convenient Assistance for Busy Families</span></a></li>
+                    <li><a href="service-errands.html"><strong>Pastry &amp; Donut Services</strong> <span class="d-block text-muted">Fresh Homemade Pastries for Corporate &amp; Events</span></a></li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="certification.html">Certifications</a></li>
+        <li><a href="coverage.html">Coverage Area</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="#faq-section">FAQ</a></li>
+        <li><a href="contact.html">Join Us</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    <div class="header-actions d-flex align-items-center gap-2 gap-xl-3">
+      
+      <button class="btn-search-trigger" id="searchTriggerBtn" title="Search platform"><i class="bi bi-search"></i></button>
+      
+      <div class="lang-selector dropdown">
+        <button class="btn-lang dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-globe me-1"></i> EN
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end glass-panel border-0 mt-2">
+          <li><a class="dropdown-item active-lang" href="#">English (CA)</a></li>
+          <li><a class="dropdown-item" href="#">Français (FR)</a></li>
+        </ul>
+      </div>
+
+      <a href="contact.html" class="btn-auth" title="Login / Register"><i class="bi bi-person-circle me-1"></i> <span>Se connecter</span></a>
+
+      <a href="booking.html" class="btn-cta d-none d-md-inline-block">Get a Quote</a>
+    </div>
+
+  </div>
+</header>
+
+<div class="fullscreen-search-overlay id-hidden" id="searchOverlayHud">
+  <button class="btn-close-search" id="searchCloseBtn"><i class="bi bi-x-lg"></i></button>
+  <div class="search-overlay-content">
+    <h3 class="text-white mb-4" style="font-family: 'Montserrat'; font-weight: 700;">What service are you looking for?</h3>
+    <div class="search-field-box">
+      <input type="text" class="form-control" id="smartSearchInput" placeholder="Type here (e.g., car detailing, TDG certified, shoe care...)" autocomplete="off">
+      <i class="bi bi-search search-field-icon"></i>
+    </div>
+    <p class="text-white-50 mt-3 small">Press <kbd style="background: rgba(255,255,255,0.2);">ESC</kbd> or click close button to return to system dashboard.</p>
+  </div>
+</div>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+  const searchTriggerBtn = document.getElementById('searchTriggerBtn');
+  const searchOverlayHud = document.getElementById('searchOverlayHud');
+  const searchCloseBtn = document.getElementById('searchCloseBtn');
+  const smartSearchInput = document.getElementById('smartSearchInput');
+
+  if (searchTriggerBtn && searchOverlayHud && searchCloseBtn) {
+    // Ouvrir l'overlay au clic sur la loupe
+    searchTriggerBtn.addEventListener('click', function() {
+      searchOverlayHud.classList.remove('id-hidden');
+      setTimeout(() => smartSearchInput.focus(), 200);
+    });
+
+    // Fermer au clic sur le bouton X
+    searchCloseBtn.addEventListener('click', function() {
+      searchOverlayHud.classList.add('id-hidden');
+    });
+
+    // Fermer proprement avec la touche ÉCHAP du clavier
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !searchOverlayHud.classList.contains('id-hidden')) {
+        searchOverlayHud.classList.add('id-hidden');
+      }
+    });
+  }
+});
+</script>
+
+</body>
+</html>
