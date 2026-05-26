@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
 </head>
 <style>
     /*--------------------------------------------------------------
@@ -158,16 +169,14 @@ header.header {
         <li class="dropdown">
           <a href="booking.html"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
           <ul>
-            
             <li class="dropdown">
               <a href="#"><span>Cleaning &amp; Care</span> <i class="bi bi-chevron-right toggle-dropdown"></i></a>
               <ul>
                 <li><a href="service-cleaning.html">General Cleaning</a></li>
-                <li><a href="service-car-detailing.html">Vehicle Detailing</a></li>
+                <li><a href="service-car-detailing.html">Vehicle Cleaning &amp; Detailing</a></li>
                 <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
               </ul>
             </li>
-
             <li class="dropdown">
               <a href="#"><span>Professional Logistics</span> <i class="bi bi-chevron-right toggle-dropdown"></i></a>
               <ul>
@@ -176,18 +185,17 @@ header.header {
                 <li><a href="service-rideshare.html">Rideshare &amp; Transportation</a></li>
               </ul>
             </li>
-
             <li class="dropdown">
               <a href="#"><span>Lifestyle &amp; Craft</span> <i class="bi bi-chevron-right toggle-dropdown"></i></a>
               <ul>
-                <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbish</a></li>
+                <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbishment</a></li>
                 <li><a href="service-errands.html">Grocery Shopping &amp; Errands</a></li>
                 <li><a href="service-errands.html">Pastry &amp; Donut Services</a></li>
               </ul>
             </li>
-
           </ul>
         </li>
+
         <li><a href="certification.html">Certifications</a></li>
         <li><a href="coverage.html">Coverage Area</a></li>
         <li><a href="reviews.html">Reviews</a></li>
@@ -197,7 +205,7 @@ header.header {
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </nav>
 
-    <div class="header-actions d-flex align-items-center gap-2">
+    <div class="header-actions d-flex align-items-center">
       
       <button class="btn-search-trigger" id="searchTriggerBtn" type="button" title="Search"><i class="bi bi-search"></i></button>
       
@@ -205,9 +213,9 @@ header.header {
         <button class="btn-lang dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
           <i class="bi bi-globe me-1"></i> EN
         </button>
-        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm mt-2" style="background: #1A2B48;">
-          <li><a class="dropdown-item text-white small" href="#">English (CA)</a></li>
-          <li><a class="dropdown-item text-white-50 small" href="#">Français (FR)</a></li>
+        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm mt-2">
+          <li><a class="dropdown-item active-lang" href="#">English (CA)</a></li>
+          <li><a class="dropdown-item" href="#">Français (FR)</a></li>
         </ul>
       </div>
 
@@ -224,7 +232,7 @@ header.header {
   <div class="search-overlay-content">
     <h3 class="text-white mb-4" style="font-family: 'Montserrat', sans-serif; font-weight: 700;">What service are you looking for?</h3>
     <div class="search-field-box">
-      <input type="text" class="form-control" id="smartSearchInput" placeholder="Type here (e.g., car detailing, TDG certified...)" autocomplete="off">
+      <input type="text" class="form-control" id="smartSearchInput" placeholder="Type here (e.g., car detailing, TDG certified, shoe care...)" autocomplete="off">
       <i class="bi bi-search search-field-icon"></i>
     </div>
   </div>
