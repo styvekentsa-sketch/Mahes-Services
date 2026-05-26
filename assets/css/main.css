@@ -497,17 +497,17 @@ h6 {
 # Global Footer Structure — MAHE'S SERVICES Dark Luxury
 --------------------------------------------------------------*/
 .footer {
-  color: #e5e7eb; /* Gris très clair (--gray-200) pour une lecture parfaite sur fond sombre */
-  background-color: var(--brand-navy); /* Fond Navy immersif officiel */
+  color: #e5e7eb;
+  background-color: var(--brand-navy, #1A2B48);
   font-size: 14px;
   position: relative;
-  font-family: var(--default-font);
+  font-family: var(--default-font, sans-serif);
 }
 
 .footer .footer-top {
   padding-top: 60px;
   padding-bottom: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08); /* Ligne de séparation subtile */
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer .footer-about .logo {
@@ -516,22 +516,26 @@ h6 {
 }
 
 .footer .footer-about .logo span {
-  color: #ffffff; /* Le nom de la marque ressort en blanc pur */
-  font-family: var(--heading-font);
+  color: #ffffff;
+  font-family: var(--heading-font, sans-serif);
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
 .footer .footer-about .logo span span {
-  color: var(--brand-gold); /* Rappel de ton Or Signature */
+  color: var(--brand-gold, #C5A048);
   font-weight: 400;
 }
 
 .footer .footer-about p {
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.7); /* Texte de description élégant et adouci */
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer .text-gold {
+  color: var(--brand-gold, #C5A048) !important;
 }
 
 /*--------------------------------------------------------------
@@ -544,17 +548,16 @@ h6 {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 16px;
   color: rgba(255, 255, 255, 0.8);
   margin-right: 12px;
   position: relative;
   z-index: 1;
   overflow: hidden;
-  transition: var(--transition);
+  transition: all 0.3s ease;
 }
 
-/* Remplissage fluide par le bas avec ton Or Premium au survol */
 .footer .social-links a::before {
   content: '';
   position: absolute;
@@ -562,16 +565,16 @@ h6 {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--brand-gold);
+  background-color: var(--brand-gold, #C5A048);
   z-index: -1;
-  transition: var(--transition);
+  transition: all 0.3s ease;
 }
 
 .footer .social-links a:hover {
-  color: var(--brand-navy) !important; /* L'icône devient Navy sur fond Or : contraste parfait */
-  border-color: var(--brand-gold);
+  color: #1A2B48 !important;
+  border-color: var(--brand-gold, #C5A048);
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(197, 160, 72, 0.4);
+  box-shadow: 0 8px 20px rgba(197, 160, 72, 0.3);
 }
 
 .footer .social-links a:hover::before {
@@ -582,16 +585,15 @@ h6 {
 # Structural Content Links & Underline Animations
 --------------------------------------------------------------*/
 .footer h4 {
-  color: #ffffff; /* Titres de colonnes en blanc pur */
-  font-family: var(--heading-font);
+  color: #ffffff;
+  font-family: var(--heading-font, sans-serif);
   font-size: 17px;
   font-weight: 600;
   position: relative;
-  padding-bottom: 14px;
-  margin-bottom: 15px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
 }
 
-/* Ligne d'accent permanente sous les h4 */
 .footer h4::after {
   content: '';
   position: absolute;
@@ -599,11 +601,7 @@ h6 {
   bottom: 0;
   width: 35px;
   height: 2px;
-  background-color: var(--brand-gold);
-}
-
-.footer .footer-links {
-  margin-bottom: 30px;
+  background-color: var(--brand-gold, #C5A048);
 }
 
 .footer .footer-links ul {
@@ -614,109 +612,101 @@ h6 {
 
 .footer .footer-links ul li {
   padding: 8px 0;
-  display: flex;
-  align-items: center;
-}
-
-.footer .footer-links ul li:first-child {
-  padding-top: 0;
 }
 
 .footer .footer-links ul a {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.65);
   text-decoration: none;
   display: inline-block;
-  line-height: 1.4;
-  position: relative;
-  padding-bottom: 2px;
-  transition: var(--transition);
-}
-
-/* Ligne Or qui s'étend sous les liens au survol */
-.footer .footer-links ul a::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 1px;
-  bottom: 0;
-  left: 0;
-  background-color: var(--brand-gold);
-  transition: var(--transition);
+  transition: all 0.3s ease;
 }
 
 .footer .footer-links ul a:hover {
-  color: var(--brand-gold-light); /* Or plus clair et lumineux au survol */
-  padding-left: 6px; /* Décalage organique fluide */
+  color: var(--brand-gold, #C5A048);
+  padding-left: 6px;
 }
 
-.footer .footer-links ul a:hover::after {
-  width: 100%;
-}
-
-/* Conversion Hub Callout Block */
 .footer .cta-desc {
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.65);
   margin-bottom: 20px;
 }
 
 .footer-btn-cta {
   display: inline-block;
-  background-color: var(--brand-gold);
+  background-color: var(--brand-gold, #C5A048);
   color: #ffffff;
-  padding: 10px 22px;
+  padding: 11px 24px;
   font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: var(--transition);
+  transition: all 0.3s ease;
 }
 
 .footer-btn-cta:hover {
   background-color: transparent;
-  color: var(--brand-gold);
-  border-color: var(--brand-gold);
-  box-shadow: var(--shadow-hover);
+  color: var(--brand-gold, #C5A048);
+  border-color: var(--brand-gold, #C5A048);
   transform: translateY(-2px);
-}
-
-.footer .footer-contact p {
-  margin-bottom: 6px;
-  color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 5px 15px rgba(197, 160, 72, 0.2);
 }
 
 /*--------------------------------------------------------------
-# Bottom Licensing & Copyright Section
+# Copyright Sections
 --------------------------------------------------------------*/
 .footer .copyright {
-  padding: 30px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08); /* Séparateur inférieur discret */
+  padding: 25px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer .copyright p {
   margin-bottom: 0;
-  font-family: var(--heading-font);
-  font-weight: 500;
+  font-family: var(--heading-font, sans-serif);
+  font-weight: 600;
   color: #ffffff;
 }
 
 .footer .credits {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.35);
 }
 
-.footer .credits a {
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.footer .credits a:hover {
-  color: var(--brand-gold);
+/*--------------------------------------------------------------
+# RESPONSIVE SMARTPHONE OVERRIDE (Ultra fluide sur écran mobile)
+--------------------------------------------------------------*/
+@media (max-width: 767.98px) {
+  .footer {
+    text-align: center !important;
+  }
+  
+  .footer .footer-about, 
+  .footer .footer-links {
+    margin-bottom: 35px;
+  }
+  
+  .footer h4::after {
+    left: 50%;
+    transform: translateX(-50%); /* Centre l'accent d'or sous le titre */
+  }
+  
+  .footer .social-links {
+    justify-content: center;
+  }
+  
+  .footer .footer-links ul a:hover {
+    padding-left: 0; /* Évite un décalage asymétrique sur mobile centré */
+    color: var(--brand-gold, #C5A048);
+  }
+  
+  .footer-btn-cta {
+    width: 100%; /* Le bouton prend toute la largeur sur mobile pour faciliter le clic tactile */
+    text-align: center;
+  }
 }
 /*--------------------------------------------------------------
 # Preloader — MAHE'S SERVICES Premium Design
