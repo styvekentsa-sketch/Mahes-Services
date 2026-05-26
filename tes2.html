@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /*--------------------------------------------------------------
+# Emergency Reset & Structural Overrides
+--------------------------------------------------------------*/
+header.header {
+  background-color: #1A2B48 !important; /* Force le Bleu Navy profond en arrière-plan */
+  padding: 15px 0;
+  transition: all 0.5s;
+  z-index: 997;
+}
+
+/* Forcer la liste du menu à s'aligner horizontalement */
+.navmenu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.navmenu li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+}
+
+.navmenu a, .navmenu a:focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navmenu a:hover, .navmenu .active {
+  color: var(--brand-gold, #C5A048) !important;
+}
+
+/* Correction de la boîte du Mega Menu sur écran d'ordinateur */
+@media (min-width: 1200px) {
+  .mega-menu-panel {
+    background-color: #1A2B48 !important;
+    border-bottom: 3px solid #C5A048 !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+}
+
+/* Masquer la boîte de recherche par défaut */
+.fullscreen-search-overlay.id-hidden {
+  display: none !important;
+  opacity: 0;
+  visibility: hidden;
+}
+</style>
+<body>
+    <header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+      <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
+      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        
+        <li class="dropdown mega-menu-trigger">
+          <a href="booking.html"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <div class="mega-menu-panel">
+            <div class="container-fluid">
+              <div class="row g-3">
+                
+                <div class="col-lg-4 mega-col">
+                  <h5 class="mega-title"><i class="bi bi-stars text-gold me-2"></i>Cleaning &amp; Care</h5>
+                  <ul class="mega-links">
+                    <li><a href="service-cleaning.html"><strong>General Cleaning</strong><span class="d-block text-muted">Houses, Offices &amp; Commercial</span></a></li>
+                    <li><a href="service-car-detailing.html"><strong>Vehicle Detailing</strong><span class="d-block text-muted">Interior &amp; Exterior Showroom Spa</span></a></li>
+                    <li><a href="service-shoes.html"><strong>Professional Shoe Cleaning</strong><span class="d-block text-muted">Luxury Care &amp; Stain Removal</span></a></li>
+                  </ul>
+                </div>
+                
+                <div class="col-lg-4 mega-col">
+                  <h5 class="mega-title"><i class="bi bi-truck text-gold me-2"></i>Professional Logistics</h5>
+                  <ul class="mega-links">
+                    <li><a href="service-rideshare.html"><strong>Medical Transport &amp; Courier</strong><span class="d-block text-muted">Appointments &amp; Secure Document Runs</span></a></li>
+                    <li><a href="service-rideshare.html"><strong>Dangerous Goods (TDG)</strong><span class="d-block text-muted">Transport Canada Certified Safety</span></a></li>
+                    <li><a href="service-rideshare.html"><strong>Rideshare &amp; Transportation</strong><span class="d-block text-muted">Safe Local Travel &amp; Private Driving</span></a></li>
+                  </ul>
+                </div>
+                
+                <div class="col-lg-4 mega-col">
+                  <h5 class="mega-title"><i class="bi bi-grid-1x2 text-gold me-2"></i>Lifestyle &amp; Craft</h5>
+                  <ul class="mega-links">
+                    <li><a href="service-refurbishment.html"><strong>Interior &amp; Exterior Refurbish</strong><span class="d-block text-muted">Painting, Minor Repairs &amp; Mounting</span></a></li>
+                    <li><a href="service-errands.html"><strong>Grocery Shopping &amp; Errands</strong><span class="d-block text-muted">Bespoke Personal Lifestyle Assistance</span></a></li>
+                    <li><a href="service-errands.html"><strong>Pastry &amp; Donut Services</strong><span class="d-block text-muted">Fresh Quality Homemade Orders</span></a></li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li><a href="certification.html">Certifications</a></li>
+        <li><a href="coverage.html">Coverage Area</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="#faq-section">FAQ</a></li>
+        <li><a href="contact.html">Join Us</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    <div class="header-actions d-flex align-items-center">
+      
+      <button class="btn-search-trigger" id="searchTriggerBtn" type="button" title="Search"><i class="bi bi-search"></i></button>
+      
+      <div class="lang-selector dropdown mx-2">
+        <button class="btn-lang dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-globe me-1"></i> EN
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm" style="background: rgba(26, 43, 72, 0.95); backdrop-filter: blur(10px);">
+          <li><a class="dropdown-item text-white small" href="#">English (CA)</a></li>
+          <li><a class="dropdown-item text-white-50 small" href="#">Français (FR)</a></li>
+        </ul>
+      </div>
+
+      <a href="contact.html" class="btn-auth me-2"><i class="bi bi-person-circle me-1"></i> <span>Se connecter</span></a>
+
+      <a href="booking.html" class="btn-cta d-none d-md-inline-block">Get a Quote</a>
+    </div>
+
+  </div>
+</header>
+
+<div class="fullscreen-search-overlay id-hidden" id="searchOverlayHud">
+  <button class="btn-close-search" id="searchCloseBtn" type="button"><i class="bi bi-x-lg"></i></button>
+  <div class="search-overlay-content">
+    <h3 class="text-white mb-4" style="font-family: 'Montserrat', sans-serif; font-weight: 700;">What service are you looking for?</h3>
+    <div class="search-field-box">
+      <input type="text" class="form-control" id="smartSearchInput" placeholder="Type here (e.g., car detailing, TDG certified...)" autocomplete="off">
+      <i class="bi bi-search search-field-icon"></i>
+    </div>
+  </div>
+</div>
+</body>
+</html>
