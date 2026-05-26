@@ -7,59 +7,138 @@
 </head>
 <style>
     /*--------------------------------------------------------------
-# Emergency Reset & Structural Overrides
+# Navigation Control Elements & Layout Fixes
 --------------------------------------------------------------*/
 header.header {
-  background-color: #1A2B48 !important; /* Force le Bleu Navy profond en arrière-plan */
+  background-color: #1A2B48 !important; /* Force ton bleu navy officiel */
   padding: 15px 0;
-  transition: all 0.5s;
   z-index: 997;
 }
 
-/* Forcer la liste du menu à s'aligner horizontalement */
-.navmenu ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Alignement et styles des boutons d'actions à droite */
+.header-actions {
   display: flex;
   align-items: center;
 }
 
-.navmenu li {
-  position: relative;
-  padding: 10px 0 10px 28px;
-}
-
-.navmenu a, .navmenu a:focus {
+.btn-search-trigger {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  transition: 0.3s ease;
+  margin-right: 8px;
+}
+
+.btn-search-trigger:hover {
+  border-color: var(--brand-gold, #C5A048);
+  color: var(--brand-gold, #C5A048);
+}
+
+.btn-lang {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
   font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.btn-auth {
+  color: #ffffff;
   text-decoration: none;
-  transition: 0.3s;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: 0.3s ease;
+  margin-right: 10px;
 }
 
-.navmenu a:hover, .navmenu .active {
-  color: var(--brand-gold, #C5A048) !important;
+.btn-auth:hover {
+  background: #ffffff;
+  color: #1A2B48;
 }
 
-/* Correction de la boîte du Mega Menu sur écran d'ordinateur */
-@media (min-width: 1200px) {
-  .mega-menu-panel {
-    background-color: #1A2B48 !important;
-    border-bottom: 3px solid #C5A048 !important;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  }
+/*--------------------------------------------------------------
+# Fullscreen Immersive Search Overlay HUD
+--------------------------------------------------------------*/
+.fullscreen-search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
 }
 
-/* Masquer la boîte de recherche par défaut */
 .fullscreen-search-overlay.id-hidden {
   display: none !important;
   opacity: 0;
   visibility: hidden;
+}
+
+.search-overlay-content {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  text-align: center;
+}
+
+.search-field-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-field-box .form-control {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  padding: 14px 20px !important;
+  border-radius: 30px !important;
+  font-size: 16px !important;
+}
+
+.search-field-box .form-control:focus {
+  border-color: var(--brand-gold, #C5A048) !important;
+  box-shadow: 0 0 10px rgba(197, 160, 72, 0.3) !important;
+}
+
+.search-field-icon {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-close-search {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 26px;
+  transition: 0.3s ease;
+}
+
+.btn-close-search:hover {
+  color: var(--brand-gold, #C5A048);
 }
 </style>
 <body>
@@ -76,44 +155,39 @@ header.header {
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         
-        <li class="dropdown mega-menu-trigger">
+        <li class="dropdown">
           <a href="booking.html"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          <div class="mega-menu-panel">
-            <div class="container-fluid">
-              <div class="row g-3">
-                
-                <div class="col-lg-4 mega-col">
-                  <h5 class="mega-title"><i class="bi bi-stars text-gold me-2"></i>Cleaning &amp; Care</h5>
-                  <ul class="mega-links">
-                    <li><a href="service-cleaning.html"><strong>General Cleaning</strong><span class="d-block text-muted">Houses, Offices &amp; Commercial</span></a></li>
-                    <li><a href="service-car-detailing.html"><strong>Vehicle Detailing</strong><span class="d-block text-muted">Interior &amp; Exterior Showroom Spa</span></a></li>
-                    <li><a href="service-shoes.html"><strong>Professional Shoe Cleaning</strong><span class="d-block text-muted">Luxury Care &amp; Stain Removal</span></a></li>
-                  </ul>
-                </div>
-                
-                <div class="col-lg-4 mega-col">
-                  <h5 class="mega-title"><i class="bi bi-truck text-gold me-2"></i>Professional Logistics</h5>
-                  <ul class="mega-links">
-                    <li><a href="service-rideshare.html"><strong>Medical Transport &amp; Courier</strong><span class="d-block text-muted">Appointments &amp; Secure Document Runs</span></a></li>
-                    <li><a href="service-rideshare.html"><strong>Dangerous Goods (TDG)</strong><span class="d-block text-muted">Transport Canada Certified Safety</span></a></li>
-                    <li><a href="service-rideshare.html"><strong>Rideshare &amp; Transportation</strong><span class="d-block text-muted">Safe Local Travel &amp; Private Driving</span></a></li>
-                  </ul>
-                </div>
-                
-                <div class="col-lg-4 mega-col">
-                  <h5 class="mega-title"><i class="bi bi-grid-1x2 text-gold me-2"></i>Lifestyle &amp; Craft</h5>
-                  <ul class="mega-links">
-                    <li><a href="service-refurbishment.html"><strong>Interior &amp; Exterior Refurbish</strong><span class="d-block text-muted">Painting, Minor Repairs &amp; Mounting</span></a></li>
-                    <li><a href="service-errands.html"><strong>Grocery Shopping &amp; Errands</strong><span class="d-block text-muted">Bespoke Personal Lifestyle Assistance</span></a></li>
-                    <li><a href="service-errands.html"><strong>Pastry &amp; Donut Services</strong><span class="d-block text-muted">Fresh Quality Homemade Orders</span></a></li>
-                  </ul>
-                </div>
+          <ul>
+            
+            <li class="dropdown">
+              <a href="#"><span>Cleaning &amp; Care</span> <i class="bi bi-chevron-right toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="service-cleaning.html">General Cleaning</a></li>
+                <li><a href="service-car-detailing.html">Vehicle Detailing</a></li>
+                <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
+              </ul>
+            </li>
 
-              </div>
-            </div>
-          </div>
+            <li class="dropdown">
+              <a href="#"><span>Professional Logistics</span> <i class="bi bi-chevron-right toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="service-rideshare.html">Medical Transport &amp; Courier</a></li>
+                <li><a href="service-rideshare.html">Dangerous Goods (TDG Certified)</a></li>
+                <li><a href="service-rideshare.html">Rideshare &amp; Transportation</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#"><span>Lifestyle &amp; Craft</span> <i class="bi bi-chevron-right toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbish</a></li>
+                <li><a href="service-errands.html">Grocery Shopping &amp; Errands</a></li>
+                <li><a href="service-errands.html">Pastry &amp; Donut Services</a></li>
+              </ul>
+            </li>
+
+          </ul>
         </li>
-
         <li><a href="certification.html">Certifications</a></li>
         <li><a href="coverage.html">Coverage Area</a></li>
         <li><a href="reviews.html">Reviews</a></li>
@@ -123,21 +197,21 @@ header.header {
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </nav>
 
-    <div class="header-actions d-flex align-items-center">
+    <div class="header-actions d-flex align-items-center gap-2">
       
       <button class="btn-search-trigger" id="searchTriggerBtn" type="button" title="Search"><i class="bi bi-search"></i></button>
       
-      <div class="lang-selector dropdown mx-2">
+      <div class="lang-selector dropdown">
         <button class="btn-lang dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
           <i class="bi bi-globe me-1"></i> EN
         </button>
-        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm" style="background: rgba(26, 43, 72, 0.95); backdrop-filter: blur(10px);">
+        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm mt-2" style="background: #1A2B48;">
           <li><a class="dropdown-item text-white small" href="#">English (CA)</a></li>
           <li><a class="dropdown-item text-white-50 small" href="#">Français (FR)</a></li>
         </ul>
       </div>
 
-      <a href="contact.html" class="btn-auth me-2"><i class="bi bi-person-circle me-1"></i> <span>Se connecter</span></a>
+      <a href="contact.html" class="btn-auth"><i class="bi bi-person-circle me-1"></i> <span>Se connecter</span></a>
 
       <a href="booking.html" class="btn-cta d-none d-md-inline-block">Get a Quote</a>
     </div>
@@ -155,5 +229,42 @@ header.header {
     </div>
   </div>
 </div>
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchTriggerBtn = document.getElementById('searchTriggerBtn');
+  const searchOverlayHud = document.getElementById('searchOverlayHud');
+  const searchCloseBtn = document.getElementById('searchCloseBtn');
+  const smartSearchInput = document.getElementById('smartSearchInput');
+
+  if (searchTriggerBtn && searchOverlayHud && searchCloseBtn) {
+    searchTriggerBtn.addEventListener('click', function() {
+      searchOverlayHud.classList.remove('id-hidden');
+      setTimeout(() => smartSearchInput.focus(), 150);
+    });
+
+    searchCloseBtn.addEventListener('click', function() {
+      searchOverlayHud.classList.add('id-hidden');
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !searchOverlayHud.classList.contains('id-hidden')) {
+        searchOverlayHud.classList.add('id-hidden');
+      }
+    });
+  }
+});
+</script>
+
+
 </body>
 </html>
