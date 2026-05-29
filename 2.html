@@ -334,6 +334,41 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   }
+
+
+/**
+ * ========================================================
+ * MOBILE NAVIGATION TOGGLE SCRIPT (Le correctif du bouton)
+ * ========================================================
+ */
+document.addEventListener('DOMContentLoaded', function() {
+  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+  const body = document.querySelector('body');
+
+  if (mobileNavToggleBtn) {
+    mobileNavToggleBtn.addEventListener('click', function(e) {
+      // Bloque le défilement de la page en arrière-plan
+      body.classList.toggle('mobile-nav-active');
+      
+      // Change l'icône (Passe des 3 barres à la croix X)
+      this.classList.toggle('bi-list');
+      this.classList.toggle('bi-x');
+    });
+  }
+
+  // Fermer le menu mobile automatiquement si on clique sur un lien classique
+  document.querySelectorAll('#navmenu a:not(.mega-toggle)').forEach(link => {
+    link.addEventListener('click', () => {
+      if (body.classList.contains('mobile-nav-active')) {
+        body.classList.remove('mobile-nav-active');
+        mobileNavToggleBtn.classList.add('bi-list');
+        mobileNavToggleBtn.classList.remove('bi-x');
+      }
+    });
+  });
+});
+
+
 });
 </script>
 
