@@ -1,377 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAHE'S SERVICES - Navigation</title>
 
-    <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  
+  <style>
+    /*--------------------------------------------------------------
+    # Base Header & Transparency
+    --------------------------------------------------------------*/
+    .header {
+      background-color: transparent !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: none !important;
+    }
 
-  <link href="assets/css/main.css" rel="stylesheet">
+    .header.scrolled, .header.sticked {
+      background-color: rgba(26, 43, 72, 0.95) !important;
+      border-bottom: none !important;
+    }
+
+    /*--------------------------------------------------------------
+    # Advanced Multi-Mega Menu Architecture
+    --------------------------------------------------------------*/
+    .mega-menu-wrapper {
+      position: static !important;
+    }
+
+    .mega-menu-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 2px solid var(--brand-gold, #C5A048);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 40px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    @media (min-width: 1200px) {
+      .mega-menu-wrapper:hover .mega-menu-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+    }
+
+    .mega-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 10px;
+    }
+
+    .text-gold { color: var(--brand-gold, #C5A048) !important; }
+
+    /* Desktop Lists Styling */
+    .navmenu .mega-menu-panel ul.mega-list {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .navmenu .mega-menu-panel ul.mega-list li {
+      display: block !important;
+      padding: 0 !important;
+      margin-bottom: 20px !important;
+    }
+
+    .navmenu .mega-menu-panel ul.mega-list a {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      text-decoration: none;
+      transition: 0.3s ease;
+      white-space: normal !important;
+      line-height: 1.4 !important;
+      padding: 0 !important;
+    }
+
+    .mega-list a strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      transition: 0.3s ease;
+      margin-bottom: 4px !important; 
+    }
+
+    .mega-list a span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .mega-list a:hover strong {
+      color: var(--brand-gold, #C5A048);
+      transform: translateX(5px);
+    }
+
+    .highlight-column {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px dashed rgba(197, 160, 72, 0.3);
+    }
+
+    .btn-mega-gold {
+      display: inline-block !important;
+      background: transparent !important;
+      color: var(--brand-gold, #C5A048) !important;
+      border: 1px solid var(--brand-gold, #C5A048) !important;
+      padding: 8px 16px !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      text-transform: uppercase !important;
+      border-radius: 4px !important;
+      transition: 0.3s !important;
+      text-decoration: none !important;
+      margin-top: 15px !important;
+    }
+
+    .btn-mega-gold:hover {
+      background: var(--brand-gold, #C5A048) !important;
+      color: #1A2B48 !important;
+    }
+
+    /*--------------------------------------------------------------
+    # Mobile Mega Menu Adjustments
+    --------------------------------------------------------------*/
+    @media (max-width: 1199px) {
+      .mega-menu-panel {
+        position: static !important;
+        transform: none !important;
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: none !important;
+        border-left: 2px solid var(--brand-gold, #C5A048) !important;
+        border-radius: 0 8px 8px 0 !important;
+        box-shadow: none !important;
+        padding: 15px 15px 5px 20px !important;
+        margin-top: 10px !important;
+        margin-bottom: 15px !important;
+        display: none; 
+      }
+
+      .mega-menu-panel.active-mobile {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+
+      .mega-column {
+        margin-bottom: 25px !important;
+      }
+      .mega-column:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      .mega-heading {
+        font-size: 13px !important;
+        margin-bottom: 12px !important;
+        padding-bottom: 8px !important;
+      }
+
+      .navmenu .mega-menu-panel ul.mega-list li {
+        margin-bottom: 15px !important;
+      }
+
+      .mega-list a strong { font-size: 13px !important; }
+      .mega-list a span { font-size: 11px !important; line-height: 1.3 !important; }
+      .highlight-column { padding: 15px !important; }
+    }
+
+    @media (max-width: 575px) {
+      .navmenu .mega-menu-panel ul.mega-list a {
+        padding: 5px 0 !important;
+      }
+    }
+
+    /*================================================================
+      MOBILE NAVIGATION OVERLAY (LE CORRECTIF MANQUANT)
+    =================================================================*/
+    .mobile-nav-toggle {
+      color: #ffffff;
+      font-size: 32px;
+      cursor: pointer;
+      line-height: 0;
+      transition: 0.3s;
+      z-index: 9999;
+    }
+
+    @media (max-width: 1199px) {
+      .navmenu ul {
+        display: none;
+      }
+    }
+
+    body.mobile-nav-active {
+      overflow: hidden;
+    }
+
+    body.mobile-nav-active .navmenu {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.98);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 9998;
+      padding: 80px 20px 30px 20px;
+      overflow-y: auto;
+      transition: all 0.4s ease;
+    }
+
+    body.mobile-nav-active .navmenu > ul {
+      display: block;
+    }
+
+    body.mobile-nav-active .navmenu a {
+      font-size: 16px;
+      padding: 12px 0;
+      color: #ffffff;
+    }
+
+    body.mobile-nav-active .mobile-nav-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      color: var(--brand-gold, #C5A048);
+    }
+  </style>
 </head>
-<style>
-   /*--------------------------------------------------------------
-# Advanced Multi-Mega Menu Architecture (FULLY RESPONSIVE)
---------------------------------------------------------------*/
-/* 1. Transparence forcée de la barre de navigation */
-.header {
-  background-color: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: none !important;
-}
 
-.header.scrolled, .header.sticked {
-  background-color: rgba(26, 43, 72, 0.95) !important;
-  border-bottom: none !important;
-}
+<body style="background-color: #1A2B48;"> <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
-/* Base Trigger Styling */
-.mega-menu-wrapper {
-  position: static !important;
-}
+      <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+        <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
+        <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0; color:white;">MAHE'S <br> <span style="color:#C5A048;">SERVICES</span></h1>
+      </a>
 
-/* The Glass Panel (Desktop) */
-.mega-menu-panel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  background: rgba(17, 24, 39, 0.97);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-top: 2px solid var(--brand-gold, #C5A048);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 40px 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(15px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 9999;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-}
-
-@media (min-width: 1200px) {
-  .mega-menu-wrapper:hover .mega-menu-panel {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-}
-
-.mega-heading {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 25px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 10px;
-}
-
-.text-gold { color: var(--brand-gold, #C5A048) !important; }
-
-/* Desktop Lists Styling */
-.navmenu .mega-menu-panel ul.mega-list {
-  display: block !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.navmenu .mega-menu-panel ul.mega-list li {
-  display: block !important;
-  padding: 0 !important;
-  margin-bottom: 20px !important;
-}
-
-.navmenu .mega-menu-panel ul.mega-list a {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  text-decoration: none;
-  transition: 0.3s ease;
-  white-space: normal !important;
-  line-height: 1.4 !important;
-  padding: 0 !important;
-}
-
-.mega-list a strong {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 600;
-  transition: 0.3s ease;
-  margin-bottom: 4px !important; 
-}
-
-.mega-list a span {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.mega-list a:hover strong {
-  color: var(--brand-gold, #C5A048);
-  transform: translateX(5px);
-}
-
-.highlight-column {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 8px;
-  padding: 20px;
-  border: 1px dashed rgba(197, 160, 72, 0.3);
-}
-
-.btn-mega-gold {
-  display: inline-block !important;
-  background: transparent !important;
-  color: var(--brand-gold, #C5A048) !important;
-  border: 1px solid var(--brand-gold, #C5A048) !important;
-  padding: 8px 16px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  text-transform: uppercase !important;
-  border-radius: 4px !important;
-  transition: 0.3s !important;
-  text-decoration: none !important;
-  margin-top: 15px !important;
-}
-
-.btn-mega-gold:hover {
-  background: var(--brand-gold, #C5A048) !important;
-  color: #1A2B48 !important;
-}
-
-/* =================================================================
-   NOUVEAU : AJUSTEMENTS 100% RESPONSIVE (Mobiles & Tablettes)
-================================================================== */
-@media (max-width: 1199px) {
-  /* Réinitialisation de la boîte de verre pour s'intégrer au menu mobile */
-  .mega-menu-panel {
-    position: static !important;
-    transform: none !important;
-    background: rgba(255, 255, 255, 0.02) !important; /* Léger fond pour distinguer le sous-menu */
-    border: none !important;
-    border-left: 2px solid var(--brand-gold, #C5A048) !important; /* Ligne d'accentuation à gauche */
-    border-radius: 0 8px 8px 0 !important;
-    box-shadow: none !important;
-    padding: 15px 15px 5px 20px !important; /* Marges réduites pour petits écrans */
-    margin-top: 10px !important;
-    margin-bottom: 15px !important;
-    display: none; 
-  }
-
-  /* Affichage au clic (géré par JS) */
-  .mega-menu-panel.active-mobile {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  /* Espacement des colonnes qui s'empilent verticalement sur mobile */
-  .mega-column {
-    margin-bottom: 25px !important;
-  }
-  .mega-column:last-child {
-    margin-bottom: 0 !important;
-  }
-
-  /* Réduction de la taille des polices pour gagner de la place */
-  .mega-heading {
-    font-size: 13px !important;
-    margin-bottom: 12px !important;
-    padding-bottom: 8px !important;
-  }
-
-  .navmenu .mega-menu-panel ul.mega-list li {
-    margin-bottom: 15px !important; /* Réduit l'espace vertical sur mobile */
-  }
-
-  .mega-list a strong {
-    font-size: 13px !important;
-  }
-
-  .mega-list a span {
-    font-size: 11px !important;
-    line-height: 1.3 !important;
-  }
-
-  .highlight-column {
-    padding: 15px !important;
-  }
-}
-
-/* Ajustements extrêmes pour les très petits téléphones (iPhone SE, etc.) */
-@media (max-width: 575px) {
-  .navmenu .mega-menu-panel ul.mega-list a {
-    padding: 5px 0 !important; /* Facilite le clic tactile */
-  }
-}
-</style>
-<body>
-    <header id="header" class="header d-flex align-items-center sticky-top">
-  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-      <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
-      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
-    </a>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        
-        <li class="mega-menu-wrapper">
-          <a href="#" class="mega-toggle"><span>Our Solutions</span> <i class="bi bi-chevron-down"></i></a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
           
-          <div class="mega-menu-panel glass-panel-dark">
-            <div class="container-fluid">
-              <div class="row g-4">
-                
-                <div class="col-lg-3 col-md-6 mega-column">
-                  <h4 class="mega-heading"><i class="bi bi-stars text-gold me-2"></i>Cleaning & Facilities</h4>
-                  <ul class="mega-list">
-                    <li><a href="service-cleaning.html"><strong>Residential Cleaning</strong><span>Houses & Apartments</span></a></li>
-                    <li><a href="service-commercial.html"><strong>Commercial Cleaning</strong><span>Offices & Retail Spaces</span></a></li>
-                    <li><a href="service-car-detailing.html"><strong>Auto Detailing Spa</strong><span>Interior & Exterior Restoration</span></a></li>
-                    <li><a href="service-shoes.html"><strong>Shoe Care & Restoration</strong><span>Deep Cleaning & Pick-up</span></a></li>
-                  </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6 mega-column">
-                  <h4 class="mega-heading"><i class="bi bi-truck text-gold me-2"></i>Secure Logistics</h4>
-                  <ul class="mega-list">
-                    <li><a href="service-medical.html"><strong>Medical Courier</strong><span>Lab Samples & Prescriptions</span></a></li>
-                    <li><a href="service-tdg.html"><strong>Dangerous Goods (TDG)</strong><span>WHMIS Certified Transport</span></a></li>
-                    <li><a href="service-rideshare.html"><strong>Rideshare & Transit</strong><span>Appointments & Local Travel</span></a></li>
-                    <li><a href="service-freight.html"><strong>Corporate Freight</strong><span>[Future] B2B Deliveries</span></a></li>
-                  </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6 mega-column">
-                  <h4 class="mega-heading"><i class="bi bi-house-gear text-gold me-2"></i>Property & Lifestyle</h4>
-                  <ul class="mega-list">
-                    <li><a href="service-refurbishment.html"><strong>Property Refurbishment</strong><span>Painting & Minor Repairs</span></a></li>
-                    <li><a href="service-errands.html"><strong>Grocery & Errands</strong><span>Personal Assistance</span></a></li>
-                    <li><a href="service-pastry.html"><strong>Pastry & Donut Services</strong><span>Events & Corporate Gatherings</span></a></li>
-                  </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6 mega-column highlight-column">
-                  <h4 class="mega-heading text-white"><i class="bi bi-shield-check text-gold me-2"></i>Trust & Compliance</h4>
-                  <div class="compliance-box mt-3">
-                    <p class="small text-white-50 mb-2">Reg. FM1071979</p>
-                    <div class="d-flex align-items-center mb-2">
-                      <i class="bi bi-patch-check-fill text-success fs-5 me-2"></i>
-                      <span class="text-white small fw-bold">Transport Canada (TDG)</span>
-                    </div>
-                    <div class="d-flex align-items-center mb-3">
-                      <i class="bi bi-patch-check-fill text-success fs-5 me-2"></i>
-                      <span class="text-white small fw-bold">WHMIS 2015 Certified</span>
-                    </div>
-                    <a href="certification.html" class="btn-mega-gold">View Certifications</a>
+          <li class="mega-menu-wrapper">
+            <a href="#" class="mega-toggle"><span>Our Solutions</span> <i class="bi bi-chevron-down ms-1"></i></a>
+            
+            <div class="mega-menu-panel glass-panel-dark">
+              <div class="container-fluid">
+                <div class="row g-4">
+                  
+                  <div class="col-lg-3 col-md-6 mega-column">
+                    <h4 class="mega-heading"><i class="bi bi-stars text-gold me-2"></i>Cleaning & Facilities</h4>
+                    <ul class="mega-list">
+                      <li><a href="service-cleaning.html"><strong>Residential Cleaning</strong><span>Houses & Apartments</span></a></li>
+                      <li><a href="service-commercial.html"><strong>Commercial Cleaning</strong><span>Offices & Retail Spaces</span></a></li>
+                      <li><a href="service-car-detailing.html"><strong>Auto Detailing Spa</strong><span>Interior & Exterior Restoration</span></a></li>
+                      <li><a href="service-shoes.html"><strong>Shoe Care & Restoration</strong><span>Deep Cleaning & Pick-up</span></a></li>
+                    </ul>
                   </div>
-                </div>
 
+                  <div class="col-lg-3 col-md-6 mega-column">
+                    <h4 class="mega-heading"><i class="bi bi-truck text-gold me-2"></i>Secure Logistics</h4>
+                    <ul class="mega-list">
+                      <li><a href="service-medical.html"><strong>Medical Courier</strong><span>Lab Samples & Prescriptions</span></a></li>
+                      <li><a href="service-tdg.html"><strong>Dangerous Goods (TDG)</strong><span>WHMIS Certified Transport</span></a></li>
+                      <li><a href="service-rideshare.html"><strong>Rideshare & Transit</strong><span>Appointments & Local Travel</span></a></li>
+                      <li><a href="service-freight.html"><strong>Corporate Freight</strong><span>[Future] B2B Deliveries</span></a></li>
+                    </ul>
+                  </div>
+
+                  <div class="col-lg-3 col-md-6 mega-column">
+                    <h4 class="mega-heading"><i class="bi bi-house-gear text-gold me-2"></i>Property & Lifestyle</h4>
+                    <ul class="mega-list">
+                      <li><a href="service-refurbishment.html"><strong>Property Refurbishment</strong><span>Painting & Minor Repairs</span></a></li>
+                      <li><a href="service-errands.html"><strong>Grocery & Errands</strong><span>Personal Assistance</span></a></li>
+                      <li><a href="service-pastry.html"><strong>Pastry & Donut Services</strong><span>Events & Corporate Gatherings</span></a></li>
+                    </ul>
+                  </div>
+
+                  <div class="col-lg-3 col-md-6 mega-column highlight-column">
+                    <h4 class="mega-heading text-white"><i class="bi bi-shield-check text-gold me-2"></i>Trust & Compliance</h4>
+                    <div class="compliance-box mt-3">
+                      <p class="small text-white-50 mb-2">Reg. FM1071979</p>
+                      <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-patch-check-fill text-success fs-5 me-2"></i>
+                        <span class="text-white small fw-bold">Transport Canada (TDG)</span>
+                      </div>
+                      <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-patch-check-fill text-success fs-5 me-2"></i>
+                        <span class="text-white small fw-bold">WHMIS 2015 Certified</span>
+                      </div>
+                      <a href="certification.html" class="btn-mega-gold">View Certifications</a>
+                    </div>
+                  </div>
+
+                </div>
               </div>
             </div>
-          </div>
-        </li>
-        <li><a href="coverage.html">Coverage Area</a></li>
-        <li><a href="contact.html">Contact Hub</a></li>
-      </ul>
-      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-    </nav>
+          </li>
+          <li><a href="coverage.html">Coverage Area</a></li>
+          <li><a href="contact.html">Contact Hub</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
 
-    <div class="header-actions d-flex align-items-center gap-3">
-      <div class="lang-selector">
-        <span class="text-white fw-bold small">EN</span> <span class="text-white-50">|</span> <a href="#" class="text-white-50 small text-decoration-none">FR</a>
+      <div class="header-actions d-flex align-items-center gap-3">
+        <a href="booking.html" class="btn btn-primary" style="background-color: #C5A048; border: none; font-weight: 600;">Dispatch Booking</a>
       </div>
-      <a href="contact.html" class="btn-auth d-none d-sm-inline-block"><i class="bi bi-person-circle me-1"></i> Client Portal</a>
-      <a href="booking.html" class="btn-cta">Dispatch Booking</a>
+
     </div>
+  </header>
 
-  </div>
-</header>
-
-
-
-
-
-<script>
+  <script>
     /**
- * Mega Menu Mobile Integration Handler
- */
-document.addEventListener('DOMContentLoaded', function() {
-  const megaToggle = document.querySelector('.mega-toggle');
-  const megaPanel = document.querySelector('.mega-menu-panel');
-
-  if (megaToggle && megaPanel) {
-    megaToggle.addEventListener('click', function(e) {
-      // Only execute this logic on mobile screens
-      if (window.innerWidth < 1200) {
-        e.preventDefault();
-        megaPanel.classList.toggle('active-mobile');
-        
-        // Toggle the chevron icon direction
-        const icon = this.querySelector('i');
-        if (megaPanel.classList.contains('active-mobile')) {
-          icon.classList.remove('bi-chevron-down');
-          icon.classList.add('bi-chevron-up');
-        } else {
-          icon.classList.remove('bi-chevron-up');
-          icon.classList.add('bi-chevron-down');
-        }
-      }
-    });
-  }
-
-
-/**
- * ========================================================
- * MOBILE NAVIGATION TOGGLE SCRIPT (Le correctif du bouton)
- * ========================================================
- */
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-  const body = document.querySelector('body');
-
-  if (mobileNavToggleBtn) {
-    mobileNavToggleBtn.addEventListener('click', function(e) {
-      // Bloque le défilement de la page en arrière-plan
-      body.classList.toggle('mobile-nav-active');
+     * SCRIPT UNIFIÉ : Gère à la fois le menu mobile et le Mega Menu accordéon
+     */
+    document.addEventListener('DOMContentLoaded', function() {
       
-      // Change l'icône (Passe des 3 barres à la croix X)
-      this.classList.toggle('bi-list');
-      this.classList.toggle('bi-x');
-    });
-  }
+      // 1. Gestion du Mega Menu en mode mobile (Accordéon)
+      const megaToggle = document.querySelector('.mega-toggle');
+      const megaPanel = document.querySelector('.mega-menu-panel');
 
-  // Fermer le menu mobile automatiquement si on clique sur un lien classique
-  document.querySelectorAll('#navmenu a:not(.mega-toggle)').forEach(link => {
-    link.addEventListener('click', () => {
-      if (body.classList.contains('mobile-nav-active')) {
-        body.classList.remove('mobile-nav-active');
-        mobileNavToggleBtn.classList.add('bi-list');
-        mobileNavToggleBtn.classList.remove('bi-x');
+      if (megaToggle && megaPanel) {
+        megaToggle.addEventListener('click', function(e) {
+          if (window.innerWidth < 1200) {
+            e.preventDefault();
+            megaPanel.classList.toggle('active-mobile');
+            
+            const icon = this.querySelector('i');
+            if (megaPanel.classList.contains('active-mobile')) {
+              icon.classList.remove('bi-chevron-down');
+              icon.classList.add('bi-chevron-up');
+            } else {
+              icon.classList.remove('bi-chevron-up');
+              icon.classList.add('bi-chevron-down');
+            }
+          }
+        });
       }
+
+      // 2. Gestion du bouton d'ouverture principal (Hamburger)
+      const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+      const body = document.querySelector('body');
+
+      if (mobileNavToggleBtn) {
+        mobileNavToggleBtn.addEventListener('click', function(e) {
+          body.classList.toggle('mobile-nav-active');
+          this.classList.toggle('bi-list');
+          this.classList.toggle('bi-x');
+        });
+      }
+
+      // 3. Fermer le menu mobile si on clique sur un lien classique
+      document.querySelectorAll('#navmenu a:not(.mega-toggle)').forEach(link => {
+        link.addEventListener('click', () => {
+          if (body.classList.contains('mobile-nav-active')) {
+            body.classList.remove('mobile-nav-active');
+            if(mobileNavToggleBtn) {
+              mobileNavToggleBtn.classList.add('bi-list');
+              mobileNavToggleBtn.classList.remove('bi-x');
+            }
+          }
+        });
+      });
+
     });
-  });
-});
-
-
-});
-</script>
-
+  </script>
 
 </body>
 </html>
