@@ -22,8 +22,8 @@
 # Advanced Multi-Mega Menu Architecture
 --------------------------------------------------------------*/
 .header {
-  background-color: #1A2B48 !important;
-  border-bottom: 1px solid rgba(197, 160, 72, 0.2);
+  background-color: transparent !important; /* Rend la barre de navigation transparente */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Ligne subtile pour délimiter l'en-tête */
 }
 
 /* Base Trigger Styling */
@@ -37,7 +37,7 @@
   top: 100%;
   left: 0;
   width: 100%;
-  background: rgba(17, 24, 39, 0.98);
+  background: rgba(17, 24, 39, 0.97); /* Légèrement plus opaque pour une meilleure lisibilité */
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-top: 2px solid var(--brand-gold, #C5A048);
@@ -82,14 +82,17 @@
 }
 
 .mega-list li {
-  margin-bottom: 18px;
+  margin-bottom: 22px; /* Un peu plus d'espace entre les éléments pour aérer le design */
 }
 
+/* --- LE CORRECTIF CONTRE LE CHEVAUCHEMENT DES TEXTES --- */
 .mega-list a {
   display: flex;
   flex-direction: column;
   text-decoration: none;
   transition: 0.3s ease;
+  white-space: normal !important; /* Force le texte à revenir à la ligne au lieu de déborder */
+  line-height: 1.4;
 }
 
 .mega-list a strong {
@@ -98,12 +101,12 @@
   color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
   transition: 0.3s ease;
+  margin-bottom: 4px; /* Sépare proprement le titre de la petite description */
 }
 
 .mega-list a span {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
-  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .mega-list a:hover strong {
@@ -131,6 +134,7 @@
   border-radius: 4px;
   transition: 0.3s;
   text-decoration: none;
+  margin-top: 15px; /* Décolle le bouton du texte au-dessus */
 }
 
 .btn-mega-gold:hover {
@@ -147,7 +151,7 @@
     border: none;
     box-shadow: none;
     padding: 15px;
-    display: none; /* Handled by JS */
+    display: none; 
   }
   .mega-menu-panel.active-mobile {
     display: block;
