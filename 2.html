@@ -3,34 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAHE'S SERVICES - Navigation</title>
+  <title>MAHE'S SERVICES - Navigation Parfaite</title>
 
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   
   <style>
-    /*--------------------------------------------------------------
-    # Base Header & Transparency
-    --------------------------------------------------------------*/
+    /* ==========================================================================
+       1. RÉTABLISSEMENT DES STYLES DE BASE DU MENU PRINCIPAL (Le correctif du bug)
+       ========================================================================== */
+    body {
+      background-color: #1A2B48; /* Fond sombre pour voir le menu transparent */
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
     .header {
       background-color: transparent !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-      box-shadow: none !important;
+      padding: 15px 0;
+      transition: all 0.3s ease;
+      z-index: 997;
     }
 
-    .header.scrolled, .header.sticked {
-      background-color: rgba(26, 43, 72, 0.95) !important;
-      border-bottom: none !important;
+    /* Le Logo */
+    .header .logo h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .header .logo h1 span { color: #C5A048; }
+    
+    /* Alignement Horizontal du Menu Principal */
+    .navmenu ul {
+      margin: 0;
+      padding: 0;
+      display: flex; /* Force l'alignement horizontal */
+      align-items: center;
+      list-style: none; /* Enlève les puces */
+      gap: 25px; /* Espace entre Home, About Us, Our Solutions... */
     }
 
-    /*--------------------------------------------------------------
-    # Advanced Multi-Mega Menu Architecture
-    --------------------------------------------------------------*/
+    .navmenu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .navmenu a:hover, .navmenu .active {
+      color: #C5A048;
+    }
+
+    .navmenu li { position: relative; }
+
+    /* ==========================================================================
+       2. LE MEGA MENU (Transparence & Glassmorphism)
+       ========================================================================== */
     .mega-menu-wrapper {
       position: static !important;
     }
@@ -43,7 +84,7 @@
       background: rgba(17, 24, 39, 0.97);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border-top: 2px solid var(--brand-gold, #C5A048);
+      border-top: 2px solid #C5A048;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       padding: 40px 0;
       opacity: 0;
@@ -74,18 +115,13 @@
       padding-bottom: 10px;
     }
 
-    .text-gold { color: var(--brand-gold, #C5A048) !important; }
-
-    /* Desktop Lists Styling */
+    /* Briser l'héritage horizontal pour les sous-listes du Mega Menu */
     .navmenu .mega-menu-panel ul.mega-list {
-      display: block !important;
-      padding: 0 !important;
-      margin: 0 !important;
+      display: block !important; 
     }
 
     .navmenu .mega-menu-panel ul.mega-list li {
       display: block !important;
-      padding: 0 !important;
       margin-bottom: 20px !important;
     }
 
@@ -93,20 +129,16 @@
       display: flex !important;
       flex-direction: column !important;
       align-items: flex-start !important;
-      text-decoration: none;
-      transition: 0.3s ease;
       white-space: normal !important;
       line-height: 1.4 !important;
-      padding: 0 !important;
+      color: rgba(255,255,255,0.9);
     }
 
     .mega-list a strong {
-      font-family: 'Montserrat', sans-serif;
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.9);
       font-weight: 600;
-      transition: 0.3s ease;
-      margin-bottom: 4px !important; 
+      margin-bottom: 4px;
+      transition: 0.3s;
     }
 
     .mega-list a span {
@@ -115,7 +147,7 @@
     }
 
     .mega-list a:hover strong {
-      color: var(--brand-gold, #C5A048);
+      color: #C5A048;
       transform: translateX(5px);
     }
 
@@ -127,80 +159,28 @@
     }
 
     .btn-mega-gold {
-      display: inline-block !important;
-      background: transparent !important;
-      color: var(--brand-gold, #C5A048) !important;
-      border: 1px solid var(--brand-gold, #C5A048) !important;
-      padding: 8px 16px !important;
-      font-size: 12px !important;
-      font-weight: 600 !important;
-      text-transform: uppercase !important;
-      border-radius: 4px !important;
-      transition: 0.3s !important;
-      text-decoration: none !important;
-      margin-top: 15px !important;
+      display: inline-block;
+      background: transparent;
+      color: #C5A048;
+      border: 1px solid #C5A048;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: 0.3s;
+      text-decoration: none;
+      margin-top: 15px;
     }
 
     .btn-mega-gold:hover {
-      background: var(--brand-gold, #C5A048) !important;
-      color: #1A2B48 !important;
+      background: #C5A048;
+      color: #1A2B48;
     }
 
-    /*--------------------------------------------------------------
-    # Mobile Mega Menu Adjustments
-    --------------------------------------------------------------*/
-    @media (max-width: 1199px) {
-      .mega-menu-panel {
-        position: static !important;
-        transform: none !important;
-        background: rgba(255, 255, 255, 0.02) !important;
-        border: none !important;
-        border-left: 2px solid var(--brand-gold, #C5A048) !important;
-        border-radius: 0 8px 8px 0 !important;
-        box-shadow: none !important;
-        padding: 15px 15px 5px 20px !important;
-        margin-top: 10px !important;
-        margin-bottom: 15px !important;
-        display: none; 
-      }
-
-      .mega-menu-panel.active-mobile {
-        display: block !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-      }
-
-      .mega-column {
-        margin-bottom: 25px !important;
-      }
-      .mega-column:last-child {
-        margin-bottom: 0 !important;
-      }
-
-      .mega-heading {
-        font-size: 13px !important;
-        margin-bottom: 12px !important;
-        padding-bottom: 8px !important;
-      }
-
-      .navmenu .mega-menu-panel ul.mega-list li {
-        margin-bottom: 15px !important;
-      }
-
-      .mega-list a strong { font-size: 13px !important; }
-      .mega-list a span { font-size: 11px !important; line-height: 1.3 !important; }
-      .highlight-column { padding: 15px !important; }
-    }
-
-    @media (max-width: 575px) {
-      .navmenu .mega-menu-panel ul.mega-list a {
-        padding: 5px 0 !important;
-      }
-    }
-
-    /*================================================================
-      MOBILE NAVIGATION OVERLAY (LE CORRECTIF MANQUANT)
-    =================================================================*/
+    /* ==========================================================================
+       3. RESPONSIVE & MENU MOBILE
+       ========================================================================== */
     .mobile-nav-toggle {
       color: #ffffff;
       font-size: 32px;
@@ -212,10 +192,30 @@
 
     @media (max-width: 1199px) {
       .navmenu ul {
-        display: none;
+        display: none; /* Cache le menu principal sur mobile */
       }
+      
+      .mega-menu-panel {
+        position: static !important;
+        transform: none !important;
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: none !important;
+        border-left: 2px solid #C5A048 !important;
+        padding: 15px 15px 5px 20px !important;
+        display: none; 
+      }
+
+      .mega-menu-panel.active-mobile {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      
+      .mega-column { margin-bottom: 25px; }
+      .mega-heading { font-size: 13px; margin-bottom: 12px; padding-bottom: 8px; }
     }
 
+    /* Le fond sombre (Overlay) quand le menu mobile est ouvert */
     body.mobile-nav-active {
       overflow: hidden;
     }
@@ -229,34 +229,36 @@
       z-index: 9998;
       padding: 80px 20px 30px 20px;
       overflow-y: auto;
-      transition: all 0.4s ease;
     }
 
     body.mobile-nav-active .navmenu > ul {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     body.mobile-nav-active .navmenu a {
       font-size: 16px;
       padding: 12px 0;
-      color: #ffffff;
     }
 
     body.mobile-nav-active .mobile-nav-toggle {
       position: fixed;
       top: 20px;
       right: 20px;
-      color: var(--brand-gold, #C5A048);
+      color: #C5A048;
     }
   </style>
 </head>
 
-<body style="background-color: #1A2B48;"> <header id="header" class="header d-flex align-items-center sticky-top">
+<body>
+  <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
         <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
-        <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0; color:white;">MAHE'S <br> <span style="color:#C5A048;">SERVICES</span></h1>
+        <h1 class="sitename">MAHE'S <br> <span>SERVICES</span></h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -267,7 +269,7 @@
           <li class="mega-menu-wrapper">
             <a href="#" class="mega-toggle"><span>Our Solutions</span> <i class="bi bi-chevron-down ms-1"></i></a>
             
-            <div class="mega-menu-panel glass-panel-dark">
+            <div class="mega-menu-panel">
               <div class="container-fluid">
                 <div class="row g-4">
                   
@@ -303,8 +305,8 @@
                   <div class="col-lg-3 col-md-6 mega-column highlight-column">
                     <h4 class="mega-heading text-white"><i class="bi bi-shield-check text-gold me-2"></i>Trust & Compliance</h4>
                     <div class="compliance-box mt-3">
-                      <p class="small text-white-50 mb-2">Reg. FM1071979</p>
-                      <div class="d-flex align-items-center mb-2">
+                      <p class="small text-white-50 mb-2" style="margin:0;">Reg. FM1071979</p>
+                      <div class="d-flex align-items-center mb-2 mt-2">
                         <i class="bi bi-patch-check-fill text-success fs-5 me-2"></i>
                         <span class="text-white small fw-bold">Transport Canada (TDG)</span>
                       </div>
@@ -327,19 +329,15 @@
       </nav>
 
       <div class="header-actions d-flex align-items-center gap-3">
-        <a href="booking.html" class="btn btn-primary" style="background-color: #C5A048; border: none; font-weight: 600;">Dispatch Booking</a>
+        <a href="booking.html" class="btn btn-primary" style="background-color: #C5A048; border: none; font-weight: 600; padding: 8px 24px; border-radius: 4px;">Dispatch Booking</a>
       </div>
 
     </div>
   </header>
 
   <script>
-    /**
-     * SCRIPT UNIFIÉ : Gère à la fois le menu mobile et le Mega Menu accordéon
-     */
     document.addEventListener('DOMContentLoaded', function() {
-      
-      // 1. Gestion du Mega Menu en mode mobile (Accordéon)
+      // Mega Menu Mobile (Accordéon)
       const megaToggle = document.querySelector('.mega-toggle');
       const megaPanel = document.querySelector('.mega-menu-panel');
 
@@ -348,20 +346,17 @@
           if (window.innerWidth < 1200) {
             e.preventDefault();
             megaPanel.classList.toggle('active-mobile');
-            
             const icon = this.querySelector('i');
             if (megaPanel.classList.contains('active-mobile')) {
-              icon.classList.remove('bi-chevron-down');
-              icon.classList.add('bi-chevron-up');
+              icon.classList.replace('bi-chevron-down', 'bi-chevron-up');
             } else {
-              icon.classList.remove('bi-chevron-up');
-              icon.classList.add('bi-chevron-down');
+              icon.classList.replace('bi-chevron-up', 'bi-chevron-down');
             }
           }
         });
       }
 
-      // 2. Gestion du bouton d'ouverture principal (Hamburger)
+      // Bouton Hamburger Mobile
       const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
       const body = document.querySelector('body');
 
@@ -372,22 +367,7 @@
           this.classList.toggle('bi-x');
         });
       }
-
-      // 3. Fermer le menu mobile si on clique sur un lien classique
-      document.querySelectorAll('#navmenu a:not(.mega-toggle)').forEach(link => {
-        link.addEventListener('click', () => {
-          if (body.classList.contains('mobile-nav-active')) {
-            body.classList.remove('mobile-nav-active');
-            if(mobileNavToggleBtn) {
-              mobileNavToggleBtn.classList.add('bi-list');
-              mobileNavToggleBtn.classList.remove('bi-x');
-            }
-          }
-        });
-      });
-
     });
   </script>
-
 </body>
 </html>
