@@ -534,53 +534,35 @@
 
 
 <script>
-  // Variable pour cibler la boîte d'affichage des messages
-const chatMessages = document.getElementById('chat-messages');
-
-// 1. Ouvrir / Fermer la fenêtre de discussion
-function toggleAIChat() {
-  const chatWindow = document.getElementById('ai-chat-window');
-  chatWindow.classList.toggle('chat-hidden');
-  
-  // Scrolle automatiquement vers le bas à l'ouverture
-  setTimeout(() => { chatMessages.scrollTop = chatMessages.scrollHeight; }, 100);
-}
-
-// 2. Permettre l'envoi avec la touche Entrée du clavier
-function verifierEntree(event) {
-  if (event.key === 'Enter') {
-    envoyerMessageIA();
-  }
-}
-
-// 3. Traiter et envoyer le message au serveur PHP (Backend)
-async function envoyerMessageIA() {
+  async function envoyerMessageIA() {
   const inputElement = document.getElementById('chat-user-input');
   const messageText = inputElement.value.trim();
 
   if (messageText === "") return;
 
-  // Afficher le message de l'utilisateur dans l'interface
+  // 1. Affichage du message du client dans la boîte de discussion
   ajouterMessageUI(messageText, 'user-message');
-  inputElement.value = ""; // Vide le champ de texte
+  inputElement.value = ""; // Vide le champ d'écriture
 
-  // Afficher l'indicateur d'écriture ("L'IA réfléchit...")
+  // 2. Affichage des 3 petits points de chargement pendant que l'IA réfléchit
   const loadingIndicator = afficherIndicateurEcriture();
   
   try {
-    // Connexion asynchrone avec ton fichier gemini-chat.php
-    const response = await fetch('gemini-chat.php', {
+    // ENVOI DIRECT ET ABSOLU AU BACKEND LARAVEL (PORT 8000)
+    const response = await fetch('http://127.0.0.1:8000/api/gemini-chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify({ message: messageText })
     });
 
     const data = await response.json();
     
-    // Supprimer l'indicateur d'attente
+    // Suppression des points de chargement
     loadingIndicator.remove();
 
-    // Traitement de l'objet JSON natif retourné par l'API Google Gemini
+    // 3. Extraction et affichage de la réponse générée par Gemini
     if (data.candidates && data.candidates[0].content.parts[0].text) {
       let responseIA = data.candidates[0].content.parts[0].text;
       ajouterMessageUI(responseIA, 'bot-message');
@@ -589,32 +571,10 @@ async function envoyerMessageIA() {
     }
 
   } catch (error) {
-    console.error("Erreur de communication :", error);
+    console.error("Erreur de communication avec le serveur :", error);
     loadingIndicator.remove();
     ajouterMessageUI("Une erreur de connexion est survenue. Veuillez réessayer.", 'bot-message');
   }
-}
-
-// Fonction utilitaire : Injecter le code HTML d'un nouveau message
-function ajouterMessageUI(texte, classeStyle) {
-  const messageDiv = document.createElement('div');
-  messageDiv.classList.add('message', classeStyle);
-  messageDiv.innerHTML = `<p>${texte.replace(/\n/g, '<br>')}</p>`;
-  chatMessages.appendChild(messageDiv);
-  
-  // Défilement forcé vers le bas
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-// Fonction utilitaire : Créer l'animation d'attente
-function afficherIndicateurEcriture() {
-  const indicatorDiv = document.createElement('div');
-  indicatorDiv.classList.add('typing-indicator', 'bot-message');
-  indicatorDiv.id = 'typing-loader';
-  indicatorDiv.innerHTML = `<div class="typing-dots"><span></span><span class="ms-1"></span><span class="ms-1"></span></div>`;
-  chatMessages.appendChild(indicatorDiv);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-  return indicatorDiv;
 }
 </script>
 
