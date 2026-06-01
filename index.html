@@ -376,6 +376,47 @@
         </div>
       </div>
     </section>
+
+<section>
+  <!-- ============================================================== -->
+<!-- WIDGET DE CHAT IA - MAHE ASSIST                                -->
+<!-- ============================================================== -->
+<!-- Bouton flottant pour ouvrir le chat -->
+<div id="ai-chat-button" onclick="toggleAIChat()">
+  <i class="bi bi-robot"></i>
+</div>
+
+<!-- Fenêtre de discussion -->
+<div id="ai-chat-window" class="chat-hidden">
+  <div class="chat-header">
+    <div class="d-flex align-items-center">
+      <div class="chat-avatar me-2">
+        <i class="bi bi-robot text-gold"></i>
+      </div>
+      <div>
+        <h5 class="m-0 text-white" style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight:700;">MAHE ASSIST</h5>
+        <span class="chat-status"><i class="bi bi-circle-fill text-success"></i> IA En ligne</span>
+      </div>
+    </div>
+    <button class="btn-close-chat" title="Fermer le chat" onclick="toggleAIChat()"><i class="bi bi-xl"></i></button>
+  </div>
+
+  <!-- Zone où s'affichent les messages -->
+  <div class="chat-body" id="chat-messages">
+    <div class="message bot-message">
+      <p>Bonjour ! Je suis <strong>MAHE ASSIST</strong>, l'assistant virtuel de MAHE'S SERVICES. Comment puis-je vous aider pour vos besoins de nettoyage ou de logistique aujourd'hui ?</p>
+    </div>
+  </div>
+
+  <!-- Zone de saisie utilisateur -->
+  <div class="chat-footer">
+    <input type="text" id="chat-user-input" placeholder="Écrivez votre message ici..." onkeypress="verifierEntree(event)">
+    <button id="chat-send-btn" title="Envoyer le message" onclick="envoyerMessageIA()"><i class="bi bi-send-fill"></i></button>
+  </div>
+</div>
+</section>
+
+
   </main>
 
   <footer id="footer" class="footer dark-background">
@@ -491,6 +532,91 @@
     })();
   </script>
 
+
+<script>
+  // Variable pour cibler la boîte d'affichage des messages
+const chatMessages = document.getElementById('chat-messages');
+
+// 1. Ouvrir / Fermer la fenêtre de discussion
+function toggleAIChat() {
+  const chatWindow = document.getElementById('ai-chat-window');
+  chatWindow.classList.toggle('chat-hidden');
+  
+  // Scrolle automatiquement vers le bas à l'ouverture
+  setTimeout(() => { chatMessages.scrollTop = chatMessages.scrollHeight; }, 100);
+}
+
+// 2. Permettre l'envoi avec la touche Entrée du clavier
+function verifierEntree(event) {
+  if (event.key === 'Enter') {
+    envoyerMessageIA();
+  }
+}
+
+// 3. Traiter et envoyer le message au serveur PHP (Backend)
+async function envoyerMessageIA() {
+  const inputElement = document.getElementById('chat-user-input');
+  const messageText = inputElement.value.trim();
+
+  if (messageText === "") return;
+
+  // Afficher le message de l'utilisateur dans l'interface
+  ajouterMessageUI(messageText, 'user-message');
+  inputElement.value = ""; // Vide le champ de texte
+
+  // Afficher l'indicateur d'écriture ("L'IA réfléchit...")
+  const loadingIndicator = afficherIndicateurEcriture();
+  
+  try {
+    // Connexion asynchrone avec ton fichier gemini-chat.php
+    const response = await fetch('gemini-chat.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: messageText })
+    });
+
+    const data = await response.json();
+    
+    // Supprimer l'indicateur d'attente
+    loadingIndicator.remove();
+
+    // Traitement de l'objet JSON natif retourné par l'API Google Gemini
+    if (data.candidates && data.candidates[0].content.parts[0].text) {
+      let responseIA = data.candidates[0].content.parts[0].text;
+      ajouterMessageUI(responseIA, 'bot-message');
+    } else {
+      ajouterMessageUI("Désolé, je rencontre des difficultés techniques à formuler une réponse.", 'bot-message');
+    }
+
+  } catch (error) {
+    console.error("Erreur de communication :", error);
+    loadingIndicator.remove();
+    ajouterMessageUI("Une erreur de connexion est survenue. Veuillez réessayer.", 'bot-message');
+  }
+}
+
+// Fonction utilitaire : Injecter le code HTML d'un nouveau message
+function ajouterMessageUI(texte, classeStyle) {
+  const messageDiv = document.createElement('div');
+  messageDiv.classList.add('message', classeStyle);
+  messageDiv.innerHTML = `<p>${texte.replace(/\n/g, '<br>')}</p>`;
+  chatMessages.appendChild(messageDiv);
+  
+  // Défilement forcé vers le bas
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Fonction utilitaire : Créer l'animation d'attente
+function afficherIndicateurEcriture() {
+  const indicatorDiv = document.createElement('div');
+  indicatorDiv.classList.add('typing-indicator', 'bot-message');
+  indicatorDiv.id = 'typing-loader';
+  indicatorDiv.innerHTML = `<div class="typing-dots"><span></span><span class="ms-1"></span><span class="ms-1"></span></div>`;
+  chatMessages.appendChild(indicatorDiv);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return indicatorDiv;
+}
+</script>
 
 
 
