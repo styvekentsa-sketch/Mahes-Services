@@ -55,11 +55,12 @@
       body: formData,
       headers: {'X-Requested-With': 'XMLHttpRequest'}
     })
-    .then(response => {
+    .then(async response => {
+      const data = await response.text();
       if( response.ok ) {
-        return response.text();
+        return data;
       } else {
-        throw new Error(`${response.status} ${response.statusText} ${response.url}`); 
+        throw new Error(data ? data : `${response.status} ${response.statusText} ${response.url}`);
       }
     })
     .then(data => {
