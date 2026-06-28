@@ -118,7 +118,7 @@
       padding: 14px 40px !important;
       font-weight: 600 !important;
       text-transform: uppercase !important;
-      letter-spacing: 1px !important;
+      letter-spacing: 0 !important;
       border-radius: 4px !important;
       transition: 0.3s !important;
     }
@@ -169,110 +169,159 @@
 
   <main class="main">
 
-    <section class="dynamic-hero">
-      <div class="container text-center">
-        <div class="p-4 p-md-5 glass-title-card d-inline-block text-center shadow-lg" data-aos="zoom-in" style="max-width: 800px;">
-          <h1 class="m-0 fw-bold" style="font-family: 'Montserrat', sans-serif; font-size: 36px; color: #ffffff;">Bespoke Booking Center</h1>
-          <p class="m-0 text-white-50 small mt-2">Select a catalog album below to open your customized high-priority booking portal.</p>
-        </div>
-      </div>
-    </section>
+    <section id="booking-hub" class="lyft-booking-section dark-background">
+      <div class="container">
+        <div class="booking-shell">
+          <div class="booking-copy" data-aos="fade-up">
+            <span class="booking-eyebrow">MAHE'S SERVICES Booking</span>
+            <h1>Book your service in a few quick taps.</h1>
+            <p>Choose the service, add pickup or service details, select now or schedule ahead, then send the request straight to our team.</p>
+            <div class="booking-proof-grid" aria-label="Booking benefits">
+              <div><strong>6</strong><span>service options</span></div>
+              <div><strong>24/7</strong><span>request intake</span></div>
+              <div><strong>BC</strong><span>coverage focus</span></div>
+            </div>
+          </div>
 
-    <section id="booking-hub" class="py-5" style="background: linear-gradient(rgba(26,43,72,0.9), rgba(11,18,38,0.98)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200') center/cover fixed;">
-      <div class="container" data-aos="fade-up">
+          <div class="lyft-booking-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="booking-card-header">
+              <div>
+                <span id="albumBadge" class="booking-status-pill">General Cleaning Catalog</span>
+                <h2 id="bookingTitle">Where should we help?</h2>
+              </div>
+              <div class="booking-live-price">
+                <span>From</span>
+                <strong id="autoLivePrice">$120.00</strong>
+              </div>
+            </div>
 
-        <div class="row g-3 mb-5">
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="p-3 text-center service-album-card active-album" onclick="selectServiceAlbum('cleaning', 'General Cleaning Catalog', 120)">
-              <div class="album-icon-wrapper"><i class="bi bi-house-heart-fill"></i></div>
-              <h6 class="text-white small m-0 fw-bold">Cleaning</h6>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('detailing', 'Vehicle Detailing Catalog', 85)">
-              <div class="album-icon-wrapper"><i class="bi bi-car-front-fill"></i></div>
-              <h6 class="text-white small m-0 fw-bold">Auto Spa</h6>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('shoes', 'Professional Shoe Cleaning', 45)">
-              <div class="album-icon-wrapper"><i class="bi bi-layers-half"></i></div>
-              <h6 class="text-white small m-0 fw-bold">Shoe Care</h6>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('refurbishment', 'Property Refurbishment', 250)">
-              <div class="album-icon-wrapper"><i class="bi bi-tools"></i></div>
-              <h6 class="text-white small m-0 fw-bold">Refurbish</h6>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('errands', 'Grocery &amp; Errands Dispatch', 35)">
-              <div class="album-icon-wrapper"><i class="bi bi-cart4"></i></div>
-              <h6 class="text-white small m-0 fw-bold">Errands</h6>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="p-3 text-center service-album-card" onclick="selectServiceAlbum('rideshare', 'Premium Transportation Hub', 65)">
-              <div class="album-icon-wrapper"><i class="bi bi-airplane-engines-fill"></i></div>
-              <h6 class="text-white small m-0 fw-bold">Rideshare</h6>
-            </div>
-          </div>
-        </div>
+            <form action="forms/contact.php" method="post" class="php-email-form" id="maheBookingForm">
+              <input type="hidden" name="form_type" value="booking">
+              <input type="hidden" name="subject" id="mailSubject" value="[BOOKING] General Cleaning Catalog">
+              <input type="hidden" name="service_slug" id="serviceSlug" value="cleaning">
+              <input type="hidden" name="service_tier" id="serviceTier" value="Standard">
+              <input type="hidden" name="base_price" id="baseServicePrice" value="120">
+              <input type="text" name="website" class="booking-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <div class="row justify-content-center">
-          <div class="col-lg-10 col-xl-9">
-            <div class="p-4 p-md-5 glass-booking-panel shadow-lg">
-              
-              <div class="text-center mb-4">
-                <span class="badge text-white px-3 py-2 rounded mb-2" id="albumBadge" style="background-color: var(--brand-gold, #C5A048) !important; box-shadow: 0 0 10px rgba(197,160,72,0.4);">General Cleaning Catalog</span>
-                <h3 class="fw-bold text-white" id="bookingTitle">Book General Cleaning</h3>
-                <p class="text-white-50 small m-0">Fill out your execution details below. No structural limits applied.</p>
+              <div class="booking-route-box">
+                <div class="route-row">
+                  <span class="route-dot route-dot-start" aria-hidden="true"></span>
+                  <label for="serviceAddress">Pickup or service address</label>
+                  <input type="text" name="service_address" id="serviceAddress" placeholder="Enter pickup, home, office, or job address" required>
+                </div>
+                <div class="route-row">
+                  <span class="route-dot route-dot-end" aria-hidden="true"></span>
+                  <label for="destination">Drop-off, delivery point, or second stop</label>
+                  <input type="text" name="destination" id="destination" placeholder="Optional destination, delivery address, or second location">
+                </div>
               </div>
 
-              <form action="forms/contact.php" method="post" class="php-email-form">
-                <div class="row g-3">
-                  
-                  <input type="hidden" id="mailSubject" name="subject" value="[HUB RESERVATION] General Cleaning Catalog">
-                  <input type="hidden" id="baseServicePrice" value="120">
+              <div class="booking-mode-row" role="group" aria-label="Booking time">
+                <button type="button" class="booking-mode active" data-mode="now">
+                  <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+                  Now
+                </button>
+                <button type="button" class="booking-mode" data-mode="schedule">
+                  <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                  Schedule
+                </button>
+              </div>
 
-                  <div class="col-md-12">
-                    <label class="form-label fw-bold text-gold small" id="dynamicLabel"><i class="bi bi-pencil-square me-2"></i>Bespoke Specifications / Requirements</label>
-                    <input type="text" name="bespoke_specification" class="form-control custom-input" id="dynamicPlaceholder" placeholder="e.g., 3 Bedrooms Apartment, Porsche 911 Model, Leather Sneakers..." required>
-                  </div>
+              <div class="schedule-grid is-disabled" id="scheduleFields" aria-label="Schedule details">
+                <label>
+                  Date
+                  <input type="date" name="preferred_date" id="preferredDate" disabled>
+                </label>
+                <label>
+                  Time
+                  <input type="time" name="preferred_time" id="preferredTime" disabled>
+                </label>
+              </div>
 
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control custom-input" placeholder="Your Full Name" required>
-                  </div>
-                  <div class="col-md-6">
-                    <input type="email" name="email" class="form-control custom-input" placeholder="Your Email Address" required>
-                  </div>
+              <div class="booking-options-label">
+                <span>Choose a service</span>
+                <small id="bookingEta">Same week scheduling</small>
+              </div>
 
-                  <div class="col-md-12">
-                    <textarea class="form-control custom-input" name="message" rows="4" placeholder="Indicate the execution address in BC, your preferred deployment date/time slots, or any asset parameters..." required></textarea>
-                  </div>
+              <div class="ride-option-list" role="listbox" aria-label="Service options">
+                <button type="button" class="ride-option active" data-service="cleaning" data-title="General Cleaning" data-catalog="General Cleaning Catalog" data-tier="Standard" data-price="120" data-eta="Same week scheduling" data-summary="Residential, estate, office, post-construction, and move-in or move-out cleaning." data-spec-placeholder="e.g., 3 bedroom house, deep oven care, move-out cleaning">
+                  <span class="ride-option-icon"><i class="bi bi-house-heart-fill" aria-hidden="true"></i></span>
+                  <span class="ride-option-main"><strong>General Cleaning</strong><small>Homes, offices, move-in/out</small></span>
+                  <span class="ride-option-price">$120</span>
+                </button>
+                <button type="button" class="ride-option" data-service="detailing" data-title="Vehicle Cleaning &amp; Detailing" data-catalog="Vehicle Detailing Catalog" data-tier="Detailing" data-price="85" data-eta="24 to 72 hour scheduling" data-summary="Interior refresh, exterior wash, steam extraction, polishing, and premium vehicle care." data-spec-placeholder="e.g., Tesla Model Y, full interior detail, exterior polish">
+                  <span class="ride-option-icon"><i class="bi bi-car-front-fill" aria-hidden="true"></i></span>
+                  <span class="ride-option-main"><strong>Vehicle Detailing</strong><small>Interior, exterior, premium care</small></span>
+                  <span class="ride-option-price">$85</span>
+                </button>
+                <button type="button" class="ride-option" data-service="shoes" data-title="Professional Shoe Cleaning" data-catalog="Professional Shoe Cleaning" data-tier="Care" data-price="45" data-eta="2 to 5 business days" data-summary="Sneaker, leather, suede, luxury footwear cleaning, restoration, and protection." data-spec-placeholder="e.g., white sneakers, suede restoration, leather polish">
+                  <span class="ride-option-icon"><i class="bi bi-layers-half" aria-hidden="true"></i></span>
+                  <span class="ride-option-main"><strong>Shoe Care</strong><small>Sneakers, leather, suede</small></span>
+                  <span class="ride-option-price">$45</span>
+                </button>
+                <button type="button" class="ride-option" data-service="refurbishment" data-title="Interior &amp; Exterior Refurbishment" data-catalog="Property Refurbishment" data-tier="Assessment" data-price="250" data-eta="Assessment required" data-summary="Minor repair, pressure washing, paint touch-up, property refresh, and finish restoration." data-spec-placeholder="e.g., deck pressure washing, wall repair, paint touch-up">
+                  <span class="ride-option-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
+                  <span class="ride-option-main"><strong>Refurbishment</strong><small>Repairs, painting, refresh</small></span>
+                  <span class="ride-option-price">$250</span>
+                </button>
+                <button type="button" class="ride-option" data-service="errands" data-title="Grocery Shopping &amp; Errands" data-catalog="Grocery &amp; Errands Dispatch" data-tier="Dispatch" data-price="35" data-eta="Same day where available" data-summary="Grocery runs, parcel pickup, delivery support, and personal assistant logistics." data-spec-placeholder="e.g., Costco grocery run, parcel pickup, pharmacy stop">
+                  <span class="ride-option-icon"><i class="bi bi-cart4" aria-hidden="true"></i></span>
+                  <span class="ride-option-main"><strong>Errands</strong><small>Shopping, pickup, delivery</small></span>
+                  <span class="ride-option-price">$35</span>
+                </button>
+                <button type="button" class="ride-option" data-service="rideshare" data-title="Rideshare &amp; Transportation" data-catalog="Premium Transportation Hub" data-tier="Transport" data-price="65" data-eta="Pre-booking recommended" data-summary="Airport transfer, scheduled rides, private transportation, and appointment logistics." data-spec-placeholder="e.g., YVR pickup, medical appointment, private transfer">
+                  <span class="ride-option-icon"><i class="bi bi-airplane-engines-fill" aria-hidden="true"></i></span>
+                  <span class="ride-option-main"><strong>Rideshare</strong><small>Airport, appointments, private ride</small></span>
+                  <span class="ride-option-price">$65</span>
+                </button>
+              </div>
 
-                  <div class="col-md-12">
-                    <div class="p-3 text-center rounded border" style="background: rgba(255, 255, 255, 0.04); border-color: rgba(255,255,255,0.1) !important;">
-                      <span class="small text-uppercase tracking-wider" style="color: rgba(255,255,255,0.5);">Base Valuation for Selected Catalog :</span>
-                      <h2 class="fw-bold m-0 mt-1" id="autoLivePrice" style="color: var(--brand-gold, #C5A048) !important; font-family:'Montserrat', sans-serif; font-size: 32px;">$120.00</h2>
-                    </div>
-                  </div>
+              <div class="booking-detail-grid">
+                <label>
+                  Service details
+                  <input type="text" name="bespoke_specification" id="dynamicPlaceholder" placeholder="e.g., 3 bedroom house, deep oven care, move-out cleaning" required>
+                </label>
+                <label>
+                  Full name
+                  <input type="text" name="name" placeholder="Your full name" required>
+                </label>
+                <label>
+                  Email
+                  <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>
+                  Phone
+                  <input type="tel" name="phone" placeholder="Your phone number">
+                </label>
+              </div>
 
-                  <div class="col-md-12 text-center mt-3">
-                    <div class="loading mb-3" style="color:white; display:none;">Processing security routing...</div>
-                    <div class="error-message mb-3" style="background:rgba(220,53,69,0.2); color:#ff6b6b; padding:10px; border-radius:4px; display:none;"></div>
-                    <div class="sent-message mb-3" style="background:rgba(37,211,102,0.2); color:#25d366; padding:10px; border-radius:4px; display:none;">Your premium bespoke order has been successfully dispatched! Our team will contact you shortly.</div>
-                    <button type="submit" class="btn-submit-gold">Confirm &amp; Dispatch Booking</button>
-                  </div>
+              <label class="booking-note-label">
+                Notes for the team
+                <textarea name="message" rows="4" id="bookingMessage" placeholder="Access instructions, timing details, item list, vehicle model, or anything our team should know." required></textarea>
+              </label>
 
+              <div class="booking-summary-strip">
+                <div>
+                  <span>Selected</span>
+                  <strong id="bookingSelected">General Cleaning</strong>
                 </div>
-              </form>
+                <div>
+                  <span>Timing</span>
+                  <strong id="bookingTiming">As soon as available</strong>
+                </div>
+              </div>
 
-            </div>
+              <div class="loading">Processing booking request...</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your booking request has been sent. Our team will contact you shortly.</div>
+
+              <button type="submit" class="booking-submit-btn">
+                Request booking
+                <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+              </button>
+            </form>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -280,6 +329,10 @@
 
   <footer id="footer" class="footer dark-background">
     <div class="container copyright text-center mt-4">
+      <a href="index.html" class="logo d-inline-flex align-items-center justify-content-center mb-3" style="text-decoration: none;">
+        <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
+        <span class="sitename ms-2">MAHE'S <span>SERVICES</span></span>
+      </a>
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Mahe's Services</strong> <span>All Rights Reserved</span></p>
       <div class="credits">Designed by <a href="https://maheservices.com" target="_blank" rel="noopener noreferrer">MAHE'S SERVICES</a></div>
     </div>
@@ -295,28 +348,101 @@
   <script src="assets/js/main.js"></script>
 
   <script>
-    function selectServiceAlbum(type, catalogName, basePrice) {
-      // 1. Gérer les classes actives sur l'album cliqué
-      document.querySelectorAll('.service-album-card').forEach(card => {
-        card.classList.remove('active-album');
+    (function() {
+      const bookingForm = document.querySelector('#maheBookingForm');
+      if (!bookingForm) return;
+
+      const optionButtons = Array.from(document.querySelectorAll('.ride-option'));
+      const modeButtons = Array.from(document.querySelectorAll('.booking-mode'));
+      const scheduleFields = document.querySelector('#scheduleFields');
+      const preferredDate = document.querySelector('#preferredDate');
+      const preferredTime = document.querySelector('#preferredTime');
+      const destination = document.querySelector('#destination');
+      const serviceAddress = document.querySelector('#serviceAddress');
+      const specField = document.querySelector('#dynamicPlaceholder');
+
+      const setText = (selector, text) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = text;
+      };
+
+      function setSelectedService(button) {
+        optionButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle('active', isActive);
+          item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        const data = button.dataset;
+        const price = Number.parseInt(data.price || '0', 10);
+
+        document.querySelector('#serviceSlug').value = data.service || 'cleaning';
+        document.querySelector('#serviceTier').value = data.tier || 'Standard';
+        document.querySelector('#baseServicePrice').value = String(price);
+        document.querySelector('#mailSubject').value = `[BOOKING] ${data.catalog || data.title}`;
+
+        setText('#albumBadge', data.catalog || data.title);
+        setText('#bookingTitle', data.service === 'rideshare' ? 'Where are you going?' : 'Where should we help?');
+        setText('#autoLivePrice', `$${price.toFixed(2)}`);
+        setText('#bookingEta', data.eta || 'Scheduling available');
+        setText('#bookingSelected', data.title || 'Selected service');
+
+        if (specField) {
+          specField.placeholder = data.specPlaceholder || 'Tell us what you need';
+        }
+
+        if (serviceAddress) {
+          serviceAddress.placeholder = data.service === 'rideshare'
+            ? 'Enter pickup address'
+            : 'Enter home, office, pickup, or job address';
+        }
+
+        if (destination) {
+          destination.required = data.service === 'rideshare';
+          destination.placeholder = data.service === 'rideshare'
+            ? 'Enter drop-off destination'
+            : 'Optional destination, delivery address, or second location';
+        }
+      }
+
+      function setBookingMode(mode) {
+        const isScheduled = mode === 'schedule';
+
+        modeButtons.forEach((button) => {
+          const active = button.dataset.mode === mode;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (scheduleFields) {
+          scheduleFields.classList.toggle('is-disabled', !isScheduled);
+        }
+
+        [preferredDate, preferredTime].forEach((field) => {
+          if (!field) return;
+          field.disabled = !isScheduled;
+          field.required = isScheduled;
+          if (!isScheduled) field.value = '';
+        });
+
+        setText('#bookingTiming', isScheduled ? 'Scheduled ahead' : 'As soon as available');
+      }
+
+      optionButtons.forEach((button) => {
+        button.setAttribute('role', 'option');
+        button.setAttribute('aria-selected', button.classList.contains('active') ? 'true' : 'false');
+        button.addEventListener('click', () => setSelectedService(button));
       });
-      event.currentTarget.classList.add('active-album');
 
-      // 2. Mettre à jour les labels, titres et badges du formulaire
-      document.getElementById('albumBadge').innerText = catalogName;
-      document.getElementById('bookingTitle').innerText = "Book " + catalogName.split(" Catalog")[0];
-      document.getElementById('autoLivePrice').innerText = "$" + basePrice.toFixed(2);
-      document.getElementById('mailSubject').value = `[HUB RESERVATION] — ${catalogName.toUpperCase()}`;
+      modeButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
+        button.addEventListener('click', () => setBookingMode(button.dataset.mode || 'now'));
+      });
 
-      // 3. Adapter dynamiquement le placeholder pour guider le client sans le limiter
-      const specField = document.getElementById('dynamicPlaceholder');
-      if(type === 'cleaning') specField.placeholder = "e.g., 3 Bedrooms House, Deep Oven Care, Commercial Office...";
-      if(type === 'detailing') specField.placeholder = "e.g., Tesla Model Y, Full Exterior Buff, BMW Leather Treatment...";
-      if(type === 'shoes') specField.placeholder = "e.g., Nike Air Force 1 Suede, Balenciaga Triple S Deep Wash...";
-      if(type === 'refurbishment') specField.placeholder = "e.g., Kitchen Drywall Repair, Deck Pressure Washing...";
-      if(type === 'errands') specField.placeholder = "e.g., Costco Grocery Run, Premium Package Pickup Richmond...";
-      if(type === 'rideshare') specField.placeholder = "e.g., Vancouver International Airport (YVR) Pickup Logistics...";
-    }
+      const initialActive = optionButtons.find((button) => button.classList.contains('active')) || optionButtons[0];
+      if (initialActive) setSelectedService(initialActive);
+      setBookingMode('now');
+    })();
   </script>
 
 </body>
