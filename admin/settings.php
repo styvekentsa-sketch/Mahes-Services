@@ -37,6 +37,17 @@ const MAHE_SETTINGS_FORM = [
         'TRACKING_WINDOW_SECONDS' => ['label' => 'Tracking lookup window', 'type' => 'int', 'unit' => 'seconds', 'factor' => 1, 'min' => 10, 'max' => 3600, 'default' => 60, 'help' => 'Time window for the number of lookups above.'],
         'NEMT_TOKEN_LIFETIME_HOURS' => ['label' => 'NEMT tracking link valid for', 'type' => 'int', 'unit' => 'hours', 'factor' => 1, 'min' => 1, 'max' => 72, 'default' => 6, 'help' => 'How long a patient tracking link keeps working.'],
     ]],
+    'invoices' => ['title' => 'Invoices & receipts', 'fields' => [
+        'INVOICE_DUE_DAYS'         => ['label' => 'Payment term', 'type' => 'int', 'unit' => 'days', 'factor' => 1, 'min' => 0, 'max' => 120, 'default' => 14, 'help' => 'Due date proposed on a new invoice (0 = payable upon receipt).'],
+        'INVOICE_INTERAC_EMAIL'    => ['label' => 'Interac e-Transfer to', 'type' => 'email', 'help' => 'Email printed on invoices for e-Transfers.'],
+        'INVOICE_CHEQUE_PAYABLE'   => ['label' => 'Cheques payable to', 'type' => 'text', 'help' => "Name printed on invoices (e.g. MAHE'S SERVICES).", 'max' => 120],
+        'INVOICE_BUSINESS_ADDRESS' => ['label' => 'Business address', 'type' => 'text', 'help' => 'Printed at the bottom of invoices and receipts.', 'max' => 200],
+        'INVOICE_PHONE'            => ['label' => 'Phone on documents', 'type' => 'text', 'help' => 'Printed on invoices and receipts.', 'max' => 40],
+        'INVOICE_EMAIL'            => ['label' => 'Email on documents', 'type' => 'email', 'help' => 'Printed on invoices and receipts.'],
+        'INVOICE_TAX_RATE'         => ['label' => 'Tax rate', 'type' => 'int', 'unit' => '%', 'factor' => 1, 'min' => 0, 'max' => 20, 'default' => 0, 'help' => '0 = no tax. Once registered for GST, enter 5. Applies to new invoices only.'],
+        'INVOICE_TAX_LABEL'        => ['label' => 'Tax name', 'type' => 'text', 'help' => 'e.g. GST', 'max' => 20],
+        'INVOICE_TAX_NUMBER'       => ['label' => 'Tax registration number', 'type' => 'text', 'help' => 'e.g. 123456789 RT0001, printed when a tax applies.', 'max' => 40],
+    ]],
     'traccar' => ['title' => 'GPS tracking (Traccar)', 'fields' => [
         'TRACCAR_SERVER_URL' => ['label' => 'Server address', 'type' => 'url', 'help' => 'e.g. https://traccar.mahesservices.com'],
         'TRACCAR_USERNAME'   => ['label' => 'Username', 'type' => 'text', 'help' => 'Traccar account used by the site.', 'max' => 190],

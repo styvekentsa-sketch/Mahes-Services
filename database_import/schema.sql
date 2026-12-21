@@ -340,3 +340,75 @@ CREATE TABLE IF NOT EXISTS app_settings (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- Invoices and receipts (also created automatically by classes/Invoice.php on first use)
+CREATE TABLE IF NOT EXISTS invoices (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    number VARCHAR(30) NULL,
+    receipt_number VARCHAR(30) NULL,
+    status ENUM('draft', 'open', 'paid', 'void') NOT NULL DEFAULT 'draft',
+    booking_id INT UNSIGNED NULL,
+    customer_id INT UNSIGNED NULL,
+    bill_name VARCHAR(150) NOT NULL,
+    bill_email VARCHAR(190) NULL,
+    bill_phone VARCHAR(40) NULL,
+    bill_address VARCHAR(255) NULL,
+    lang CHAR(2) NOT NULL DEFAULT 'en',
+    issue_date DATE NOT NULL,
+    due_date DATE NULL,
+    subtotal DECIMAL(10,2) NOT NULL DEFAULT 0,
+    tax_label VARCHAR(20) NULL,
+    tax_rate DECIMAL(5,3) NOT NULL DEFAULT 0,
+    tax_number VARCHAR(40) NULL,
+    tax_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    total DECIMAL(10,2) NOT NULL DEFAULT 0,
+    notes TEXT NULL,
+    payment_method ENUM('interac', 'cash', 'cheque') NULL,
+    payment_reference VARCHAR(100) NULL,
+    paid_at DATE NULL,
+    public_token CHAR(40) NOT NULL,
+    issued_at DATETIME NULL,
+    last_sent_at DATETIME NULL,
+    created_by INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_invoice_number (number),
+    UNIQUE KEY uq_invoice_receipt (receipt_number),
+    UNIQUE KEY uq_invoice_token (public_token),
+    INDEX idx_invoice_status (status),
+    INDEX idx_invoice_issue (issue_date),
+    INDEX idx_invoice_booking (booking_id),
+    INDEX idx_invoice_customer (customer_id),
+    CONSTRAINT fk_invoice_booking FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE SET NULL,
+    CONSTRAINT fk_invoice_customer FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS invoice_items (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    invoice_id INT UNSIGNED NOT NULL,
+    position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    description VARCHAR(255) NOT NULL,
+    quantity DECIMAL(10,2) NOT NULL DEFAULT 1,
+    unit_price DECIMAL(10,2) NOT NULL DEFAULT 0,
+    amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    INDEX idx_item_invoice (invoice_id, position),
+    CONSTRAINT fk_item_invoice FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS invoice_events (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    invoice_id INT UNSIGNED NOT NULL,
+    event VARCHAR(30) NOT NULL,
+    detail VARCHAR(255) NULL,
+    user_id INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_event_invoice (invoice_id, created_at),
+    CONSTRAINT fk_event_invoice FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS invoice_counters (
+    kind VARCHAR(10) NOT NULL,
+    year SMALLINT UNSIGNED NOT NULL,
+    last INT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (kind, year)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -21,6 +21,7 @@ const MAHE_ADMIN_FAMILIES = [
         'bookings'  => ['href' => 'bookings.php',  'icon' => 'calendar', 'label' => 'Bookings',  'desc' => 'Requests, status, assignment'],
         'live_jobs' => ['href' => 'live-jobs.php', 'icon' => 'timer',    'label' => 'Live Jobs', 'desc' => 'Jobs in progress, timers, client chat'],
         'customers' => ['href' => 'customers.php', 'icon' => 'users',    'label' => 'Customers', 'desc' => 'Client records and history'],
+        'invoices'  => ['href' => 'invoices.php',  'icon' => 'receipt',  'label' => 'Invoices',  'desc' => 'Invoices, receipts and payments'],
     ]],
     'fleet' => ['label' => 'Fleet & Team', 'tone' => 'green', 'items' => [
         'vehicles'  => ['href' => 'vehicles.php',  'icon' => 'truck',    'label' => 'Vehicles',  'desc' => 'Fleet, status, GPS (Traccar)'],
@@ -58,7 +59,7 @@ function mahe_admin_families(array $user): array
 /** Live counters shown in the sidebar and on the Hub tiles (0 when a table is not there yet). */
 function mahe_admin_counters(array $user): array
 {
-    $c = ['live_jobs' => 0, 'team_chat' => 0, 'messages' => 0, 'pending' => 0, 'reviews' => 0, 'careers' => 0];
+    $c = ['live_jobs' => 0, 'team_chat' => 0, 'messages' => 0, 'pending' => 0, 'reviews' => 0, 'careers' => 0, 'invoices' => 0];
     try {
         $pdo = Database::pdo();
         $c['messages'] = (int) $pdo->query("SELECT COUNT(*) FROM contact_messages WHERE status = 'unread'")->fetchColumn();
@@ -74,6 +75,10 @@ function mahe_admin_counters(array $user): array
             $c['live_jobs'] = JobTimer::overdueCount();
         } catch (Throwable $e) {
         }
+    }
+    if (is_file(__DIR__ . '/../classes/Invoice.php')) {
+        require_once __DIR__ . '/../classes/Invoice.php';
+        $c['invoices'] = Invoice::overdueCount();
     }
     if (is_file(__DIR__ . '/../classes/StaffChat.php')) {
         try {
@@ -102,7 +107,7 @@ function mahe_admin_head(string $title, string $active, array $user): void
     $hub = $active === 'dashboard';
     $families = mahe_admin_families($user);
     $counters = mahe_admin_counters($user);
-    $badges = ['live_jobs' => $counters['live_jobs'], 'team_chat' => $counters['team_chat'], 'messages' => $counters['messages']];
+    $badges = ['live_jobs' => $counters['live_jobs'], 'team_chat' => $counters['team_chat'], 'messages' => $counters['messages'], 'invoices' => $counters['invoices']];
 
     // Header of a module page: family colour icon, breadcrumb (Home > Family > Module) then the title
     $current = null;
@@ -163,7 +168,7 @@ function mahe_admin_head(string $title, string $active, array $user): void
                     <?php if ($key === 'team_chat'): ?>
                         <span class="sidebar__count" data-sc-total<?= $count > 0 ? '' : ' style="display:none"' ?>><?= (int) $count ?></span>
                     <?php elseif ($count > 0): ?>
-                        <span class="sidebar__count" title="<?= $key === 'live_jobs' ? 'Jobs past their estimated time' : 'Unread' ?>"><?= (int) $count ?></span>
+                        <span class="sidebar__count" title="<?= $key === 'live_jobs' ? 'Jobs past their estimated time' : ($key === 'invoices' ? 'Overdue invoices' : 'Unread') ?>"><?= (int) $count ?></span>
                     <?php endif; ?>
                 </a>
             <?php endforeach; ?>

@@ -1,0 +1,69 @@
+/* Invoice / receipt document: client page (invoice.php) and admin preview (admin/invoice-details.php). */
+.idoc {
+  --i-ink: #14213A; --i-gold: #A8843A; --i-muted: #5E6878; --i-line: #E6E2D8; --i-paper: #F8F6F1;
+  max-width: 860px; margin: 0 auto; padding: clamp(24px, 5vw, 56px); background: #fff; color: var(--i-ink);
+  border: 1px solid var(--i-line); border-radius: 18px; font-size: 14px; line-height: 1.5;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.idoc * { box-sizing: border-box; }
+.idoc h1, .idoc h2, .idoc p, .idoc dl, .idoc dd, .idoc ul { margin: 0; }
+.idoc__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--i-line); }
+.idoc__brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.idoc__brand img { width: 56px; height: auto; flex-shrink: 0; }
+.idoc__brand strong { display: block; font-size: 17px; letter-spacing: 0.01em; }
+.idoc__brand span { display: block; font-size: 12px; color: var(--i-muted); }
+.idoc__title { text-align: right; }
+.idoc__title h1 { font-size: 26px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.1; }
+.idoc__title p { margin-top: 4px; color: var(--i-gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.idoc__stamp { display: inline-block; margin-top: 10px; padding: 4px 12px; border: 2px solid; border-radius: 6px; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; }
+.idoc__stamp--paid { color: #0F7654; }
+.idoc__stamp--void { color: #B42318; }
+.idoc__parties { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px; padding: 24px 0; }
+.idoc h2 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--i-gold); margin-bottom: 8px; }
+.idoc__client { font-size: 16px; font-weight: 600; margin-bottom: 2px !important; }
+.idoc__parties p { color: var(--i-muted); overflow-wrap: anywhere; }
+.idoc__meta div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 13px; }
+.idoc__meta dt { color: var(--i-muted); }
+.idoc__meta dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.idoc__table-wrap { overflow-x: auto; }
+.idoc__table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 480px; }
+.idoc__table th { background: var(--i-ink); color: #fff; font-weight: 600; text-align: left; padding: 10px 12px; font-size: 12px; }
+.idoc__table th:first-child { border-radius: 8px 0 0 8px; }
+.idoc__table th:last-child { border-radius: 0 8px 8px 0; }
+.idoc__table td { padding: 12px; border-bottom: 1px solid var(--i-line); vertical-align: top; }
+.idoc__table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.idoc__table td.num:last-child { font-weight: 600; }
+.idoc__bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px; margin-top: 24px; align-items: start; }
+.idoc__notes ul { list-style: disc; padding-left: 18px; margin-bottom: 16px; }
+.idoc__notes li { margin: 2px 0; }
+.idoc__pre { white-space: pre-wrap; margin-bottom: 16px !important; }
+.idoc__thanks { color: var(--i-muted); font-style: italic; }
+.idoc__totals { padding: 14px 18px; background: var(--i-paper); border-radius: 12px; }
+.idoc__totals div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; color: var(--i-muted); }
+.idoc__totals dd { color: var(--i-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.idoc__grand { color: var(--i-ink) !important; font-weight: 700; border-top: 1px solid var(--i-line); margin-top: 4px; padding-top: 10px !important; }
+.idoc__grand dd { font-size: 19px; }
+.idoc__foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--i-line); text-align: center; font-size: 11.5px; color: var(--i-muted); }
+@media (max-width: 640px) {
+  .idoc { border-radius: 0; border-left: 0; border-right: 0; }
+  .idoc__head { flex-direction: column; }
+  .idoc__title { text-align: left; }
+  .idoc__parties, .idoc__bottom { grid-template-columns: 1fr; }
+}
+@media print {
+  .idoc { border: 0; padding: 0; max-width: none; }
+}
+
+/* Inside the admin panel: keep the document look (admin tables and paragraphs have their own styles) */
+.idoc .idoc__table th { background: var(--i-ink); color: #fff; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; border: 0; }
+.idoc .idoc__table td { background: transparent; color: var(--i-ink); font-size: 13.5px; }
+.idoc .idoc__table tr:hover td { background: transparent; }
+.idoc .idoc__parties p, .idoc .idoc__notes p { margin: 0; line-height: 1.5; }
+.idoc .idoc__client { margin-bottom: 2px; color: var(--i-ink); }
+
+.idoc__sub { display: none; }
+@media (max-width: 560px) {
+  .idoc__table { min-width: 0; }
+  .idoc__table th:nth-child(2), .idoc__table th:nth-child(3), .idoc__table td:nth-child(2), .idoc__table td:nth-child(3) { display: none; }
+  .idoc__sub { display: block; margin-top: 2px; font-size: 12px; color: var(--i-muted); }
+}

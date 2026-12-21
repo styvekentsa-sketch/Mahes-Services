@@ -12,6 +12,7 @@ require_once __DIR__ . '/../classes/NemtTrackingToken.php';
 require_once __DIR__ . '/../classes/JobTimer.php';
 require_once __DIR__ . '/../classes/BookingChat.php';
 require_once __DIR__ . '/../includes/chat_widget.php';
+require_once __DIR__ . '/../includes/invoice_doc.php';
 
 $user = mahe_require_admin();
 $flash = '';
@@ -104,6 +105,7 @@ $attachments = Booking::getAttachments($bookingId);
 $operators = User::listActiveByRole(User::ROLE_OPERATOR);
 $vehicles = Vehicle::listActive();
 $nemtState = ($booking['service_slug'] === 'nemt') ? NemtTrackingToken::stateForBooking($bookingId) : null;
+$bookingInvoices = Invoice::forBooking($bookingId);
 
 mahe_admin_head('Booking ' . $booking['reference'], 'bookings', $user);
 ?>
@@ -192,6 +194,18 @@ mahe_admin_head('Booking ' . $booking['reference'], 'bookings', $user);
         </select>
         <button type="submit" style="width:100%;">Update Status</button>
       </form>
+    </div>
+
+    <div class="card" id="invoices">
+      <h3 style="margin-top:0;font-size:15px;">Invoice &amp; receipt</h3>
+      <?php foreach ($bookingInvoices as $bi): $bd = Invoice::displayStatus($bi); ?>
+        <a href="invoice-details.php?id=<?= (int) $bi['id'] ?>" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:inherit;text-decoration:none;">
+          <span><strong><?= mahe_e($bi['number'] ?: 'Draft') ?></strong> · <?= mahe_e(mahe_money($bi['total'])) ?></span>
+          <span class="badge <?= Invoice::badgeClass($bd) ?>"><?= mahe_e(Invoice::statusLabel($bd)) ?></span>
+        </a>
+      <?php endforeach; ?>
+      <?php if (!$bookingInvoices): ?><p style="font-size:13px;color:#889;margin:4px 0 10px;">No invoice yet for this booking.</p><?php endif; ?>
+      <a class="btn" href="invoice-edit.php?booking_id=<?= (int) $booking['id'] ?>" style="margin-top:10px;"><?= mahe_icon('receipt') ?> <?= $bookingInvoices ? 'Create another invoice' : 'Create invoice' ?></a>
     </div>
 
     <div class="card">

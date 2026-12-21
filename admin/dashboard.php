@@ -52,6 +52,9 @@ if ($counters['reviews'] > 0) {
 if ($counters['careers'] > 0) {
     $alerts[] = ['tone' => 'gold', 'icon' => 'briefcase', 'text' => $counters['careers'] . ' new application' . ($counters['careers'] === 1 ? '' : 's'), 'cta' => 'Open', 'href' => 'careers.php'];
 }
+if ($counters['invoices'] > 0) {
+    $alerts[] = ['tone' => 'red', 'icon' => 'receipt', 'text' => $counters['invoices'] . ' invoice' . ($counters['invoices'] === 1 ? ' is' : 's are') . ' overdue', 'cta' => 'Follow up', 'href' => 'invoices.php?status=overdue'];
+}
 
 // Live counters on the module tiles: [text, tone]
 $tileCounters = [
@@ -62,6 +65,7 @@ $tileCounters = [
     'messages'  => $unreadMessages ? [$unreadMessages . ' unread', 'magenta'] : null,
     'reviews'   => $counters['reviews'] ? [$counters['reviews'] . ' to approve', 'gold'] : null,
     'careers'   => $counters['careers'] ? [$counters['careers'] . ' new', 'gold'] : null,
+    'invoices'  => $counters['invoices'] ? [$counters['invoices'] . ' overdue', 'red'] : null,
 ];
 
 $families = mahe_admin_families($user);
@@ -72,6 +76,7 @@ $quick = [
     ['live-jobs.php', 'Live Jobs'],
     ['operators.php', 'Add an operator'],
     ['jobs.php?new=1', 'New job posting'],
+    ['invoice-edit.php', 'New invoice'],
 ];
 
 mahe_admin_head('Home', 'dashboard', $user);

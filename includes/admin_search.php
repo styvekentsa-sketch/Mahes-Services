@@ -63,7 +63,7 @@ function mahe_gs_status_badge(string $status): array
 
 function mahe_gs_scopes(array $user): array
 {
-    return ['bookings', 'customers', 'team', 'vehicles', 'messages', 'applications', 'modules'];
+    return ['bookings', 'customers', 'invoices', 'team', 'vehicles', 'messages', 'applications', 'modules'];
 }
 
 function mahe_gs_search(string $q, array $user): array
@@ -102,6 +102,25 @@ function mahe_gs_search(string $q, array $user): array
         'sub' => trim($r['email'] . ($r['phone'] ? ' · ' . $r['phone'] : '')),
         'url' => 'customer-details.php?id=' . (int) $r['id'],
     ], $rows));
+
+    // Invoices and receipts
+    try {
+        require_once __DIR__ . '/../classes/Invoice.php';
+        Invoice::ensureSchema();
+        [$n, $rows] = mahe_gs_run('invoices i', 'i.id, i.number, i.receipt_number, i.bill_name, i.total, i.status, i.due_date, i.issue_date',
+            $words, ['i.number', 'i.receipt_number', 'i.bill_name', 'i.bill_email', 'i.bill_phone'], 'i.issue_date DESC, i.id DESC');
+        $add('invoices', 'Invoices', 'receipt', $n, 'invoices.php?q=' . rawurlencode($q), array_map(static function ($r) {
+            $d = Invoice::displayStatus($r);
+            return [
+                'title' => ($r['number'] ?: 'Draft') . ' · ' . $r['bill_name'],
+                'sub' => '$' . number_format((float) $r['total'], 2) . ($r['receipt_number'] ? ' · ' . $r['receipt_number'] : ''),
+                'badge' => ['label' => Invoice::statusLabel($d), 'tone' => ['paid' => 'success', 'overdue' => 'danger', 'open' => 'warning', 'void' => 'muted', 'draft' => 'muted'][$d] ?? 'muted'],
+                'url' => 'invoice-details.php?id=' . (int) $r['id'],
+            ];
+        }, $rows));
+    } catch (Throwable $e) {
+        // invoices are optional in the search
+    }
 
     // Team: operators (and admins for the super admin)
     $roles = ($user['role'] ?? '') === 'super_admin' ? "('operator', 'admin')" : "('operator')";

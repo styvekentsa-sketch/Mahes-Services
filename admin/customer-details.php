@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/_chrome.php';
 require_once __DIR__ . '/../classes/Customer.php';
+require_once __DIR__ . '/../includes/invoice_doc.php';
 
 $user = mahe_require_admin();
 
@@ -19,6 +20,7 @@ if (!$customer) {
 }
 
 $bookings = Customer::getBookings($customerId);
+$invoices = Invoice::forCustomer($customerId);
 
 mahe_admin_head($customer['name'], 'customers', $user);
 ?>
@@ -51,6 +53,32 @@ mahe_admin_head($customer['name'], 'customers', $user);
           <td><?= mahe_e($b['operator_name'] ?: '—') ?><?= $b['vehicle_identifier'] ? ' / ' . mahe_e($b['vehicle_identifier']) : '' ?></td>
           <td><?= mahe_e($b['created_at']) ?></td>
           <td><a class="link" href="booking-details.php?id=<?= (int) $b['id'] ?>">View</a></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+    </div>
+  <?php endif; ?>
+</div>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <h3 style="margin:0;font-size:15px;">Invoices (<?= count($invoices) ?>)</h3>
+    <a class="btn btn--sm" href="invoice-edit.php?customer_id=<?= (int) $customerId ?>"><?= mahe_icon('plus') ?> New invoice</a>
+  </div>
+  <?php if (!$invoices): ?>
+    <div class="empty">No invoices yet.</div>
+  <?php else: ?>
+    <div class="table-scroll" style="margin-top:12px;">
+    <table>
+      <thead><tr><th>Number</th><th>Date</th><th style="text-align:right;">Total</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($invoices as $i): $d = Invoice::displayStatus($i); ?>
+        <tr>
+          <td><?= mahe_e($i['number'] ?: 'Draft') ?></td>
+          <td><?= mahe_e(date('M j, Y', strtotime((string) $i['issue_date']))) ?></td>
+          <td style="text-align:right;font-weight:600;"><?= mahe_e(mahe_money($i['total'])) ?></td>
+          <td><span class="badge <?= Invoice::badgeClass($d) ?>"><?= mahe_e(Invoice::statusLabel($d)) ?></span></td>
+          <td><a class="link" href="invoice-details.php?id=<?= (int) $i['id'] ?>">Open</a></td>
         </tr>
       <?php endforeach; ?>
       </tbody>
