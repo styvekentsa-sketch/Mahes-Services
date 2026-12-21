@@ -154,8 +154,14 @@ final class Booking
 
         $q = trim((string) ($filters['q'] ?? ''));
         if ($q !== '') {
-            $where[] = '(b.reference LIKE :q OR c.name LIKE :q OR c.email LIKE :q OR c.phone LIKE :q)';
-            $params['q'] = '%' . $q . '%';
+            // One placeholder per use: with native prepares (EMULATE_PREPARES off),
+            // MySQL rejects a named parameter repeated in the same query (HY093).
+            $where[] = '(b.reference LIKE :q_ref OR c.name LIKE :q_name OR c.email LIKE :q_email OR c.phone LIKE :q_phone)';
+            $like = '%' . $q . '%';
+            $params['q_ref'] = $like;
+            $params['q_name'] = $like;
+            $params['q_email'] = $like;
+            $params['q_phone'] = $like;
         }
         if (!empty($filters['status']) && in_array($filters['status'], self::STATUSES, true)) {
             $where[] = 'b.status = :status';
