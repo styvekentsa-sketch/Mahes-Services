@@ -38,3 +38,6 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# --- Sous-domaine lastmile.mahesservices.com (dossier géré à part, hors de ce dépôt) ---
+lastmile/
