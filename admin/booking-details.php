@@ -187,7 +187,7 @@ mahe_admin_head('Booking ' . $booking['reference'], 'bookings', $user);
         <input type="hidden" name="booking_id" value="<?= (int) $booking['id'] ?>">
         <select name="status" style="width:100%;margin-bottom:8px;">
           <?php foreach (Booking::STATUSES as $s): ?>
-            <option value="<?= mahe_e($s) ?>" <?= $booking['status'] === $s ? 'selected' : '' ?>><?= mahe_e(str_replace('_', ' ', $s)) ?></option>
+            <option value="<?= mahe_e($s) ?>" <?= $booking['status'] === $s ? 'selected' : '' ?>><?= mahe_e(ucfirst(str_replace('_', ' ', $s))) ?></option>
           <?php endforeach; ?>
         </select>
         <button type="submit" style="width:100%;">Update Status</button>

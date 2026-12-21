@@ -2627,3 +2627,49 @@ a.stat--link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px
 .dash-content td a.link, .dash-content td summary { white-space: nowrap; }
 /* Item count shown next to the page title in the topbar */
 .topbar__count { display: inline-flex; align-items: center; margin-left: 0.5rem; padding: 0.0625rem 0.5rem; border-radius: 999px; background: var(--surface-hi); color: var(--text-muted); font-size: 0.75rem; font-weight: 700; vertical-align: 3px; }
+
+/* ---- Dropdown menus and form fields (assets/js/admin-select.js + admin-select.css) ---- */
+:root {
+  --cs-font: var(--font, inherit);
+  --cs-text: var(--text);
+  --cs-muted: var(--text-muted);
+  --cs-bg: #FFFFFF;
+  --cs-border: #D5DCE6;
+  --cs-border-hover: #A9B6C8;
+  --cs-accent: var(--blue);
+  --cs-ring: rgba(36, 70, 126, 0.14);
+  --cs-hover: #F1F5FA;
+  --cs-selected: var(--blue-soft);
+  --cs-radius: 10px;
+  --cs-shadow: 0 16px 36px -12px rgba(20, 33, 58, 0.28), 0 4px 10px -6px rgba(20, 33, 58, 0.12);
+}
+/* Same border, radius and height for every field of the system */
+.dash-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+.dash-content select, .dash-content textarea {
+  border: 1px solid var(--cs-border); border-radius: var(--cs-radius); background-color: #fff;
+  font-size: 0.875rem; color: var(--text);
+}
+.dash-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), .dash-content select { min-height: 44px; }
+.dash-content input:not([type="checkbox"]):not([type="radio"]):hover, .dash-content select:hover, .dash-content textarea:hover { border-color: var(--cs-border-hover); }
+.dash-content input:focus, .dash-content select:focus, .dash-content textarea:focus { outline: none; border-color: var(--cs-accent); box-shadow: 0 0 0 3px var(--cs-ring); }
+.dash-content input[type="date"] { padding-right: 0.75rem; }
+.cselect__trigger { min-height: 44px; }
+
+/* Filter bar: labeled fields on a neat grid */
+.dash-content form.filters-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 0.875rem 1rem; align-items: end;
+}
+.filters-grid .ff { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+.filters-grid .ff > label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.filters-grid .ff--wide { grid-column: span 2; }
+.filters-grid .ff--actions { flex-direction: row; align-items: center; gap: 0.875rem; }
+.dash-content form.filters-grid input:not([type="checkbox"]):not([type="hidden"]), .dash-content form.filters-grid select, .filters-grid .cselect { width: 100%; flex: none; }
+.filters-grid .ff--actions button { min-height: 44px; padding-inline: 1.5rem; }
+@media (max-width: 560px) { .filters-grid .ff--wide { grid-column: auto; } .filters-grid .ff--actions button { width: 100%; } }
+
+/* Small dropdowns inside tables (quick actions) keep their natural width */
+.dash-content td select, .dash-content td .cselect { width: auto; min-width: 140px; }
+.dash-content td .cselect__trigger, .dash-content td select { min-height: 38px; }
+/* Stacked fields of the side forms (Change status, Assign...) get some air */
+.dash-content .card form:not([style]):not(.filters-grid):not(.set-form) > :is(select, .cselect, input:not([type="hidden"]):not([type="checkbox"]), textarea, label) { margin-bottom: 0.625rem; }
+.dash-content .card form:not([style]) > button { margin-top: 0.125rem; }

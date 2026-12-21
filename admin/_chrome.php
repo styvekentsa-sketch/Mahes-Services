@@ -137,6 +137,7 @@ function mahe_admin_head(string $title, string $active, array $user): void
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/img/favicon-mahe.jpeg">
 <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+<link href="<?= mahe_e(mahe_asset('assets/css/admin-select.css')) ?>" rel="stylesheet">
 <link href="<?= mahe_e(mahe_asset('assets/css/admin.css')) ?>" rel="stylesheet">
 <link href="<?= mahe_e(mahe_asset('assets/css/admin-search.css')) ?>" rel="stylesheet">
 <!-- Collapsed sidebar (icon rail): remembered choice, applied before the page is drawn (assets/js/admin.js) -->
@@ -264,6 +265,7 @@ function mahe_admin_foot(): void
 
 <script src="<?= mahe_e(mahe_asset('assets/js/admin.js')) ?>" defer></script>
 <script src="<?= mahe_e(mahe_asset('assets/js/admin-search.js')) ?>" defer></script>
+<script src="<?= mahe_e(mahe_asset('assets/js/admin-select.js')) ?>" defer></script>
 <script>
 /* Keep the red "Team Chat" counter up to date while any admin page is open. */
 (function () {

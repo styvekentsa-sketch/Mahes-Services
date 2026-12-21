@@ -90,6 +90,8 @@ $serviceIcons = ['cleaning' => 'bi-house-heart-fill', 'medical_courier' => 'bi-h
 <title>My Assignments — MAHE'S SERVICES</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+<link href="../assets/css/admin-select.css?v=1797848104" rel="stylesheet">
+<style>:root{--cs-accent:#1A2B48;--cs-ring:rgba(26,43,72,.14);--cs-border:#d9dde4;--cs-radius:10px;--cs-selected:#E7EDF6;--cs-hover:#F1F5FA;} .startbox .cselect{margin:0 0 10px;font-size:15px;} .startbox .cselect__trigger{min-height:48px;}</style>
 <style>
   :root{--navy:#1A2B48;--navy-d:#0F1B33;--gold:#C5A048;--bg:#f2f4f8;--line:#e6e8ec;--muted:#6b7280;}
   *{box-sizing:border-box;}
@@ -297,5 +299,6 @@ $serviceIcons = ['cleaning' => 'bi-house-heart-fill', 'medical_courier' => 'bi-h
   setInterval(tick, 20000);
 })();
 </script>
+<script src="../assets/js/admin-select.js?v=1797848104" defer></script>
 </body>
 </html>

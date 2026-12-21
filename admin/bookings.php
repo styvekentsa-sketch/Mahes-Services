@@ -126,44 +126,50 @@ mahe_admin_head('Bookings', 'bookings', $user);
 <?php if ($flash): ?><div class="msg <?= $flashType ?>"><?= mahe_e($flash) ?></div><?php endif; ?>
 
 <div class="card" style="margin-bottom:14px;">
-  <form method="get" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-    <input type="text" name="q" value="<?= mahe_e($q) ?>" placeholder="Search reference, name, phone, email…" style="min-width:220px;">
-    <select name="status">
+  <form method="get" class="filters-grid">
+    <div class="ff ff--wide"><label for="f-q">Search</label>
+    <input id="f-q" type="text" name="q" value="<?= mahe_e($q) ?>" placeholder="Reference, name, phone, email…"></div>
+    <div class="ff"><label for="f-status">Status</label>
+    <select id="f-status" name="status">
       <option value="">All statuses</option>
       <?php foreach (Booking::STATUSES as $s): ?>
-        <option value="<?= mahe_e($s) ?>" <?= $statusFilter === $s ? 'selected' : '' ?>><?= mahe_e(str_replace('_', ' ', $s)) ?></option>
+        <option value="<?= mahe_e($s) ?>" <?= $statusFilter === $s ? 'selected' : '' ?>><?= mahe_e(ucfirst(str_replace('_', ' ', $s))) ?></option>
       <?php endforeach; ?>
-    </select>
-    <select name="service">
+    </select></div>
+    <div class="ff"><label for="f-service">Service</label>
+    <select id="f-service" name="service">
       <option value="">All services</option>
       <?php foreach (['cleaning' => 'Cleaning', 'medical_courier' => 'Medical Courier', 'nemt' => 'NEMT'] as $slug => $label): ?>
         <option value="<?= mahe_e($slug) ?>" <?= $serviceFilter === $slug ? 'selected' : '' ?>><?= mahe_e($label) ?></option>
       <?php endforeach; ?>
-    </select>
-    <select name="operator_id">
+    </select></div>
+    <div class="ff"><label for="f-operator">Operator</label>
+    <select id="f-operator" name="operator_id">
       <option value="">All operators</option>
       <?php foreach ($allOperators as $op): ?>
         <option value="<?= (int) $op['id'] ?>" <?= $operatorFilter === (int) $op['id'] ? 'selected' : '' ?>><?= mahe_e($op['name']) ?><?= $op['active'] ? '' : ' (inactive)' ?></option>
       <?php endforeach; ?>
-    </select>
-    <select name="vehicle_id">
+    </select></div>
+    <div class="ff"><label for="f-vehicle">Vehicle</label>
+    <select id="f-vehicle" name="vehicle_id">
       <option value="">All vehicles</option>
       <?php foreach ($allVehicles as $v): ?>
         <option value="<?= (int) $v['id'] ?>" <?= $vehicleFilter === (int) $v['id'] ? 'selected' : '' ?>><?= mahe_e($v['identifier']) ?></option>
       <?php endforeach; ?>
-    </select>
-    <label style="font-size:12px;color:#667;">From <input type="date" name="date_from" value="<?= mahe_e($dateFrom) ?>"></label>
-    <label style="font-size:12px;color:#667;">To <input type="date" name="date_to" value="<?= mahe_e($dateTo) ?>"></label>
-    <select name="sort">
+    </select></div>
+    <div class="ff"><label for="f-from">From</label><input id="f-from" type="date" name="date_from" value="<?= mahe_e($dateFrom) ?>"></div>
+    <div class="ff"><label for="f-to">To</label><input id="f-to" type="date" name="date_to" value="<?= mahe_e($dateTo) ?>"></div>
+    <div class="ff"><label for="f-sort">Sort by</label>
+    <select id="f-sort" name="sort">
       <option value="newest" <?= $sort === 'newest' ? 'selected' : '' ?>>Newest first</option>
       <option value="oldest" <?= $sort === 'oldest' ? 'selected' : '' ?>>Oldest first</option>
       <option value="status" <?= $sort === 'status' ? 'selected' : '' ?>>Status</option>
       <option value="scheduled" <?= $sort === 'scheduled' ? 'selected' : '' ?>>Scheduled date</option>
-    </select>
-    <button type="submit">Search</button>
+    </select></div>
+    <div class="ff ff--actions"><button type="submit">Search</button>
     <?php if ($q !== '' || $statusFilter !== '' || $serviceFilter !== '' || $operatorFilter || $vehicleFilter || $dateFrom || $dateTo): ?>
       <a href="bookings.php" class="link">Clear filters</a>
-    <?php endif; ?>
+    <?php endif; ?></div>
   </form>
 </div>
 
@@ -194,7 +200,7 @@ mahe_admin_head('Bookings', 'bookings', $user);
                 <input type="hidden" name="booking_id" value="<?= (int) $b['id'] ?>">
                 <select name="status">
                   <?php foreach (Booking::STATUSES as $s): ?>
-                    <option value="<?= mahe_e($s) ?>" <?= $b['status'] === $s ? 'selected' : '' ?>><?= mahe_e(str_replace('_', ' ', $s)) ?></option>
+                    <option value="<?= mahe_e($s) ?>" <?= $b['status'] === $s ? 'selected' : '' ?>><?= mahe_e(ucfirst(str_replace('_', ' ', $s))) ?></option>
                   <?php endforeach; ?>
                 </select>
                 <button type="submit">Update</button>
