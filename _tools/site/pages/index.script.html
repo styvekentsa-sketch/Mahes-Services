@@ -1,0 +1,21 @@
+<script>
+  // Approved reviews from api/reviews.php (3 on the home page).
+  fetch('api/reviews.php').then(function (r) { return r.json(); }).then(function (data) {
+    if (!data.ok || !data.reviews || !data.reviews.length) return;
+    var list = document.getElementById('home-reviews');
+    var esc = function (s) { var d = document.createElement('div'); d.textContent = String(s || ''); return d.innerHTML; };
+    var star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+    var off = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+    document.getElementById('home-reviews-empty').remove();
+    data.reviews.slice(0, 3).forEach(function (rv) {
+      var n = Math.max(0, Math.min(5, parseInt(rv.rating, 10) || 0));
+      var el = document.createElement('figure');
+      el.className = 'review';
+      el.style.margin = '0';
+      el.innerHTML = '<div class="review__stars" aria-label="' + n + ' out of 5">' + star.repeat(n) + off.repeat(5 - n) + '</div>'
+        + '<blockquote>\u201C' + esc(rv.review) + '\u201D</blockquote>'
+        + '<footer><strong>' + esc(rv.name) + '</strong><span>' + esc(rv.service) + '</span></footer>';
+      list.appendChild(el);
+    });
+  }).catch(function () {});
+</script>

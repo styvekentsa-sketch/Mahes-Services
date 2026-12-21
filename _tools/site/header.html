@@ -1,0 +1,35 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a href="{{ROOT}}" class="brand" aria-label="MAHE'S SERVICES, home">
+      <img src="{{ROOT}}assets/img/icons/icon-96.png" alt="" width="40" height="40">
+      <span>MAHE'S SERVICES</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav__group{{ACTIVE_SERVICES}}">
+        <button type="button" aria-expanded="false" aria-controls="nav-services"><span data-i18n="nav.services">Services</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav__menu" id="nav-services">
+          <a href="{{ROOT}}services/professional-cleaning.html"><strong>Professional cleaning</strong><small>Homes, businesses, healthcare, post-construction</small></a>
+          <a href="{{ROOT}}services/logistics.html"><strong>Medical courier &amp; NEMT</strong><small>Deliveries and non-emergency patient transport</small></a>
+          <a href="{{ROOT}}services/index.html"><strong>All services</strong><small>Overview of both divisions</small></a>
+        </div>
+      </div>
+      <a href="{{ROOT}}about.html"{{ACTIVE_ABOUT}} data-i18n="nav.about">About</a>
+      <a href="{{ROOT}}reviews.html"{{ACTIVE_REVIEWS}} data-i18n="nav.reviews">Reviews</a>
+      <a href="{{ROOT}}careers.html"{{ACTIVE_CAREERS}} data-i18n="nav.careers">Careers</a>
+      <a href="{{ROOT}}contact.html"{{ACTIVE_CONTACT}} data-i18n="nav.contact">Contact</a>
+      <a href="{{ROOT}}booking.html" class="btn btn--dark nav__cta" data-i18n="nav.book">Book a service</a>
+    </nav>
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a href="{{ROOT}}booking.html" class="btn btn--dark btn--sm" data-i18n="nav.book">Book a service</a>
+      <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
