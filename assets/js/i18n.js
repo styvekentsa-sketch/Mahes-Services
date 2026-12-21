@@ -975,7 +975,12 @@
   "Live position isn't available for this delivery right now.": "La position en direct n'est pas disponible pour cette livraison pour le moment.",
   "No delivery found for that reference.": "Aucune livraison trouvée pour ce numéro.",
   "Delivery not found.": "Livraison introuvable.",
-  "Something went wrong. Please try again shortly.": "Une erreur s'est produite. Veuillez réessayer sous peu."
+  "Something went wrong. Please try again shortly.": "Une erreur s'est produite. Veuillez réessayer sous peu.",
+  "A cleaner at work in a hallway": "Un agent d'entretien au travail dans un couloir",
+  "Cleaning a healthcare facility": "Nettoyage d'un établissement de santé",
+  "Post-construction cleaning": "Nettoyage après construction",
+  "Our work": "Nos réalisations",
+  "Serving Vancouver, Burnaby, Coquitlam, Surrey and across British Columbia. Business registration: FM1071979.": "Nous servons Vancouver, Burnaby, Coquitlam, Surrey et toute la Colombie-Britannique. Enregistrement de l'entreprise : FM1071979."
   };
 
   var AUTO_PAGE_TITLES = {

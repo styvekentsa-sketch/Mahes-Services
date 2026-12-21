@@ -14,7 +14,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <meta name="theme-color" content="#14213A">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="assets/css/site.css?v=mxx6pq3t" rel="stylesheet">
+  <link href="assets/css/site.css?v=mxx6zs5y" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -137,8 +137,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=mxx6pq3t"></script>
-<script src="assets/js/site.js?v=mxx6pq3t"></script>
+<script src="assets/js/i18n.js?v=mxx6zs5y"></script>
+<script src="assets/js/site.js?v=mxx6zs5y"></script>
 <script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
