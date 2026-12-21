@@ -117,8 +117,52 @@ function mahe_load_env(): void
     }
 }
 
+/**
+ * Settings an admin can change from Admin > Settings. Their value saved in the
+ * app_settings table wins over the .env file. Database access stays in .env
+ * only (the database is needed to read the table).
+ */
+const MAHE_EDITABLE_SETTINGS = [
+    'MAHE_NOTIFY_EMAIL', 'CONTACT_RECEIVER_EMAIL', 'MAHE_MAIL_FROM', 'MAHE_DISPATCH_PHONE',
+    'SESSION_LIFETIME', 'LOGIN_MAX_ATTEMPTS', 'LOGIN_LOCKOUT_SECONDS',
+    'TRACKING_MAX_ATTEMPTS', 'TRACKING_WINDOW_SECONDS', 'NEMT_TOKEN_LIFETIME_HOURS',
+    'TRACCAR_SERVER_URL', 'TRACCAR_USERNAME', 'TRACCAR_PASSWORD', 'TRACCAR_API_TOKEN', 'TRACCAR_TIMEOUT',
+];
+
+/** Values saved from the Settings page (read once per request; empty if the table is not there). */
+function mahe_saved_settings(bool $reload = false): array
+{
+    static $saved = null;
+    if ($saved !== null && !$reload) {
+        return $saved;
+    }
+    $saved = [];
+    try {
+        require_once MAHE_APP_ROOT . DIRECTORY_SEPARATOR . 'classes' . DIRECTORY_SEPARATOR . 'Database.php';
+        foreach (Database::pdo()->query('SELECT name, value FROM app_settings') as $row) {
+            $saved[(string) $row['name']] = (string) $row['value'];
+        }
+    } catch (Throwable $e) {
+        $saved = [];
+    }
+    return $saved;
+}
+
+/** The value from the .env file only (ignores the Settings page). */
+function mahe_env_file(string $name, string $default = ''): string
+{
+    $value = getenv($name);
+    return ($value === false || trim((string) $value) === '') ? $default : (string) $value;
+}
+
 function mahe_env(string $name, string $default = ''): string
 {
+    if (in_array($name, MAHE_EDITABLE_SETTINGS, true)) {
+        $saved = mahe_saved_settings();
+        if (isset($saved[$name]) && trim($saved[$name]) !== '') {
+            return $saved[$name];
+        }
+    }
     $value = getenv($name);
     // A blank value (e.g. "DB_USER=") counts as "not set", so the default applies.
     return ($value === false || trim((string) $value) === '') ? $default : (string) $value;

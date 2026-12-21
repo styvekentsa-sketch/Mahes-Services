@@ -329,4 +329,14 @@ CREATE TABLE IF NOT EXISTS staff_messages (
     INDEX idx_staffmsg_unread_op (operator_id, sender_role, read_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- ---------------------------------------------------------------------
+-- Settings changed from Admin > Settings (they win over the .env file).
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS app_settings (
+    name VARCHAR(64) NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_by INT UNSIGNED NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 SET FOREIGN_KEY_CHECKS = 1;
