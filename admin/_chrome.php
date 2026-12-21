@@ -38,6 +38,7 @@ const MAHE_ADMIN_FAMILIES = [
     ]],
     'admin' => ['label' => 'Administration', 'tone' => 'slate', 'items' => [
         'admins'    => ['href' => 'admins.php',    'icon' => 'shield',   'label' => 'Admins',    'desc' => 'Admin accounts (super admin only)', 'super' => true],
+        'settings'  => ['href' => 'settings.php',  'icon' => 'settings', 'label' => 'Settings',  'desc' => 'My profile, notifications, security, system'],
     ]],
 ];
 
