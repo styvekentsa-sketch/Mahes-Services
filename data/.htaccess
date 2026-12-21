@@ -1,2 +1,13 @@
+# Nothing under /data/ (including uploaded résumés and booking
+# attachments) is ever meant to be reachable by direct URL — files are
+# served only through authenticated admin download scripts. This backs
+# up robots.txt, which merely asks well-behaved crawlers not to index
+# this folder but does not stop a direct request.
 Require all denied
-Deny from all
+
+# Older Apache (2.2) fallback — ignored by 2.4+, which uses the
+# directive above.
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

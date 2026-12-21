@@ -1,0 +1,52 @@
+<!-- ============================================================
+     MAHE'S SERVICES — SHARED HEADER
+     This file is the source of truth for the site nav. It is
+     duplicated into every page for now (static HTML). When this
+     project migrates to PHP, replace the duplicated block in each
+     page with: <?php include __DIR__ . '/includes/header.php'; ?>
+     PATHS BELOW ARE ROOT-RELATIVE — pages inside /services/ use
+     the ".." prefixed version (see header note in those files).
+     data-i18n="key" attributes are picked up by assets/js/i18n.js
+     for the EN/FR language switcher.
+============================================================= -->
+<header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+    <a href="{{ROOT}}index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+      <img src="{{ROOT}}assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES logo" style="height: 45px; width: auto; margin-right: 10px;">
+      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
+      <ul>
+        <li><a href="{{ROOT}}index.html" class="{{ACTIVE_HOME}}" data-i18n="nav.home">Home</a></li>
+        <li><a href="{{ROOT}}about.html" class="{{ACTIVE_ABOUT}}" data-i18n="nav.about">About Us</a></li>
+        <li class="dropdown"><a href="{{ROOT}}services/index.html" class="{{ACTIVE_SERVICES}}"><span data-i18n="nav.services">Our Services</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="{{ROOT}}services/professional-cleaning.html"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> <span data-i18n="nav.cleaning">Professional Cleaning</span></a></li>
+            <li><a href="{{ROOT}}services/logistics.html"><i class="bi bi-truck" aria-hidden="true"></i> <span data-i18n="nav.logistics">Logistics (Medical Courier &amp; NEMT)</span></a></li>
+          </ul>
+        </li>
+        <li><a href="{{ROOT}}reviews.html" class="{{ACTIVE_REVIEWS}}" data-i18n="nav.reviews">Reviews</a></li>
+        <li><a href="{{ROOT}}contact.html" class="{{ACTIVE_CONTACT}}" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    </nav>
+
+    <div class="header-actions d-flex align-items-center">
+      <div class="lang-switcher d-flex align-items-center me-3" role="group" aria-label="Language / Langue">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <div class="header-social-links d-none d-sm-flex align-items-center me-3">
+        <a href="#" title="Facebook" aria-label="MAHE'S SERVICES on Facebook" class="facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        <a href="#" title="Instagram" aria-label="MAHE'S SERVICES on Instagram" class="instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        <a href="#" title="LinkedIn" aria-label="MAHE'S SERVICES on LinkedIn" class="linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      </div>
+      <a href="{{ROOT}}booking.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.book">Book Service</a>
+      <a href="{{ROOT}}careers.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.join_team" style="background:transparent; border:1.5px solid var(--brand-navy, #1A2B48); color:var(--brand-navy, #1A2B48); margin-left:8px;">Join the Team</a>
+    </div>
+
+  </div>
+</header>

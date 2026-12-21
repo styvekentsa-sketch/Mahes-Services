@@ -33,9 +33,21 @@
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    const isOpen = document.querySelector('body').classList.contains('mobile-nav-active');
+    mobileNavToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   }
   if (mobileNavToggleBtn) {
+    mobileNavToggleBtn.setAttribute('role', 'button');
+    mobileNavToggleBtn.setAttribute('tabindex', '0');
+    mobileNavToggleBtn.setAttribute('aria-label', 'Toggle navigation menu');
+    mobileNavToggleBtn.setAttribute('aria-expanded', 'false');
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+    mobileNavToggleBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        mobileNavToogle();
+      }
+    });
   }
 
   /**
@@ -124,89 +136,16 @@ if (preloader) {
   window.addEventListener('load', aosInit);
 
   /**
-   * Init swiper sliders
+   * FAQ accordion toggle — works for any .faq-item on any page (Home,
+   * Contact, and each service page), so no page needs its own inline
+   * copy of this script.
    */
-  function initSwiper() {
-    if (typeof Swiper === 'undefined') return;
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      const configElement = swiperElement.querySelector(".swiper-config");
-      if (!configElement) return;
-
-      let config = {};
-
-      try {
-        config = JSON.parse(configElement.innerHTML.trim());
-      } catch (error) {
-        console.warn("Invalid Swiper config skipped.", error);
-        return;
-      }
-
-      if (swiperElement.classList.contains("swiper-tab") && typeof initSwiperWithCustomPagination === 'function') {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
-
-
-// Calculateur d'estimation Dynamique Interactif
-  const serviceType = document.querySelector('#serviceType');
-  const serviceVolume = document.querySelector('#serviceVolume');
-  const totalEstimate = document.querySelector('#totalEstimate');
-
-  function calculateEstimate() {
-    if (serviceType && serviceVolume && totalEstimate) {
-      const cost = parseFloat(serviceType.value) * parseInt(serviceVolume.value);
-      totalEstimate.textContent = `$${cost.toFixed(2)}`;
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    if (q) {
+      q.addEventListener('click', () => item.classList.toggle('open'));
     }
-  }
-
-  if (serviceType && serviceVolume) {
-    serviceType.addEventListener('change', calculateEstimate);
-    serviceVolume.addEventListener('input', calculateEstimate);
-  }
-  
-
-
-  // 6. Asynchronous Card Filtering Engine Matrix
-const filterButtons = document.querySelectorAll('.filter-btn');
-const credentialCards = document.querySelectorAll('.cert-card');
-
-if (filterButtons.length > 0 && credentialCards.length > 0) {
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Remove active indicator markers from other running keys
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-
-            const selectedCategory = button.getAttribute('data-filter');
-
-            credentialCards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-
-                // Perform smooth animation transitions out/in during filtering
-                if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-                    card.style.display = 'flex';
-                    // Trigger native browser reflow processing to reset transitions
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'scale(1) translateY(0)';
-                    }, 50);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'scale(0.95) translateY(10px)';
-                    // Prevent element layout tracking conflict problems
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300); // Syncs with CSS fade speeds
-                }
-            });
-        });
-    });
-}
+  });
 
 })();
 

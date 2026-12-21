@@ -1,0 +1,12 @@
+# Fins de ligne Unix dans le dépôt (serveurs Linux), images et polices en binaire
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

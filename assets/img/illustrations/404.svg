@@ -1,0 +1,21 @@
+<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A2B48"/>
+      <stop offset="100%" stop-color="#0B1226"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="20" fill="url(#bg)"/>
+  <circle cx="240" cy="150" r="86" fill="none" stroke="#C5A048" stroke-width="2" opacity="0.35"/>
+  <circle cx="240" cy="150" r="60" fill="none" stroke="#C5A048" stroke-width="1.5" opacity="0.5"/>
+  <text x="240" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="72" fill="#C5A048">404</text>
+  <g opacity="0.9">
+    <rect x="150" y="248" width="42" height="30" rx="4" fill="#243a63" stroke="#C5A048" stroke-width="1.5"/>
+    <path d="M150 254 L171 240 L192 254" fill="none" stroke="#C5A048" stroke-width="2"/>
+    <rect x="222" y="240" width="36" height="38" rx="4" fill="#243a63" stroke="#C5A048" stroke-width="1.5"/>
+    <path d="M222 246 L240 234 L258 246" fill="none" stroke="#C5A048" stroke-width="2"/>
+    <rect x="288" y="252" width="42" height="26" rx="4" fill="#243a63" stroke="#C5A048" stroke-width="1.5"/>
+    <path d="M288 258 L309 246 L330 258" fill="none" stroke="#C5A048" stroke-width="2"/>
+  </g>
+  <path d="M60 300 Q240 260 420 300" fill="none" stroke="#C5A048" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+</svg>

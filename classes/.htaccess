@@ -1,0 +1,8 @@
+# Internal code: never reachable from a browser.
+Require all denied
+
+# Older Apache (2.2) fallback — ignored by 2.4+
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

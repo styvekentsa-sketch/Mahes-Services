@@ -53,24 +53,51 @@
     fetch(action, {
       method: 'POST',
       body: formData,
-      headers: {'X-Requested-With': 'XMLHttpRequest'}
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'Accept': 'application/json, text/plain, */*'
+      }
     })
     .then(async response => {
-      const data = await response.text();
-      if( response.ok ) {
-        return data;
-      } else {
-        throw new Error(data ? data : `${response.status} ${response.statusText} ${response.url}`);
+      const text = await response.text();
+      let data = null;
+
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        // Keep compatibility with the original plugin's plain-text "OK" response.
       }
+
+      if (!response.ok) {
+        throw new Error(
+          (data && data.error) || text || `${response.status} ${response.statusText} ${response.url}`
+        );
+      }
+
+      return data !== null ? data : text.trim();
     })
     .then(data => {
       thisForm.querySelector('.loading').classList.remove('d-block');
-      if (data.trim() == 'OK') {
+
+      const successfulJson = data && typeof data === 'object' && data.ok === true;
+      const successfulText = typeof data === 'string' && data === 'OK';
+
+      if (successfulJson || successfulText) {
         thisForm.querySelector('.sent-message').classList.add('d-block');
-        thisForm.reset(); 
-      } else {
-        throw new Error(data ? data : 'Form submission failed and no error message returned from: ' + action); 
+        thisForm.reset();
+
+        // Booking API responses can provide a success-page redirect.
+        if (successfulJson && data.redirect) {
+          window.location.href = data.redirect;
+        }
+        return;
       }
+
+      throw new Error(
+        (data && data.error) ||
+        (typeof data === 'string' && data) ||
+        'Form submission failed and no error message returned from: ' + action
+      );
     })
     .catch((error) => {
       displayError(thisForm, error);

@@ -1,357 +1,490 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Contact Us - MAHE'S SERVICES</title>
-  <meta name="description" content="Premium professional services tailored to your needs.">
-  <meta name="keywords" content="services, professional, certification, coverage, contact">
+  <title>Contact MAHE'S SERVICES — Vancouver, Surrey, Burnaby & Fraser Valley</title>
+  <meta name="description" content="Contact MAHE'S SERVICES for professional cleaning, medical courier, or non-emergency medical transportation (NEMT) requests across Vancouver, Surrey, Delta, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge & Langley.">
+  <link rel="canonical" href="https://www.mahesservices.com/contact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact MAHE'S SERVICES — Vancouver, Surrey, Burnaby & Fraser Valley">
+  <meta property="og:description" content="Contact MAHE'S SERVICES for professional cleaning, medical courier, or non-emergency medical transportation (NEMT) requests across Vancouver, Surrey, Delta, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge & Langley.">
+  <meta property="og:url" content="https://www.mahesservices.com/contact.html">
+  <meta property="og:image" content="https://www.mahesservices.com/assets/img/logo-mahe.jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Contact MAHE'S SERVICES — Vancouver, Surrey, Burnaby & Fraser Valley">
+  <meta name="twitter:description" content="Contact MAHE'S SERVICES for professional cleaning, medical courier, or non-emergency medical transportation (NEMT) requests across Vancouver, Surrey, Delta, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge & Langley.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "MAHE'S SERVICES",
+    "url": "https://www.mahesservices.com/contact.html",
+    "image": "https://www.mahesservices.com/assets/img/logo-mahe.jpeg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "BC",
+      "addressCountry": "CA"
+    },
+    "areaServed": [{"@type":"City","name":"Vancouver"}, {"@type":"City","name":"Surrey"}, {"@type":"City","name":"Delta"}, {"@type":"City","name":"Burnaby"}, {"@type":"City","name":"Coquitlam"}, {"@type":"City","name":"Port Coquitlam"}, {"@type":"City","name":"Port Moody"}, {"@type":"City","name":"Maple Ridge"}, {"@type":"City","name":"Langley"}],
+    "makesOffer": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Professional Cleaning"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Medical Courier"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Non-Emergency Transport (NEMT)"}}
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/jpeg" href="assets/img/favicon-mahe.jpeg">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261020" rel="stylesheet">
 
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <style>
-    .dynamic-hero-transparent {
-      position: relative;
-      height: 40vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: transparent !important;
-    }
-
-    .glass-title-card {
-      background: rgba(255, 255, 255, 0.07) !important;
-      backdrop-filter: blur(20px) saturate(140%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
-      border-radius: var(--radius-lg, 20px);
-      color: #ffffff;
-    }
-
-    /* Panneau de contact en Verre Dépoli */
-    .glass-contact-panel {
-      background: rgba(26, 43, 72, 0.65) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      border: 1px solid rgba(197, 160, 72, 0.2) !important;
-      border-radius: var(--radius-md, 12px);
-      color: #ffffff !important;
-    }
-
-    .badge-gold-glow {
-      background-color: var(--brand-gold, #C5A048) !important;
-      box-shadow: 0 0 12px rgba(197, 160, 72, 0.5);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-    }
-
-    .info-item i {
-      background: rgba(255, 255, 255, 0.1) !important;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: var(--brand-gold, #C5A048) !important;
-      width: 50px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      font-size: 20px;
-      transition: 0.3s;
-    }
-
-    .info-item:hover i {
-      background: var(--brand-gold, #C5A048) !important;
-      color: var(--brand-navy, #1A2B48) !important;
-      transform: scale(1.1);
-    }
-
-    /* Inputs du formulaire stylisés */
-    .custom-input {
-      background: rgba(255, 255, 255, 0.08) !important;
-      border: 1px solid rgba(255, 255, 255, 0.15) !important;
-      color: #ffffff !important;
-      padding: 12px 16px !important;
-      border-radius: 6px !important;
-      transition: 0.3s !important;
-    }
-
-    .custom-input:focus {
-      border-color: var(--brand-gold, #C5A048) !important;
-      box-shadow: 0 0 8px rgba(197, 160, 72, 0.3) !important;
-      background: rgba(255, 255, 255, 0.12) !important;
-    }
-
-    .custom-input::placeholder {
-      color: rgba(255, 255, 255, 0.4) !important;
-    }
-
-    .btn-submit-gold {
-      background: var(--brand-gold, #C5A048) !important;
-      color: #ffffff !important;
-      border: 1px solid transparent !important;
-      padding: 12px 35px !important;
-      font-weight: 600 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 1px !important;
-      border-radius: 4px !important;
-      transition: 0.3s !important;
-    }
-
-    .btn-submit-gold:hover {
-      background: transparent !important;
-      border-color: var(--brand-gold, #C5A048) !important;
-      color: var(--brand-gold, #C5A048) !important;
-      transform: translateY(-2px) !important;
-    }
-  </style>
 </head>
-
 <body class="index-page">
 
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-      <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-        <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height: 45px; width: auto; margin-right: 10px;">
-        <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
-      </a>
+<!-- ============================================================
+     MAHE'S SERVICES — SHARED HEADER
+     This file is the source of truth for the site nav. It is
+     duplicated into every page for now (static HTML). When this
+     project migrates to PHP, replace the duplicated block in each
+     page with: <?php include __DIR__ . '/includes/header.php'; ?>
+     PATHS BELOW ARE ROOT-RELATIVE — pages inside /services/ use
+     the ".." prefixed version (see header note in those files).
+     data-i18n="key" attributes are picked up by assets/js/i18n.js
+     for the EN/FR language switcher.
+============================================================= -->
+<header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li class="dropdown"><a href="#bento-services"><span>Our Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="service-cleaning.html">General Cleaning</a></li>
-              <li><a href="service-car-detailing.html">Vehicle Cleaning &amp; Detailing</a></li>
-              <li><a href="service-shoes.html">Professional Shoe Cleaning</a></li>
-              <li><a href="service-refurbishment.html">Interior &amp; Exterior Refurbishment</a></li>
-              <li><a href="service-errands.html">Grocery Shopping &amp; Errands</a></li>
-              <li><a href="service-rideshare.html">Rideshare &amp; Transportation</a></li>
-            </ul>
-          </li>
-          <!-- <li><a href="certification.html">Certifications</a></li> -->
-          <li><a href="coverage.html">Coverage Area</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="contact.html" class="active">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
+    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+      <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES logo" style="height: 45px; width: auto; margin-right: 10px;">
+      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+    </a>
 
-      <div class="header-actions d-flex align-items-center">
-        <div class="header-social-links d-none d-sm-flex align-items-center me-3">
-          <a href="#" title="twitter" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" title="facebook" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" title="instagram" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" title="linkedin" class="linkedin"><i class="bi bi-linkedin"></i></a>
-          <a href="https://wa.me/237677794269?text=Hello!%20I%20am%20interested%20in%20MAHE'S%20SERVICES.%20Can%20I%20get%20more%20information?" title="whatsapp" class="whatsapp" target="_blank" rel="noopener noreferrer"> <i class="bi bi-whatsapp"></i></a>
-        </div>
-        <a href="contact.html" class="btn-cta d-none d-md-inline-block">Get a Quote</a>
+    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" class="" data-i18n="nav.home">Home</a></li>
+        <li><a href="about.html" class="" data-i18n="nav.about">About Us</a></li>
+        <li class="dropdown"><a href="services/index.html" class=""><span data-i18n="nav.services">Our Services</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="services/professional-cleaning.html"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> <span data-i18n="nav.cleaning">Professional Cleaning</span></a></li>
+            <li><a href="services/logistics.html"><i class="bi bi-truck" aria-hidden="true"></i> <span data-i18n="nav.logistics">Logistics (Medical Courier &amp; NEMT)</span></a></li>
+          </ul>
+        </li>
+        <li><a href="reviews.html" class="" data-i18n="nav.reviews">Reviews</a></li>
+        <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    </nav>
+
+    <div class="header-actions d-flex align-items-center">
+      <div class="lang-switcher d-flex align-items-center me-3" role="group" aria-label="Language / Langue">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
       </div>
-
+      <div class="header-social-links d-none d-sm-flex align-items-center me-3">
+        <a href="#" title="Facebook" aria-label="MAHE'S SERVICES on Facebook" class="facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        <a href="#" title="Instagram" aria-label="MAHE'S SERVICES on Instagram" class="instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        <a href="#" title="LinkedIn" aria-label="MAHE'S SERVICES on LinkedIn" class="linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      </div>
+      <a href="booking.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.book">Book Service</a>
+      <a href="careers.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.join_team" style="background:transparent; border:1.5px solid var(--brand-navy, #1A2B48); color:var(--brand-navy, #1A2B48); margin-left:8px;">Join the Team</a>
     </div>
-  </header>
 
-  <main class="main">
+  </div>
+</header>
 
 
+  <main class="main" id="main-content">
 
-    
-    <section class="dynamic-hero">
-      <div class="container text-center">
-        <div class="p-4 p-md-5 glass-title-card d-inline-block text-center shadow-lg" data-aos="zoom-in" style="max-width: 800px;">
-          <h1 class="m-0 fw-bold" style="font-family: 'Montserrat', sans-serif; font-size: 38px; color: #ffffff;">Get In Touch</h1>
-          <nav class="breadcrumbs mt-2"><ol class="m-0 p-0" style="list-style: none;"><li class="d-inline"><a href="index.html" style="color: var(--brand-gold); text-decoration: none;">Home</a> <span class="text-white-50">/</span> </li><li class="d-inline text-white-50">Contact</li></ol></nav>
-        </div>
+    <section class="dynamic-hero" style="padding:70px 0 40px;">
+      <div class="container">
+        <span style="color: var(--brand-gold-light); letter-spacing: 3px; font-weight: 600; text-transform: uppercase; font-size:12px;">Contact</span>
+        <h1 class="fw-bold mt-2" style="font-family: 'Montserrat', sans-serif; font-size: 34px; color: #ffffff;" data-i18n="contact.hero_title">Talk to the Right Team, the First Time</h1>
+        <p class="text-white-50 mt-2" style="max-width:600px;">Choose what you need below and your request goes straight to the people who handle it.</p>
       </div>
     </section>
 
-    <section id="contact-hero" class="py-5" style="background: linear-gradient(rgba(26,43,72,0.85), rgba(11,18,38,0.95)), url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=1200') center/cover fixed;">
-      <div class="container" data-aos="fade-up">
+    <div class="container" style="margin-top:-34px; position:relative; z-index:2;">
+      <div class="row g-3" id="selector">
+        <div class="col-6 col-md-3">
+          <div class="sel-card selected" data-type="cleaning">
+            <div class="sel-icon"><i class="bi bi-house-heart-fill"></i></div>
+            <div class="sel-title">Cleaning Services</div>
+            <div class="sel-sub">Residential, commercial, institutional &amp; post-construction</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="sel-card" data-type="medical_courier">
+            <div class="sel-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+            <div class="sel-title">Medical Courier</div>
+            <div class="sel-sub">Prescriptions, records, healthcare supply</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="sel-card" data-type="nemt">
+            <div class="sel-icon"><i class="bi bi-truck"></i></div>
+            <div class="sel-title">NEMT</div>
+            <div class="sel-sub">Non-emergency patient transport</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="sel-card" data-type="general">
+            <div class="sel-icon"><i class="bi bi-chat-dots"></i></div>
+            <div class="sel-title">General Inquiry</div>
+            <div class="sel-sub">Partnerships, careers, anything else</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <section id="contact" class="contact section">
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="p-4 p-md-5 bg-white rounded shadow-sm border">
+              <h2 class="fw-bold" style="font-family:'Montserrat'; font-size:22px;" id="form-title">Cleaning Services &mdash; Request Form</h2>
+              <p class="text-muted small mb-4" id="form-sub">Tell us about the space and we'll follow up with a tailored plan.</p>
+              <div class="dyn-hint" id="dyn-hint"><i class="bi bi-info-circle"></i> Fields below adjust automatically based on the service you selected above.</div>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="mb-5 img-zoom-wrapper shadow" data-aos="fade-up" data-aos-delay="100" style="border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.15); overflow: hidden;">
-  <iframe 
-    style="border:0; width: 100%; height: 380px; display: block;" 
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d166649.3364964653!2d-123.23616641551699!3d49.16434419266395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5486759930ffe13d%3A0xc6827fab2de98816!2sRichmond%2C%20BC%2C%20Canada!5e0!3m2!1sen!2sfr!4v1716480000000!5m2!1sen!2sfr" 
-    frameborder="0" 
-    allowfullscreen="" 
-    loading="lazy" 
-    referrerpolicy="no-referrer-when-downgrade">
-  </iframe>
-</div>
-
-        <div class="p-4 p-md-5 glass-contact-panel shadow-lg">
-          <div class="row gy-4">
-            
-            <div class="col-lg-4">
-              <div class="text-start mb-4">
-                <span class="badge badge-gold-glow text-white px-3 py-2 rounded mb-2">Private Lines</span>
-                <h3 style="font-family:'Montserrat'; font-weight:700; color:#ffffff;">Connect Directly</h3>
-              </div>
-
-              <div class="info-item d-flex align-items-center mb-4" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-geo-alt flex-shrink-0 me-3"></i>
-                <div>
-                  <h5 class="fw-bold m-0" style="color:var(--brand-gold);">Our Hub</h5>
-                  <p class="m-0 small text-white-50">Metro Vancouver &amp; Regional BC, Canada</p>
-                </div>
-              </div>
-
-              <div class="info-item d-flex align-items-center mb-4" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-telephone flex-shrink-0 me-3"></i>
-                <div>
-                  <h5 class="fw-bold m-0" style="color:var(--brand-gold);">Call Operations</h5>
-                  <p class="m-0 small text-white-50">+1 (604) 555-0197</p>
-                </div>
-              </div>
-
-              <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0 me-3"></i>
-                <div>
-                  <h5 class="fw-bold m-0" style="color:var(--brand-gold);">Secure Dispatch</h5>
-                  <p class="m-0 small text-white-50">dispatch@mahesservices.com</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-8">
-              <form action="forms/contact.php" method="post" class="php-email-form">
+              <form action="forms/contact.php" method="post" class="php-email-form" enctype="multipart/form-data">
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="request_type" id="request_type" value="cleaning">
                 <div class="row g-3">
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control custom-input" placeholder="Your Name" required>
+                  <div class="col-md-6"><label class="form-label small fw-bold">Full Name</label><input type="text" name="name" class="form-control" required></div>
+                  <div class="col-md-6"><label class="form-label small fw-bold">Email</label><input type="email" name="email" class="form-control" required></div>
+                  <div class="col-md-6"><label class="form-label small fw-bold">Phone</label><input type="tel" name="phone" class="form-control"></div>
+                  <div class="col-md-6" id="dyn-field">
+                    <label class="form-label small fw-bold">Property Type</label>
+                    <select name="property_type" class="form-select">
+                      <option>Residential</option><option>Commercial Office</option><option>Healthcare Facility</option><option>Institutional / Government</option>
+                    </select>
                   </div>
-                  <div class="col-md-6">
-                    <input type="email" class="form-control custom-input" name="email" placeholder="Your Email" required>
+                  <div class="col-12"><label class="form-label small fw-bold">Message</label><textarea name="message" rows="5" class="form-control" placeholder="Tell us about your needs, timing, and any specific requirements." required></textarea></div>
+                  <div class="col-12">
+                    <label class="form-label small fw-bold">Attach a Document or Photo <span class="text-muted fw-normal">(optional)</span></label>
+                    <div class="file-drop"><i class="bi bi-cloud-upload"></i>&nbsp; Floor plan, RFP, reference photo, or supporting document</div>
+                    <input type="file" name="attachment" class="form-control form-control-sm mt-2">
                   </div>
-                  <div class="col-md-12">
-                    <input type="text" class="form-control custom-input" name="subject" placeholder="Requested Service / Subject" required>
-                  </div>
-                  <div class="col-md-12">
-                    <textarea class="form-control custom-input" name="message" rows="5" placeholder="Outline your project scope or operational scale details here..." required></textarea>
-                  </div>
-                  <div class="col-md-12 text-center mt-4">
-                    <div class="loading mb-3" style="color:#ffffff;">Verifying connections...</div>
-                    <div class="error-message mb-3" style="background:rgba(220,53,69,0.2); color:#ff6b6b; padding:10px; border-radius:4px; display:none;"></div>
-                    <div class="sent-message mb-3" style="background:rgba(37,211,102,0.2); color:#25d366; padding:10px; border-radius:4px; display:none;">Your request has been dispatched safely. Thank you!</div>
-                    <button type="submit" class="btn btn-submit-gold">Send Private Message</button>
+                  <div class="col-12 text-center mt-3">
+                    <div class="loading mb-3">Sending...</div>
+                    <p class="small text-muted mb-3 legal-consent">By submitting this form you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+                    <div class="error-message mb-3"></div>
+                    <div class="sent-message mb-3">Your request has been received. Thank you!</div>
+                    <button type="submit" class="btn" style="background:var(--brand-gold); color:#fff; padding:12px 34px; border-radius:var(--radius-sm); font-weight:600;">Send Request</button>
                   </div>
                 </div>
               </form>
             </div>
+          </div>
 
+          <div class="col-lg-4">
+            <div class="glass-bento-card p-4" style="background:var(--brand-navy) !important;">
+              <h3 class="text-white fw-bold mb-3" style="font-family:'Montserrat'; font-size:16px;">Direct Lines</h3>
+              <div class="d-flex gap-3 py-2 border-bottom" style="border-color:rgba(255,255,255,.1)!important;">
+                <i class="bi bi-telephone text-white-50"></i>
+                <div><span class="d-block text-white-50" style="font-size:11px; text-transform:uppercase;">General Office</span><span class="text-white small">+1 (506) 269-8433</span></div>
+              </div>
+              <div class="d-flex gap-3 py-2 border-bottom" style="border-color:rgba(255,255,255,.1)!important;">
+                <i class="bi bi-envelope text-white-50"></i>
+                <div><span class="d-block text-white-50" style="font-size:11px; text-transform:uppercase;">Email</span><span class="text-white small">mahesservices@gmail.com</span></div>
+              </div>
+              <div class="d-flex gap-3 py-2 border-bottom" style="border-color:rgba(255,255,255,.1)!important;">
+                <i class="bi bi-clock text-white-50"></i>
+                <div><span class="d-block text-white-50" style="font-size:11px; text-transform:uppercase;">Coverage</span><span class="text-white small">Vancouver, Surrey, Delta, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge &amp; Langley</span></div>
+              </div>
+              <div class="row g-2 mt-3">
+                <div class="col-6"><div class="p-2 rounded text-center small text-white-50" style="background:rgba(255,255,255,.06);"><i class="bi bi-shield-check" style="color:var(--brand-gold);"></i><br>Confidential handling</div></div>
+                <div class="col-6"><div class="p-2 rounded text-center small text-white-50" style="background:rgba(255,255,255,.06);"><i class="bi bi-clipboard2-check" style="color:var(--brand-gold);"></i><br>Standardized SOPs</div></div>
+                <div class="col-6"><div class="p-2 rounded text-center small text-white-50" style="background:rgba(255,255,255,.06);"><i class="bi bi-geo-alt" style="color:var(--brand-gold);"></i><br>9 areas served</div></div>
+                <div class="col-6"><div class="p-2 rounded text-center small text-white-50" style="background:rgba(255,255,255,.06);"><i class="bi bi-calendar-check" style="color:var(--brand-gold);"></i><br>Flexible scheduling</div></div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
+    <section class="pb-5">
+      <div class="container">
+        <div class="mb-4 img-zoom-wrapper shadow-sm" style="border-radius: var(--radius-md); border: 1px solid #eee; overflow: hidden; height:340px;">
+          <iframe style="border:0; width: 100%; height: 100%; display:block; filter:grayscale(.1);"
+            src="https://www.google.com/maps?q=British+Columbia,+Canada&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="MAHE'S SERVICES coverage area"></iframe>
+        </div>
+        <p class="text-muted small text-center">Serving Vancouver, Burnaby, Coquitlam, Surrey and across British Columbia. Business Registration: FM1071979.</p>
+      </div>
+    </section>
+
+    <section class="section py-5 bg-white" id="service-areas">
+      <div class="container">
+        <div class="section-title text-center mb-5" data-aos="fade-up">
+          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Where We Operate</span>
+          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">Proudly Serving Metro Vancouver &amp; the Fraser Valley</h2>
+          <p class="text-muted mt-2 mb-0">MAHE'S SERVICES currently operates across the following 9 municipalities in British Columbia:</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Vancouver</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Surrey</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Delta</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Burnaby</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Coquitlam</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="250">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Port Coquitlam</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Port Moody</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="350">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Maple Ridge</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
+            <div class="area-card">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Langley</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-muted small text-center mt-4 mb-0">Don't see your area listed? <a href="contact.html" style="color:var(--brand-gold); font-weight:600;">Contact us</a> — we may still be able to help.</p>
+      </div>
+    </section>
+
+
+    <section class="pb-5">
+      <div class="container">
+        <h2 class="fw-bold text-center mb-4" style="font-family:'Montserrat'; font-size:22px;">Expected Response Times</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="table-responsive">
+              <table class="table align-middle bg-white rounded overflow-hidden shadow-sm">
+                <thead style="background:var(--brand-navy);">
+                  <tr class="text-white">
+                    <th class="border-0">Request Type</th>
+                    <th class="border-0">Typical Response</th>
+                    <th class="border-0">Best Way to Reach Us</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><i class="bi bi-house-heart-fill me-2" style="color:var(--brand-gold);"></i>Cleaning Services</td>
+                    <td>Within 1 business day</td>
+                    <td>Contact form or booking form</td>
+                  </tr>
+                  <tr>
+                    <td><i class="bi bi-heart-pulse-fill me-2" style="color:var(--brand-gold);"></i>Medical Courier</td>
+                    <td>Prioritized, often same-day</td>
+                    <td>Contact form, or call for active dispatch needs</td>
+                  </tr>
+                  <tr>
+                    <td><i class="bi bi-truck me-2" style="color:var(--brand-gold);"></i>Non-Emergency Transport (NEMT)</td>
+                    <td>Prioritized, often same-day</td>
+                    <td>Contact form, or call for active dispatch needs</td>
+                  </tr>
+                  <tr>
+                    <td><i class="bi bi-chat-dots me-2" style="color:var(--brand-gold);"></i>General Inquiry</td>
+                    <td>Within 1&ndash;2 business days</td>
+                    <td>Contact form</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-muted small text-center mt-2">For anything time-sensitive, call the relevant direct line above rather than waiting on a form response.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5">
+      <div class="container">
+        <h2 class="fw-bold text-center mb-4" style="font-family:'Montserrat'; font-size:22px;">Before You Reach Out</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="faq-item open">
+              <div class="faq-q">How fast will I hear back? <i class="bi bi-chevron-down"></i></div>
+              <div class="faq-a">General inquiries are answered within one business day. Medical courier and NEMT requests are prioritized.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Can I request an urgent, time-sensitive service? <i class="bi bi-chevron-down"></i></div>
+              <div class="faq-a">Yes &mdash; call the relevant direct line above rather than submitting the form for anything time-sensitive.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Do institutions get a formal quote instead of online booking? <i class="bi bi-chevron-down"></i></div>
+              <div class="faq-a">Yes &mdash; select the relevant service above and mention you need a contract quote; our business development team will follow up directly.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer id="footer" class="footer dark-background">
+<!-- ============================================================
+     MAHE'S SERVICES — SHARED FOOTER
+     Source of truth; duplicated per page until PHP migration.
+     Contact details below are PLACEHOLDERS — the corporate profile
+     PDF does not supply a phone number, email, or street address
+     (only "British Columbia, Canada"). Replace before launch.
+     data-i18n="key" attributes are picked up by assets/js/i18n.js.
+============================================================= -->
+<footer id="footer" class="footer dark-background">
 
   <div class="container footer-top">
     <div class="row gy-4 justify-content-between">
-      
+
       <div class="col-lg-4 col-md-6 footer-about">
         <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-          <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
+          <img loading="lazy" decoding="async" src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
           <span class="sitename">MAHE'S <span>SERVICES</span></span>
         </a>
-        
-        <div class="footer-contact pt-2">
-          <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong>Sectors:</strong> Metro Vancouver &amp; Regional BC, Canada</p>
-          <p class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><strong>Phone:</strong> +1 (604) 555-0197</p>
-          <p class="mb-3"><i class="bi bi-envelope-fill text-gold me-2"></i><strong>Email:</strong> dispatch@mahesservices.com</p>
-        </div>
-        
-        <div class="social-links d-flex mt-3">
-          <a href="#" class="twitter" title="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="linkedin" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <p class="mt-3 mb-0" style="color:#B9C6D2; font-size:14px; line-height:1.7; max-width:320px;" data-i18n="footer.about">
+          A British Columbia multi-service company providing professional cleaning, medical courier,
+          and non-emergency medical transportation to businesses, healthcare organizations,
+          and public institutions.
+        </p>
+        <div class="footer-contact pt-3">
+          <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong data-i18n="footer.region_label">Region:</strong> <span data-i18n="footer.region_value">Metro Vancouver &amp; Fraser Valley, BC</span></p>
+          <p class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><strong data-i18n="footer.phone_label">Phone:</strong> <span>+1 (506) 269-8433</span></p>
+          <p class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><strong data-i18n="footer.email_label">Email:</strong> <span>mahesservices@gmail.com</span></p>
+          <p class="mb-3"><i class="bi bi-patch-check-fill text-gold me-2"></i><strong data-i18n="footer.reg_label">Business Registration:</strong> FM1071979 &middot; <span data-i18n="footer.certs">TDG &amp; WHMIS Certified</span></p>
         </div>
       </div>
 
       <div class="col-lg-2 col-md-6 footer-links">
-        <h4>Useful Links</h4>
+        <h4 data-i18n="footer.company">Company</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="certification.html">Certifications</a></li>
-          <li><a href="coverage.html">Coverage Area</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
+          <li><a href="reviews.html" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
 
       <div class="col-lg-3 col-md-6 footer-links">
-        <h4>Our Services</h4>
+        <h4 data-i18n="footer.divisions">Our Services</h4>
         <ul>
-          <li><a href="service-cleaning.html">General Cleaning</a></li>
-          <li><a href="service-car-detailing.html">Vehicle Detailing</a></li>
-          <li><a href="service-shoes.html">Shoe Cleaning</a></li>
-          <li><a href="service-refurbishment.html">Space Refurbishment</a></li>
-          <li><a href="service-errands.html">Grocery &amp; Errands</a></li>
-          <li><a href="service-rideshare.html">Rideshare &amp; Transit</a></li>
+          <li><a href="services/professional-cleaning.html" data-i18n="nav.cleaning">Professional Cleaning</a></li>
+          <li><a href="services/logistics.html#medical-courier" data-i18n="footer.medical_courier">Medical Courier</a></li>
+          <li><a href="services/logistics.html#nemt" data-i18n="footer.nemt">Non-Emergency Transport (NEMT)</a></li>
         </ul>
       </div>
 
       <div class="col-lg-3 col-md-6 footer-links footer-cta-block">
-        <h4>Need Expert Solutions?</h4>
-        <p class="cta-desc">Get in touch with us today to receive a fully customized, premium service estimation tailored directly to your operational scale.</p>
-        <a href="booking.html" class="footer-btn-cta mt-1">Get a Free Quote</a>
+        <h4 data-i18n="footer.need_service">Need a Service?</h4>
+        <p class="cta-desc" data-i18n="footer.need_service_desc">Tell us what you need and we'll route your request to the right team.</p>
+        <a href="booking.html" class="footer-btn-cta mt-1" data-i18n="nav.book">Book a Service</a>
       </div>
 
     </div>
   </div>
 
+  <div class="container footer-areas-row">
+    <h4 data-i18n="footer.areas">Areas We Serve</h4>
+    <div class="footer-areas-list"><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Vancouver</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Surrey</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Delta</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Burnaby</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Moody</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Maple Ridge</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Langley</span></div>
+  </div>
+
   <div class="container copyright text-center mt-4">
-    <p>© Copyright <strong class="px-1 sitename">MAHE'S SERVICES</strong> All Rights Reserved</p>
-    <div class="credits">
-      Premium Logistics &amp; Property Maintenance Hub
+    <p>© Copyright <strong class="px-1 sitename">MAHE'S SERVICES</strong> <span data-i18n="footer.rights">All Rights Reserved</span></p>
+    <p class="footer-legal" style="font-size:13px;margin:6px 0 0;"><a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &middot; <a href="cookies.html" style="color:inherit;text-decoration:underline;">Cookie Notice</a> &middot; <a href="terms.html" style="color:inherit;text-decoration:underline;">Terms &amp; Conditions</a></p>
+    <div class="credits" data-i18n="footer.credits">
+      Professional Cleaning &middot; Medical Courier &middot; Non-Emergency Transport (NEMT)
     </div>
   </div>
 
 </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
+  <!-- Mobile-only sticky call/book bar — kept out of the tab order on
+       desktop (d-md-none) since the header's "Book Service" button and
+       phone link already cover larger screens. -->
+  <div class="mobile-sticky-bar d-md-none" role="navigation" aria-label="Quick actions">
+    <a href="tel:+15062698433"><i class="bi bi-telephone-fill" aria-hidden="true"></i> <span data-i18n="nav.call">Call</span></a>
+    <a href="careers.html"><i class="bi bi-briefcase" aria-hidden="true"></i> <span data-i18n="nav.join_team">Join the Team</span></a>
+    <a href="booking.html" class="msb-cta"><i class="bi bi-calendar-check" aria-hidden="true"></i> <span data-i18n="nav.book">Book Service</span></a>
+  </div>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Scroll back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
   <div id="preloader"></div>
 
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 
-  <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/6a10a017db67011c34f84f57/1jp8f2n2a';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-    })();
+  <script>
+    const copy = {
+      cleaning: {title:"Cleaning Services — Request Form", sub:"Tell us about the space and we'll follow up with a tailored plan.",
+        field:"<label class='form-label small fw-bold'>Property Type</label><select name='property_type' class='form-select'><option>Residential</option><option>Commercial Office</option><option>Healthcare Facility</option><option>Institutional / Government</option></select>",
+        hint:"Fields below adjust automatically based on the service you selected above."},
+      medical_courier: {title:"Medical Courier — Coordination Request", sub:"For healthcare facilities and referring organizations. Please avoid including patient health details in this form.",
+        field:"<label class='form-label small fw-bold'>Referring Facility / Organization</label><input type='text' name='facility' class='form-control' placeholder='Name of hospital, clinic, or facility'>",
+        hint:"This form routes to our medical courier coordinator. For active dispatch needs, call the number at right."},
+      nemt: {title:"Non-Emergency Transport (NEMT) — Trip Request", sub:"For patients, families and referring facilities. Please avoid including patient health details in this form.",
+        field:"<label class='form-label small fw-bold'>Trip Type</label><select name='trip_type' class='form-select'><option>Medical Appointment</option><option>Dialysis / Recurring Treatment</option><option>Hospital Discharge / Transfer</option><option>Other</option></select>",
+        hint:"NEMT requests route directly to our transport coordinator. For active dispatch needs, call the number at right."},
+      general: {title:"General Inquiry", sub:"Partnerships, careers, or anything not covered above.",
+        field:"<label class='form-label small fw-bold'>Topic</label><select name='topic' class='form-select'><option>Partnership</option><option>Careers</option><option>Media / Press</option><option>Other</option></select>",
+        hint:"General inquiries are reviewed by our administration team."}
+    };
+    document.querySelectorAll('.sel-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.sel-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        const type = card.dataset.type;
+        document.getElementById('form-title').textContent = copy[type].title;
+        document.getElementById('form-sub').textContent = copy[type].sub;
+        document.getElementById('dyn-field').innerHTML = copy[type].field;
+        document.getElementById('dyn-hint').innerHTML = '<i class="bi bi-info-circle"></i> ' + copy[type].hint;
+        document.getElementById('request_type').value = type;
+      });
+    });
   </script>
-</body>
 
+</body>
 </html>

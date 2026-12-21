@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /operator/
+Disallow: /api/
+Disallow: /forms/
+Disallow: /data/
+Disallow: /chat.php
+Disallow: /nemt-status.php
+Disallow: /tracking-courier.php
+Disallow: /setup-admin.php
+
+Sitemap: https://www.mahesservices.com/sitemap.xml

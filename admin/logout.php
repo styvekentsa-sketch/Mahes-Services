@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-session_start();
-$_SESSION = [];
-session_destroy();
+require_once __DIR__ . '/../includes/auth.php';
 
-header('Location: index.php');
+mahe_logout();
+header('Location: login.php');
 exit;

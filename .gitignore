@@ -1,3 +1,40 @@
+# ==========================================================================
+# MAHE'S SERVICES — fichiers à ne jamais publier
+# ==========================================================================
+
+# --- Secrets & configuration (modèle : .env.example) ---
 .env
-data/*.json.php
-php-server*.log
+.env.*
+!.env.example
+
+# --- Données de l'application (fichiers clients envoyés, journal d'erreurs) ---
+# Le dossier data/ reste présent grâce à son .htaccess (accès web interdit).
+data/*
+!data/.htaccess
+!data/.gitkeep
+!data/uploads/
+data/uploads/*
+!data/uploads/bookings/
+!data/uploads/careers/
+data/uploads/bookings/*
+data/uploads/careers/*
+!data/uploads/*/.gitkeep
+
+# --- Sauvegardes / exports de base (le schéma database_import/schema.sql reste suivi) ---
+*.sql.gz
+*.sqlite
+*.db
+backups/
+
+# --- Journaux ---
+*.log
+logs/
+
+# --- Systèmes d'exploitation & éditeurs ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

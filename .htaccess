@@ -1,0 +1,79 @@
+# =====================================================================
+# MAHE'S SERVICES — main .htaccess  (Apache / LiteSpeed shared hosting)
+# Upload this file together with the site. It starts with a dot, so make
+# sure "Show hidden files" is ON in your file manager.
+# Every block is wrapped in <IfModule> so a missing module never breaks the site.
+# =====================================================================
+
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# ---------------------------------------------------------------------
+# 1) Force HTTPS (skipped on localhost / local networks, so XAMPP keeps working)
+# 2) Block folders and files that must never be downloaded
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.) [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Optional: always use the www address. Remove the two leading # and put YOUR domain:
+# RewriteCond %{HTTP_HOST} ^yourdomain\.com$ [NC]
+# RewriteRule ^ https://www.yourdomain.com%{REQUEST_URI} [L,R=301]
+
+# Internal folders (code, settings, database files, uploads)
+RewriteRule ^(classes|config|includes|database|docs|_tools|data)(/|$) - [F,L]
+# Hidden files (.env, .git, ...) except /.well-known/ (used for SSL certificates)
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+# Files that should never be public
+RewriteRule \.(sql|md|log|bak|ini|sh|py|example|lock)$ - [F,L]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Pretty "page not found"
+# ---------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------
+# Security headers
+# (geolocation is allowed for this site: operators use "Share my location")
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
+Header unset X-Powered-By
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Speed: compression + browser caching
+# ---------------------------------------------------------------------
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 6 months"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/svg+xml "access plus 6 months"
+ExpiresByType image/x-icon "access plus 6 months"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType text/javascript "access plus 1 month"
+</IfModule>
+
+# Pages and API answers must always be fresh
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|php)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>

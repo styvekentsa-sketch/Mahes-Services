@@ -1,0 +1,74 @@
+<!-- ============================================================
+     MAHE'S SERVICES — SHARED FOOTER
+     Source of truth; duplicated per page until PHP migration.
+     Contact details below are PLACEHOLDERS — the corporate profile
+     PDF does not supply a phone number, email, or street address
+     (only "British Columbia, Canada"). Replace before launch.
+     data-i18n="key" attributes are picked up by assets/js/i18n.js.
+============================================================= -->
+<footer id="footer" class="footer dark-background">
+
+  <div class="container footer-top">
+    <div class="row gy-4 justify-content-between">
+
+      <div class="col-lg-4 col-md-6 footer-about">
+        <a href="{{ROOT}}index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
+          <img src="{{ROOT}}assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
+          <span class="sitename">MAHE'S <span>SERVICES</span></span>
+        </a>
+        <p class="mt-3 mb-0" style="color:#B9C6D2; font-size:14px; line-height:1.7; max-width:320px;" data-i18n="footer.about">
+          A British Columbia multi-service company providing professional cleaning, medical courier,
+          and non-emergency medical transportation to businesses, healthcare organizations,
+          and public institutions.
+        </p>
+        <div class="footer-contact pt-3">
+          <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong data-i18n="footer.region_label">Region:</strong> <span data-i18n="footer.region_value">Metro Vancouver &amp; Fraser Valley, BC</span></p>
+          <p class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><strong data-i18n="footer.phone_label">Phone:</strong> <span>+1 (506) 269-8433</span></p>
+          <p class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><strong data-i18n="footer.email_label">Email:</strong> <span>mahesservices@gmail.com</span></p>
+          <p class="mb-3"><i class="bi bi-patch-check-fill text-gold me-2"></i><strong data-i18n="footer.reg_label">Business Registration:</strong> FM1071979 &middot; <span data-i18n="footer.certs">TDG &amp; WHMIS Certified</span></p>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6 footer-links">
+        <h4 data-i18n="footer.company">Company</h4>
+        <ul>
+          <li><a href="{{ROOT}}index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="{{ROOT}}about.html" data-i18n="nav.about">About Us</a></li>
+          <li><a href="{{ROOT}}reviews.html" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="{{ROOT}}careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="{{ROOT}}contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6 footer-links">
+        <h4 data-i18n="footer.divisions">Our Services</h4>
+        <ul>
+          <li><a href="{{ROOT}}services/professional-cleaning.html" data-i18n="nav.cleaning">Professional Cleaning</a></li>
+          <li><a href="{{ROOT}}services/logistics.html#medical-courier" data-i18n="footer.medical_courier">Medical Courier</a></li>
+          <li><a href="{{ROOT}}services/logistics.html#nemt" data-i18n="footer.nemt">Non-Emergency Transport (NEMT)</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6 footer-links footer-cta-block">
+        <h4 data-i18n="footer.need_service">Need a Service?</h4>
+        <p class="cta-desc" data-i18n="footer.need_service_desc">Tell us what you need and we'll route your request to the right team.</p>
+        <a href="{{ROOT}}booking.html" class="footer-btn-cta mt-1" data-i18n="nav.book">Book a Service</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container footer-areas-row">
+    <h4 data-i18n="footer.areas">Areas We Serve</h4>
+    <div class="footer-areas-list">{{AREAS_LIST_PILLS}}</div>
+  </div>
+
+  <div class="container copyright text-center mt-4">
+    <p>© Copyright <strong class="px-1 sitename">MAHE'S SERVICES</strong> <span data-i18n="footer.rights">All Rights Reserved</span></p>
+    <p class="footer-legal" style="font-size:13px;margin:6px 0 0;"><a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &middot; <a href="cookies.html" style="color:inherit;text-decoration:underline;">Cookie Notice</a> &middot; <a href="terms.html" style="color:inherit;text-decoration:underline;">Terms &amp; Conditions</a></p>
+    <div class="credits" data-i18n="footer.credits">
+      Professional Cleaning &middot; Medical Courier &middot; Non-Emergency Transport (NEMT)
+    </div>
+  </div>
+
+</footer>
