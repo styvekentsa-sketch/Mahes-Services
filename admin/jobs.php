@@ -83,7 +83,7 @@ mahe_admin_head('Job Postings', 'jobs', $user);
   .lnk.red{color:#b02a37;}
   @media (max-width:640px){ .fgrid{grid-template-columns:1fr;} }
 </style>
-<div class="topbar">
+<div class="page-head">
   <h1>Job Postings</h1>
   <?php if (!$showForm): ?><a class="btn" href="jobs.php?new=1"><i class="bi bi-plus-lg"></i> New posting</a><?php endif; ?>
 </div>

@@ -48,7 +48,7 @@ if (!$admin || $admin['role'] !== User::ROLE_ADMIN) {
 
 mahe_admin_head($admin['name'], 'admins', $user);
 ?>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($admin['name']) ?> <span class="badge <?= $admin['active'] ? 'active' : 'inactive' ?>" style="margin-left:8px;vertical-align:middle;"><?= $admin['active'] ? 'active' : 'inactive' ?></span></h1>
   <a href="admins.php" class="link">&larr; Back to Admins</a>
 </div>

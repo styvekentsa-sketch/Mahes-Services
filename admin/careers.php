@@ -40,7 +40,7 @@ mahe_admin_head('Careers Applications', 'careers', $user);
   .prev{color:#667;font-size:12px;margin-top:3px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .sub{color:#889;font-size:11px;}
 </style>
-<div class="topbar"><h1>Careers Applications</h1></div>
+<div class="page-head"><h1>Careers Applications</h1></div>
 
 <div class="tabs">
   <a href="careers.php" class="<?= $filter === '' ? 'on' : '' ?>">All<span><?= array_sum($counts) ?></span></a>

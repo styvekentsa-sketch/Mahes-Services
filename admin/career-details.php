@@ -45,7 +45,7 @@ $resumeExt = $hasResume ? strtolower(pathinfo((string) ($app['resume_filename'] 
 mahe_admin_head($app['name'], 'careers', $user);
 ?>
 <style>
-  .kv{display:grid;grid-template-columns:150px 1fr;gap:12px 16px;margin:0;}
+  .kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;margin:0;}
   .kv dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding-top:2px;}
   .kv dd{margin:0;font-size:14px;overflow-wrap:anywhere;}
   .msgbox{background:#f8f9fb;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;}
@@ -55,9 +55,9 @@ mahe_admin_head($app['name'], 'careers', $user);
   .btn.wa{background:#1f9d6b;}
   .stbtn{background:none;border:1px solid var(--border);color:var(--navy);padding:7px 14px;border-radius:100px;font-size:12.5px;}
   .stbtn.on{background:var(--navy);color:#fff;border-color:var(--navy);cursor:default;}
-  @media (max-width:640px){ .kv{grid-template-columns:1fr;gap:2px 0;} .kv dd{margin-bottom:10px;} }
+  @media (max-width:640px){ .kv{grid-template-columns:minmax(0,1fr);gap:2px 0;} .kv dd{margin-bottom:10px;} }
 </style>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($app['name']) ?> <span class="badge <?= mahe_e($app['status']) ?>" style="margin-left:8px;vertical-align:middle;"><?= mahe_e($app['status']) ?></span></h1>
   <a class="link" href="careers.php">&larr; All applications</a>
 </div>

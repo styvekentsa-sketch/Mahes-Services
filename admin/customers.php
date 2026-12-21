@@ -19,7 +19,7 @@ $totalPages = max(1, (int) ceil($total / $perPage));
 
 mahe_admin_head('Customers', 'customers', $user);
 ?>
-<div class="topbar"><h1>Customers <span style="font-weight:400;color:#889;font-size:14px;">(<?= (int) $total ?>)</span></h1></div>
+<div class="page-head"><h1>Customers <span style="font-weight:400;color:#889;font-size:14px;">(<?= (int) $total ?>)</span></h1></div>
 
 <div class="card" style="margin-bottom:14px;">
   <form method="get" style="display:flex;gap:10px;align-items:center;">

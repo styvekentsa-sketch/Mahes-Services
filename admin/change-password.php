@@ -22,7 +22,7 @@ mahe_admin_head('Change My Password', 'change_password', $user);
   .pw-hint{font-size:11.5px;color:#889;margin-top:5px;}
   .pw-show{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);margin:14px 0 16px;cursor:pointer;}
 </style>
-<div class="topbar">
+<div class="page-head">
   <h1>Change My Password</h1>
 </div>
 

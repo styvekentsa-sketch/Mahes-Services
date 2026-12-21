@@ -12,7 +12,7 @@ $user = mahe_require_admin();
 
 mahe_admin_head('Team Chat', 'team_chat', $user);
 ?>
-<div class="topbar"><h1>Team Chat</h1></div>
+<div class="page-head"><h1>Team Chat</h1></div>
 <?php
 if (!StaffChat::available()):
 ?>
@@ -38,7 +38,7 @@ $activeId = $partner ? (int) $partner['id'] : 0;
   .tc-empty{background:#fff;border:1px dashed #cfd5df;border-radius:16px;padding:40px 20px;text-align:center;color:#7a8499;}
   .tc-empty i{display:block;font-size:34px;color:#C5A048;margin-bottom:8px;}
   @media (max-width: 800px){
-    .tc-wrap{grid-template-columns:1fr;}
+    .tc-wrap{grid-template-columns:minmax(0,1fr);}
     <?php if ($partner): ?>.tc-list{display:none;}<?php else: ?>.tc-main{display:none;}<?php endif; ?>
     .tc-back{display:inline-block;}
   }

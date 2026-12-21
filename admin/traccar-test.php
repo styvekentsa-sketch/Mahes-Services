@@ -87,7 +87,7 @@ mahe_admin_head('Traccar Check', 'vehicles', $user);
   .ok{color:#0f5132;font-weight:700;} .bad{color:#842029;font-weight:700;}
   code{background:#f1f3f6;padding:2px 6px;border-radius:5px;font-size:12px;}
 </style>
-<div class="topbar"><h1>Traccar Connection Check</h1><a class="link" href="vehicles.php">&larr; Vehicles</a></div>
+<div class="page-head"><h1>Traccar Connection Check</h1><a class="link" href="vehicles.php">&larr; Vehicles</a></div>
 
 <div class="card">
   <h3>1. Connection</h3>

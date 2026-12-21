@@ -19,7 +19,7 @@ $messages = ContactMessage::listAll();
 
 mahe_admin_head('Messages', 'messages', $user);
 ?>
-<div class="topbar"><h1>Contact Messages</h1></div>
+<div class="page-head"><h1>Contact Messages</h1></div>
 <div class="card">
 <?php if (!$messages): ?>
   <div class="empty">No messages yet.</div>

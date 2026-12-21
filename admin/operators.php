@@ -39,7 +39,7 @@ $operators = User::listByRole(User::ROLE_OPERATOR);
 
 mahe_admin_head('Operators', 'operators', $user);
 ?>
-<div class="topbar"><h1>Operators</h1></div>
+<div class="page-head"><h1>Operators</h1></div>
 <?php if ($flash): ?><div class="msg <?= $flashType ?>"><?= mahe_e($flash) ?></div><?php endif; ?>
 
 <div class="card">

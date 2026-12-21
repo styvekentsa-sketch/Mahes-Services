@@ -36,7 +36,7 @@ $waDigits = preg_replace('/\D+/', '', (string) ($message['phone'] ?? ''));
 
 mahe_admin_head($message['name'], 'messages', $user);
 ?>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($message['name']) ?> <span class="badge <?= mahe_e($message['status']) ?>" style="margin-left:8px;vertical-align:middle;"><?= mahe_e($message['status']) ?></span></h1>
   <a href="messages.php" class="link">&larr; Back to Messages</a>
 </div>

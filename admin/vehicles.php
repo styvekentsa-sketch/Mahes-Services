@@ -48,7 +48,7 @@ $vehicles = Vehicle::listAll();
 
 mahe_admin_head('Vehicles', 'vehicles', $user);
 ?>
-<div class="topbar"><h1>Vehicles</h1></div>
+<div class="page-head"><h1>Vehicles</h1></div>
 <?php if ($flash): ?><div class="msg <?= $flashType ?>"><?= mahe_e($flash) ?></div><?php endif; ?>
 
 <div class="card">

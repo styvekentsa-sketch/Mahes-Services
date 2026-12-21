@@ -54,7 +54,7 @@ $history = User::assignmentHistory($operatorId);
 
 mahe_admin_head($operator['name'], 'operators', $user);
 ?>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($operator['name']) ?> <span class="badge <?= $operator['active'] ? 'active' : 'inactive' ?>" style="margin-left:8px;vertical-align:middle;"><?= $operator['active'] ? 'active' : 'inactive' ?></span></h1>
   <a href="operators.php" class="link">&larr; Back to Operators</a>
 </div>

@@ -22,7 +22,7 @@ $bookings = Customer::getBookings($customerId);
 
 mahe_admin_head($customer['name'], 'customers', $user);
 ?>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($customer['name']) ?></h1>
   <a href="customers.php" class="link">&larr; Back to Customers</a>
 </div>

@@ -41,7 +41,7 @@ $admins = User::listByRole(User::ROLE_ADMIN);
 
 mahe_admin_head('Admins', 'admins', $user);
 ?>
-<div class="topbar"><h1>Admins</h1></div>
+<div class="page-head"><h1>Admins</h1></div>
 <?php if ($flash): ?><div class="msg <?= $flashType ?>"><?= mahe_e($flash) ?></div><?php endif; ?>
 <p style="font-size:12px;color:#889;margin-top:-10px;margin-bottom:16px;">Only you, as the super admin, can create or deactivate admin accounts — regular admins can't manage each other.</p>
 

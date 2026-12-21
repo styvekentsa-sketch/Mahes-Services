@@ -1,294 +1,270 @@
 <?php
 /**
- * Shared admin chrome. Include AFTER calling mahe_require_admin() (or
- * mahe_require_operator() for the operator side reusing this file) so
- * $adminUser is defined, then call mahe_admin_head($title, 'active-key')
- * to open the page and mahe_admin_foot() to close it.
+ * Admin panel layout: same design system as the GTC Dashboard (dark sidebar grouped by family and colour,
+ * collapsible to an icon rail with Ctrl + B, top bar with breadcrumb, global search Ctrl + K, profile),
+ * adapted to MAHE'S SERVICES.
+ *
+ * Usage, after mahe_require_admin():
+ *   mahe_admin_head($title, 'module-key', $user);   … page content …   mahe_admin_foot();
+ * The 'dashboard' key opens the Hub layout (no sidebar, full width), like the GTC home page.
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/../includes/admin_icons.php';
+
 /**
- * Nav groups shown in the sidebar. Grouped/labeled the way the admin
- * panel spec recommends (Operations / Business / Communication /
- * People) — only pages that actually exist are listed; unbuilt spec
- * items (Live Tracking, Reports, Audit Log, Notifications, Settings)
- * are deliberately left out rather than linked as dead pages.
+ * Modules, grouped by family. Each family has a colour (tone) used in the sidebar, the page header icon
+ * and the Hub tiles. 'super' = super admin only. Only pages that exist are listed.
  */
-const MAHE_ADMIN_NAV = [
-    'Operations' => [
-        'dashboard' => ['dashboard.php', 'bi-speedometer2', 'Dashboard'],
-        'bookings' => ['bookings.php', 'bi-calendar-check', 'Bookings'],
-        'live_jobs' => ['live-jobs.php', 'bi-stopwatch', 'Live Jobs'],
-        'customers' => ['customers.php', 'bi-people', 'Customers'],
-        'vehicles' => ['vehicles.php', 'bi-truck', 'Vehicles'],
-        'operators' => ['operators.php', 'bi-person-badge', 'Operators'],
-        'admins' => ['admins.php', 'bi-shield-lock', 'Admins', true],
-    ],
-    'Business' => [
-        'services' => ['services.php', 'bi-grid-1x2', 'Services'],
-    ],
-    'Communication' => [
-        'team_chat' => ['team-chat.php', 'bi-chat-dots', 'Team Chat'],
-        'messages' => ['messages.php', 'bi-envelope', 'Messages'],
-        'reviews' => ['reviews.php', 'bi-star', 'Reviews'],
-    ],
-    'People' => [
-        'jobs' => ['jobs.php', 'bi-megaphone', 'Job Postings'],
-        'careers' => ['careers.php', 'bi-briefcase', 'Careers Applications'],
-    ],
+const MAHE_ADMIN_FAMILIES = [
+    'operations' => ['label' => 'Operations', 'tone' => 'blue', 'items' => [
+        'bookings'  => ['href' => 'bookings.php',  'icon' => 'calendar', 'label' => 'Bookings',  'desc' => 'Requests, status, assignment'],
+        'live_jobs' => ['href' => 'live-jobs.php', 'icon' => 'timer',    'label' => 'Live Jobs', 'desc' => 'Jobs in progress, timers, client chat'],
+        'customers' => ['href' => 'customers.php', 'icon' => 'users',    'label' => 'Customers', 'desc' => 'Client records and history'],
+    ]],
+    'fleet' => ['label' => 'Fleet & Team', 'tone' => 'green', 'items' => [
+        'vehicles'  => ['href' => 'vehicles.php',  'icon' => 'truck',    'label' => 'Vehicles',  'desc' => 'Fleet, status, GPS (Traccar)'],
+        'operators' => ['href' => 'operators.php', 'icon' => 'badge',    'label' => 'Operators', 'desc' => 'Field team accounts and workload'],
+    ]],
+    'communication' => ['label' => 'Communication', 'tone' => 'magenta', 'items' => [
+        'team_chat' => ['href' => 'team-chat.php', 'icon' => 'chat',     'label' => 'Team Chat', 'desc' => 'Private chat and calls with operators'],
+        'messages'  => ['href' => 'messages.php',  'icon' => 'mail',     'label' => 'Messages',  'desc' => 'Contact form messages from the website'],
+        'reviews'   => ['href' => 'reviews.php',   'icon' => 'star',     'label' => 'Reviews',   'desc' => 'Approve client reviews shown on the site'],
+    ]],
+    'business' => ['label' => 'Business', 'tone' => 'gold', 'items' => [
+        'services'  => ['href' => 'services.php',  'icon' => 'layers',    'label' => 'Services',     'desc' => 'Service divisions and cleaning types'],
+        'jobs'      => ['href' => 'jobs.php',      'icon' => 'megaphone', 'label' => 'Job Postings', 'desc' => 'Openings published on the Careers page'],
+        'careers'   => ['href' => 'careers.php',   'icon' => 'briefcase', 'label' => 'Applications', 'desc' => 'Applications and resumes received'],
+    ]],
+    'admin' => ['label' => 'Administration', 'tone' => 'slate', 'items' => [
+        'admins'    => ['href' => 'admins.php',    'icon' => 'shield',   'label' => 'Admins',    'desc' => 'Admin accounts (super admin only)', 'super' => true],
+    ]],
 ];
 
-function mahe_admin_head(string $title, string $active, array $user): void
+/** Families with only the modules this account may open. */
+function mahe_admin_families(array $user): array
 {
-    // Count of overdue jobs for the red badge next to "Live Jobs" (0 if the
-    // job-timer migration has not been run yet — it never breaks a page).
-    $overdueJobs = 0;
-    if (is_file(__DIR__ . '/../classes/JobTimer.php')) {
-        require_once __DIR__ . '/../classes/JobTimer.php';
-        $overdueJobs = JobTimer::overdueCount();
+    $out = [];
+    foreach (MAHE_ADMIN_FAMILIES as $key => $family) {
+        $items = array_filter($family['items'], static fn ($m) => empty($m['super']) || ($user['role'] ?? '') === 'super_admin');
+        if ($items) {
+            $out[$key] = ['items' => $items] + $family;
+        }
     }
-    // Unread private messages from operators (0 until the staff-chat SQL is run).
-    $staffUnread = 0;
+    return $out;
+}
+
+/** Live counters shown in the sidebar and on the Hub tiles (0 when a table is not there yet). */
+function mahe_admin_counters(array $user): array
+{
+    $c = ['live_jobs' => 0, 'team_chat' => 0, 'messages' => 0, 'pending' => 0, 'reviews' => 0, 'careers' => 0];
+    try {
+        $pdo = Database::pdo();
+        $c['messages'] = (int) $pdo->query("SELECT COUNT(*) FROM contact_messages WHERE status = 'unread'")->fetchColumn();
+        $c['pending'] = (int) $pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'pending'")->fetchColumn();
+        $c['reviews'] = (int) $pdo->query("SELECT COUNT(*) FROM reviews WHERE status = 'pending'")->fetchColumn();
+        $c['careers'] = (int) $pdo->query("SELECT COUNT(*) FROM career_applications WHERE status = 'new'")->fetchColumn();
+    } catch (Throwable $e) {
+        // counters are a convenience: never break a page for them
+    }
+    if (is_file(__DIR__ . '/../classes/JobTimer.php')) {
+        try {
+            require_once __DIR__ . '/../classes/JobTimer.php';
+            $c['live_jobs'] = JobTimer::overdueCount();
+        } catch (Throwable $e) {
+        }
+    }
     if (is_file(__DIR__ . '/../classes/StaffChat.php')) {
         try {
             require_once __DIR__ . '/../classes/StaffChat.php';
-            $staffUnread = StaffChat::unreadTotal($user);
+            $c['team_chat'] = StaffChat::unreadTotal($user);
         } catch (Throwable $e) {
-            $staffUnread = 0;
         }
     }
+    return $c;
+}
+
+function mahe_role_label(string $role): string
+{
+    return ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'operator' => 'Operator'][$role] ?? ucfirst(str_replace('_', ' ', $role));
+}
+
+/** Asset URL with a version stamp (browsers reload a file as soon as it changes). */
+function mahe_asset(string $path): string
+{
+    $file = __DIR__ . '/../' . $path;
+    return '../' . $path . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
+function mahe_admin_head(string $title, string $active, array $user): void
+{
+    $hub = $active === 'dashboard';
+    $families = mahe_admin_families($user);
+    $counters = mahe_admin_counters($user);
+    $badges = ['live_jobs' => $counters['live_jobs'], 'team_chat' => $counters['team_chat'], 'messages' => $counters['messages']];
+
+    // Header of a module page: family colour icon, breadcrumb (Home > Family > Module) then the title
+    $current = null;
+    $family = null;
+    foreach ($families as $f) {
+        if (isset($f['items'][$active])) {
+            $current = $f['items'][$active];
+            $family = $f;
+        }
+    }
+    if ($active === 'change_password') {
+        $current = ['href' => 'change-password.php', 'icon' => 'key', 'label' => 'My Password'];
+        $family = ['label' => 'My account', 'tone' => 'slate'];
+    }
+    $crumbs = [];
+    if ($current && !$hub) {
+        $crumbs[] = ['Home', 'dashboard.php'];
+        $crumbs[] = [$family['label'], null];
+        if (mb_strtolower($current['label']) !== mb_strtolower($title)) {
+            $crumbs[] = [$current['label'], $current['href']];
+        }
+    }
+    $name = (string) ($user['name'] ?? '');
     ?><!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title><?= mahe_e($title) ?> — MAHE'S SERVICES Admin</title>
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#14213A">
+<title><?= mahe_e($title) ?> | MAHE'S SERVICES Admin</title>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/favicon-mahe.jpeg">
 <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-<style>
-  :root {
-    --navy:#1A2B48; --navy-light:#243a5e; --gold:#C5A048; --gold-dark:#a8853a;
-    --bg:#f3f4f7; --border:#e6e8ec; --text:#1D2733; --muted:#6b7280;
-    --sidebar-w:240px; --radius:12px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0; overflow-x:hidden; max-width:100%;}
-  body{
-    font-family:'Lato',system-ui,-apple-system,sans-serif;
-    background:var(--bg); color:var(--text); font-size:14px; line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;}
-  a{color:inherit;}
-
-  /* ---------- Shell layout ---------- */
-  .shell{display:flex;min-height:100vh;}
-
-  /* ---------- Sidebar ---------- */
-  .sidebar{
-    width:var(--sidebar-w); flex-shrink:0; background:var(--navy); color:#fff;
-    display:flex; flex-direction:column; position:sticky; top:0; height:100vh; height:100dvh;
-    overflow-y:auto; overflow-x:hidden; z-index:40;
-    -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
-  }
-  .sidebar .brand{
-    display:flex; align-items:center; gap:10px; padding:20px 18px;
-    border-bottom:1px solid rgba(255,255,255,.08);
-  }
-  .sidebar .brand .mark{
-    width:34px; height:34px; border-radius:9px; background:var(--gold);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Montserrat',sans-serif; font-weight:700; color:var(--navy); font-size:15px; flex-shrink:0;
-  }
-  .sidebar .brand .txt{font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; line-height:1.25;}
-  .sidebar .brand .txt small{display:block; font-weight:400; font-size:11px; color:rgba(255,255,255,.55); margin-top:1px;}
-  .sidebar-close{display:none; background:none; border:0; color:rgba(255,255,255,.7); font-size:20px; margin-left:auto; cursor:pointer; padding:4px;}
-
-  .nav-group{padding:14px 12px 4px;}
-  .nav-group-label{
-    font-size:10.5px; text-transform:uppercase; letter-spacing:1px; font-weight:700;
-    color:rgba(255,255,255,.4); padding:0 10px 6px;
-  }
-  .sidebar nav a{
-    display:flex; align-items:center; gap:11px; padding:9px 12px; margin-bottom:2px;
-    color:rgba(255,255,255,.78); text-decoration:none; font-size:13.5px; font-weight:600;
-    border-radius:8px; transition:background .15s, color .15s;
-  }
-  .sidebar nav a i{font-size:15px; width:18px; text-align:center; flex-shrink:0;}
-  .sidebar nav a:hover{background:rgba(255,255,255,.06); color:#fff;}
-  .sidebar nav a.active{background:var(--gold); color:var(--navy);}
-  .nav-badge{margin-left:auto; background:#d92d20; color:#fff; border-radius:100px; font-size:10.5px; font-weight:700; padding:1px 8px; line-height:1.5;}
-
-  .sidebar-footer{
-    margin-top:auto; padding:14px 18px; border-top:1px solid rgba(255,255,255,.08);
-    padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px));
-  }
-  .sidebar-footer .who{display:flex; align-items:center; gap:9px; margin-bottom:10px;}
-  .sidebar-footer .avatar{
-    width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.12);
-    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0;
-  }
-  .sidebar-footer .name{font-size:12.5px; font-weight:700; color:#fff; line-height:1.2;}
-  .sidebar-footer .role{font-size:10.5px; color:var(--gold); text-transform:uppercase; letter-spacing:.5px;}
-  .sidebar-footer a.logout{
-    display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
-    color:rgba(255,255,255,.65); text-decoration:none;
-  }
-  .sidebar-footer a.logout:hover,.sidebar-footer a.logout.current{color:#fff;}
-  .sidebar-footer a.logout.current i{color:var(--gold);}
-
-  .sidebar-overlay{display:none; position:fixed; inset:0; background:rgba(11,18,38,.55); z-index:39;}
-
-  /* ---------- Mobile top bar (hidden on desktop) ---------- */
-  .mobile-topbar{
-    display:none; position:sticky; top:0; z-index:30; background:var(--navy); color:#fff;
-    align-items:center; gap:12px; padding:12px 16px; box-shadow:0 2px 8px rgba(0,0,0,.1);
-  }
-  .mobile-topbar button{
-    background:rgba(255,255,255,.1); border:0; color:#fff; width:36px; height:36px;
-    border-radius:8px; font-size:17px; cursor:pointer; flex-shrink:0;
-  }
-  .mobile-topbar .txt{font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px;}
-  .mobile-topbar .txt small{display:block; font-weight:400; font-size:10.5px; color:rgba(255,255,255,.55);}
-
-  /* ---------- Main content ---------- */
-  .main{flex:1; min-width:0; padding:30px 34px 60px; max-width:1180px;}
-  .topbar{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px; flex-wrap:wrap; min-width:0;}
-  .topbar h1{font-size:21px; margin:0; font-weight:700; color:var(--navy); min-width:0;}
-
-  .card{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px; box-shadow:0 1px 3px rgba(16,24,40,.04); margin-bottom:18px; min-width:0;}
-  .card h3{margin-top:0; font-size:14.5px; font-weight:700; color:var(--navy);}
-
-  .table-scroll{overflow-x:auto; margin:0 -2px; min-width:0;}
-  table{width:100%; border-collapse:collapse; font-size:13px; min-width:560px;}
-  th,td{text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:top;}
-  th{color:var(--muted); font-weight:700; font-size:10.5px; text-transform:uppercase; letter-spacing:.5px; white-space:nowrap;}
-  tbody tr:hover{background:#fafbfc;}
-
-  .badge{display:inline-block; font-size:11px; padding:3px 10px; border-radius:100px; font-weight:700; white-space:nowrap;}
-  .badge.pending,.badge.new,.badge.unread{background:#fff3cd; color:#7a5a16;}
-  .badge.confirmed,.badge.assigned,.badge.read,.badge.reviewed{background:#dbe6f7; color:#1a3d7a;}
-  .badge.in_progress{background:#dcefff; color:#0b5ed7;}
-  .badge.completed,.badge.approved,.badge.active{background:#d1f2ea; color:#0f5132;}
-  .badge.cancelled,.badge.rejected,.badge.inactive{background:#f8d7da; color:#842029;}
-  .badge.archived,.badge.maintenance{background:#e9ecef; color:#495057;}
-
-  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:22px; min-width:0;}
-  .stat{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; box-shadow:0 1px 3px rgba(16,24,40,.04); display:flex; align-items:center; gap:13px; min-width:0;}
-  .stat .icon{width:40px; height:40px; border-radius:10px; background:rgba(197,160,72,.14); color:var(--gold-dark); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;}
-  .stat .num{font-size:22px; font-weight:700; color:var(--navy); font-family:'Montserrat',sans-serif; line-height:1.1;}
-  .stat .label{font-size:11.5px; color:var(--muted); margin-top:2px;}
-
-  select, input[type=text], input[type=email], input[type=password], input[type=date], textarea{
-    padding:8px 10px; border:1px solid #d9dce1; border-radius:8px; font-size:13px; font-family:inherit; color:var(--text);
-  }
-  select:focus, input:focus, textarea:focus{outline:2px solid rgba(197,160,72,.35); border-color:var(--gold);}
-  button, .btn{background:var(--navy); color:#fff; border:0; padding:9px 18px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:700; text-decoration:none; display:inline-block; transition:background .15s;}
-  button:hover, .btn:hover{background:var(--navy-light);}
-  button.danger{background:#b02a37;}
-  button.danger:hover{background:#8f2129;}
-  a.link{color:var(--gold-dark); font-weight:700; font-size:13px; text-decoration:none;}
-  a.link:hover{text-decoration:underline;}
-  .empty{color:#9aa3af; font-size:13px; padding:24px 0; text-align:center;}
-  .msg{padding:11px 15px; border-radius:9px; font-size:13px; margin-bottom:16px;}
-  .msg.ok{background:#d1f2ea; color:#0f5132;}
-  .msg.err{background:#f8d7da; color:#842029;}
-
-  .two-col{display:grid; grid-template-columns:2fr 1fr; gap:20px; align-items:start; min-width:0;}
-  .two-col > *{min-width:0;}
-
-  @media (max-width: 900px) {
-    .sidebar{position:fixed; left:0; top:0; bottom:0; height:auto; padding-bottom:70px; transform:translateX(-100%); transition:transform .2s ease; box-shadow:4px 0 24px rgba(0,0,0,.2);}
-    .sidebar.open{transform:translateX(0);}
-    .sidebar-close{display:block;}
-    .sidebar-overlay.open{display:block;}
-    .mobile-topbar{display:flex;}
-    .main{padding:20px 16px 50px;}
-    .topbar h1{font-size:18px;}
-    .stat-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px;}
-    .stat{padding:13px 14px;}
-    .card{padding:16px;}
-    .two-col{grid-template-columns:1fr;}
-  }
-
-  @media (max-width: 480px) {
-    .stat-grid{grid-template-columns:1fr 1fr;}
-  }
-  @media (max-width: 360px) {
-    .stat-grid{grid-template-columns:1fr;}
-  }
-</style>
+<link href="<?= mahe_e(mahe_asset('assets/css/admin.css')) ?>" rel="stylesheet">
+<link href="<?= mahe_e(mahe_asset('assets/css/admin-search.css')) ?>" rel="stylesheet">
+<!-- Collapsed sidebar (icon rail): remembered choice, applied before the page is drawn (assets/js/admin.js) -->
+<script>try { if (localStorage.getItem('mahe.sidebar') === 'collapsed') document.documentElement.classList.add('sb-collapsed'); } catch (e) {}</script>
 </head>
-<body>
-<div class="mobile-topbar">
-  <button type="button" id="mahe-sidebar-toggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
-  <div class="txt">MAHE'S SERVICES<small>Admin Panel</small></div>
-</div>
-<div class="sidebar-overlay" id="mahe-sidebar-overlay"></div>
-<div class="shell">
-  <div class="sidebar" id="mahe-sidebar">
-    <div class="brand">
-      <div class="mark">M</div>
-      <div class="txt">MAHE'S SERVICES<small>Admin Panel</small></div>
-      <button type="button" class="sidebar-close" id="mahe-sidebar-close" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+<body class="dash<?= $hub ? ' dash--hub' : '' ?>">
+
+<?php if (!$hub): ?>
+<aside class="sidebar" id="sidebar" aria-label="Admin menu">
+    <div class="sidebar__brand">
+        <span class="sidebar__logo"><img src="../assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" width="42" height="42"></span>
+        <span class="sidebar__name">MAHE'S SERVICES<small>Admin</small></span>
     </div>
-    <?php foreach (MAHE_ADMIN_NAV as $group => $items): ?>
-      <div class="nav-group">
-        <div class="nav-group-label"><?= mahe_e($group) ?></div>
-        <nav>
-          <?php foreach ($items as $key => $item): [$href, $icon, $label] = $item; if (($item[3] ?? false) && $user['role'] !== 'super_admin') continue; ?>
-            <a href="<?= mahe_e($href) ?>" class="<?= $active === $key ? 'active' : '' ?>"><i class="bi <?= mahe_e($icon) ?>"></i> <?= mahe_e($label) ?><?php if ($key === 'live_jobs' && $overdueJobs > 0): ?><span class="nav-badge"><?= (int) $overdueJobs ?></span><?php endif; ?><?php if ($key === 'team_chat'): ?><span class="nav-badge" data-sc-total<?= $staffUnread > 0 ? '' : ' style="display:none"' ?>><?= (int) $staffUnread ?></span><?php endif; ?></a>
-          <?php endforeach; ?>
-        </nav>
-      </div>
-    <?php endforeach; ?>
-    <div class="sidebar-footer">
-      <div class="who">
-        <div class="avatar"><?= mahe_e(strtoupper(mb_substr($user['name'], 0, 1))) ?></div>
-        <div>
-          <div class="name"><?= mahe_e($user['name']) ?></div>
-          <div class="role"><?= mahe_e(str_replace('_', ' ', $user['role'])) ?></div>
+
+    <nav class="sidebar__nav">
+        <a href="dashboard.php" class="sidebar__link sidebar__link--home" data-tip="Home (Hub)"><?= mahe_icon('grid') ?><span>Home (Hub)</span></a>
+        <?php foreach ($families as $f): ?>
+            <p class="sidebar__group sidebar__group--<?= mahe_e($f['tone']) ?>" aria-hidden="true"><span><?= mahe_e($f['label']) ?></span></p>
+            <?php foreach ($f['items'] as $key => $item): $isActive = $key === $active; $count = $badges[$key] ?? 0; ?>
+                <a href="<?= mahe_e($item['href']) ?>" class="sidebar__link sidebar__link--<?= mahe_e($f['tone']) ?><?= $isActive ? ' is-active' : '' ?>" data-tip="<?= mahe_e($item['label']) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>>
+                    <?= mahe_icon($item['icon']) ?>
+                    <span><?= mahe_e($item['label']) ?></span>
+                    <?php if ($key === 'team_chat'): ?>
+                        <span class="sidebar__count" data-sc-total<?= $count > 0 ? '' : ' style="display:none"' ?>><?= (int) $count ?></span>
+                    <?php elseif ($count > 0): ?>
+                        <span class="sidebar__count" title="<?= $key === 'live_jobs' ? 'Jobs past their estimated time' : 'Unread' ?>"><?= (int) $count ?></span>
+                    <?php endif; ?>
+                </a>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </nav>
+
+    <div class="sidebar__footer">
+        <a href="/" class="sidebar__link" target="_blank" rel="noopener" data-tip="View the website"><?= mahe_icon('external') ?><span>View the website</span></a>
+        <a href="change-password.php" class="sidebar__link<?= $active === 'change_password' ? ' is-active' : '' ?>" data-tip="My password"<?= $active === 'change_password' ? ' aria-current="page"' : '' ?>><?= mahe_icon('key') ?><span>My password</span></a>
+        <a href="logout.php" class="sidebar__link" data-tip="Log out"><?= mahe_icon('logout') ?><span>Log out</span></a>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<?php endif; ?>
+
+<div class="dash-main">
+    <header class="topbar">
+        <?php if ($hub): ?>
+            <a href="dashboard.php" class="topbar__brand" aria-label="MAHE'S SERVICES — Admin home">
+                <img src="../assets/img/logo-mahe.jpeg" alt="" width="40" height="40">
+                <span>MAHE'S SERVICES<small>Admin</small></span>
+            </a>
+        <?php else: ?>
+            <!-- Computer: shrink the menu to an icon rail (Ctrl + B); phone: "menu" button below -->
+            <button class="topbar__collapse" id="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true"
+                    aria-keyshortcuts="Control+B Meta+B" aria-label="Hide the menu">
+                <?= mahe_icon('sidebar') ?>
+                <span class="topbar__tip" role="tooltip"><span data-collapse-label>Hide the menu</span><kbd data-collapse-kbd>Ctrl B</kbd></span>
+            </button>
+            <button class="topbar__menu" id="sidebar-toggle" type="button" aria-label="Open the menu" aria-controls="sidebar" aria-expanded="false">
+                <?= mahe_icon('menu') ?>
+            </button>
+            <a href="dashboard.php" class="topbar__hub" title="Back to the Hub: all modules"><?= mahe_icon('arrow-left') ?><span>Hub</span></a>
+        <?php endif; ?>
+        <div class="topbar__heading">
+            <?php if ($current && !$hub): ?>
+                <span class="topbar__icon topbar__icon--<?= mahe_e($family['tone'] ?? 'blue') ?>" aria-hidden="true"><?= mahe_icon($current['icon']) ?></span>
+            <?php endif; ?>
+            <div class="topbar__text">
+                <?php if ($crumbs): ?>
+                    <nav class="topbar__crumbs" aria-label="Breadcrumb">
+                        <ol>
+                            <?php foreach ($crumbs as [$label, $href]): ?>
+                                <li><?= $href ? '<a href="' . mahe_e($href) . '">' . mahe_e($label) . '</a>' : '<span>' . mahe_e($label) . '</span>' ?></li>
+                            <?php endforeach; ?>
+                        </ol>
+                    </nav>
+                <?php endif; ?>
+                <h1 class="topbar__title"><?= mahe_e($title) ?></h1>
+            </div>
         </div>
-      </div>
-      <a href="change-password.php" class="logout<?= $active === 'change_password' ? ' current' : '' ?>" style="margin-bottom:8px;"><i class="bi bi-key"></i> Change My Password</a>
-      <a href="logout.php" class="logout"><i class="bi bi-box-arrow-right"></i> Log Out</a>
-    </div>
-  </div>
-  <div class="main">
+        <!-- Global search: opened by this button or Ctrl + K (assets/js/admin-search.js) -->
+        <button type="button" class="topbar__search" data-gs-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search everything (Ctrl + K)">
+            <?= mahe_icon('search') ?><span class="topbar__search-label">Search…</span><kbd data-gs-kbd>Ctrl K</kbd>
+        </button>
+        <a href="change-password.php" class="topbar__user" title="My account" aria-label="My account: <?= mahe_e($name) ?>">
+            <span class="avatar"><?= mahe_e(mahe_initials($name) ?: '?') ?></span>
+            <span class="topbar__meta">
+                <strong><?= mahe_e($name) ?></strong>
+                <small><?= mahe_e(mahe_role_label((string) ($user['role'] ?? ''))) ?></small>
+            </span>
+        </a>
+    </header>
+
+    <!-- Notifications: success messages slide in at the corner (assets/js/admin.js) -->
+    <div class="toasts" data-toasts aria-live="polite"></div>
+
+    <main class="dash-content">
 <?php
 }
 
 function mahe_admin_foot(): void
 {
+    $user = mahe_current_user() ?? [];
     ?>
-  </div>
+    </main>
+    <footer class="dash-footer">&copy; <?= date('Y') ?> MAHE'S SERVICES — Internal management area</footer>
 </div>
+
+<!-- Global search window (Ctrl + K), common to every admin page: results from search-api.php -->
+<div class="gs-palette" data-gs-palette data-gs-user="<?= (int) ($user['id'] ?? 0) ?>" hidden>
+    <div class="gs-dialog" role="dialog" aria-modal="true" aria-labelledby="gs-palette-title">
+        <h2 class="visually-hidden" id="gs-palette-title">Search everything</h2>
+        <div class="gs-field gs-field--palette" data-gs-field>
+            <span class="gs-field__icon" aria-hidden="true"><?= mahe_icon('search') ?></span>
+            <input type="search" id="gs-palette-input" data-gs-input autocomplete="off" spellcheck="false" maxlength="80"
+                   placeholder="Booking reference, customer, email, phone, operator, vehicle…"
+                   role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="gs-palette-results" aria-label="Search everything">
+            <button type="button" class="gs-field__esc" data-gs-close aria-label="Close the search"><kbd data-gs-close>Esc</kbd><span class="gs-field__close" data-gs-close>Close</span></button>
+        </div>
+        <div class="gs-results" id="gs-palette-results" role="listbox" aria-label="Search results" data-gs-results>
+            <div class="gs-msg gs-msg--idle"><strong>Search everything</strong><span>Type at least 2 characters. Searches bookings, customers, operators, vehicles, messages, applications and modules.</span></div>
+        </div>
+        <footer class="gs-dialog__foot" aria-hidden="true">
+            <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> browse</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span>
+        </footer>
+    </div>
+</div>
+
+<script src="<?= mahe_e(mahe_asset('assets/js/admin.js')) ?>" defer></script>
+<script src="<?= mahe_e(mahe_asset('assets/js/admin-search.js')) ?>" defer></script>
 <script>
-(function () {
-  var sidebar = document.getElementById('mahe-sidebar');
-  var overlay = document.getElementById('mahe-sidebar-overlay');
-  var openBtn = document.getElementById('mahe-sidebar-toggle');
-  var closeBtn = document.getElementById('mahe-sidebar-close');
-
-  function openSidebar() {
-    sidebar.classList.add('open');
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSidebar() {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  if (openBtn) openBtn.addEventListener('click', openSidebar);
-  if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
-  if (overlay) overlay.addEventListener('click', closeSidebar);
-})();
-
-/* Keep the red "Team Chat" badge up to date while any admin page is open. */
+/* Keep the red "Team Chat" counter up to date while any admin page is open. */
 (function () {
   var badge = document.querySelector('[data-sc-total]');
   if (!badge || window.MaheStaff) return;

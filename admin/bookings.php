@@ -121,7 +121,7 @@ function mahe_qs(array $overrides, array $base): string
 
 mahe_admin_head('Bookings', 'bookings', $user);
 ?>
-<div class="topbar"><h1>Bookings <span style="font-weight:400;color:#889;font-size:14px;">(<?= (int) $totalBookings ?>)</span></h1></div>
+<div class="page-head"><h1>Bookings <span style="font-weight:400;color:#889;font-size:14px;">(<?= (int) $totalBookings ?>)</span></h1></div>
 
 <?php if ($flash): ?><div class="msg <?= $flashType ?>"><?= mahe_e($flash) ?></div><?php endif; ?>
 

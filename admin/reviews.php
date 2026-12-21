@@ -29,7 +29,7 @@ $stats = Review::aggregateStats();
 
 mahe_admin_head('Reviews', 'reviews', $user);
 ?>
-<div class="topbar"><h1>Reviews</h1></div>
+<div class="page-head"><h1>Reviews</h1></div>
 
 <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);max-width:400px;">
   <div class="stat"><div class="num"><?= $stats['average'] ?: '—' ?></div><div class="label">Average (approved)</div></div>

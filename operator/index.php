@@ -96,13 +96,13 @@ $serviceIcons = ['cleaning' => 'bi-house-heart-fill', 'medical_courier' => 'bi-h
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);margin:0;color:#1D2733;-webkit-text-size-adjust:100%;}
   .hero{background:linear-gradient(145deg,var(--navy),var(--navy-d));color:#fff;padding:16px 16px 70px;}
   .hero-in{max-width:720px;margin:0 auto;}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
   .brand{display:flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;line-height:1.2;}
   .brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#fff;}
   .brand small{display:block;font-weight:500;font-size:11px;color:rgba(255,255,255,.6);}
   a.logout{color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);border-radius:100px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;}
   a.logout:hover{background:rgba(255,255,255,.2);}
-  .hero-actions{display:flex;gap:8px;align-items:center;}
+  .hero-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
   a.msgs{position:relative;color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:var(--gold);color:var(--navy);border-radius:100px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;}
   a.msgs .dot{display:none;background:#d92d20;color:#fff;border-radius:100px;font-size:11px;font-weight:700;padding:1px 7px;}
   a.msgs .dot.show{display:inline-block;}

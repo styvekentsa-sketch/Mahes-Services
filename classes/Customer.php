@@ -62,8 +62,10 @@ final class Customer
 
         $q = trim($q);
         if ($q !== '') {
-            $where = 'WHERE c.name LIKE :q OR c.email LIKE :q OR c.phone LIKE :q';
-            $params['q'] = '%' . $q . '%';
+            // One placeholder per use: MySQL rejects a repeated named parameter with native prepares (HY093).
+            $where = 'WHERE c.name LIKE :q_name OR c.email LIKE :q_email OR c.phone LIKE :q_phone';
+            $like = '%' . $q . '%';
+            $params = ['q_name' => $like, 'q_email' => $like, 'q_phone' => $like];
         }
 
         $countStmt = $pdo->prepare("SELECT COUNT(*) FROM customers c {$where}");

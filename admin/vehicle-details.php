@@ -56,7 +56,7 @@ $history = Vehicle::assignmentHistory($vehicleId);
 
 mahe_admin_head($vehicle['identifier'], 'vehicles', $user);
 ?>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($vehicle['identifier']) ?> <span class="badge <?= mahe_e($vehicle['status']) ?>" style="margin-left:8px;vertical-align:middle;"><?= mahe_e($vehicle['status']) ?></span></h1>
   <a href="vehicles.php" class="link">&larr; Back to Vehicles</a>
 </div>

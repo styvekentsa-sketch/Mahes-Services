@@ -143,7 +143,7 @@ mahe_admin_head('Live Jobs', 'live_jobs', $user);
   @media (max-width:480px){.lj-facts{grid-template-columns:1fr;}}
 </style>
 
-<div class="topbar">
+<div class="page-head">
   <h1>Live Jobs</h1>
   <span id="lj-live" style="font-size:12.5px;color:var(--muted);" title="Live Jobs sync v3">&#9679; Connecting&hellip;</span>
 </div>

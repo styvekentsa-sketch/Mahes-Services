@@ -32,7 +32,7 @@ $services = Service::listAll();
 
 mahe_admin_head('Services', 'services', $user);
 ?>
-<div class="topbar"><h1>Services</h1></div>
+<div class="page-head"><h1>Services</h1></div>
 <?php if ($flash): ?><div class="msg <?= $flashType ?>"><?= mahe_e($flash) ?></div><?php endif; ?>
 
 <div class="msg" style="background:#fff3cd;color:#7a5a16;">

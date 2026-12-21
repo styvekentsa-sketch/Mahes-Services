@@ -107,7 +107,7 @@ $nemtState = ($booking['service_slug'] === 'nemt') ? NemtTrackingToken::stateFor
 
 mahe_admin_head('Booking ' . $booking['reference'], 'bookings', $user);
 ?>
-<div class="topbar">
+<div class="page-head">
   <h1><?= mahe_e($booking['reference']) ?> <span class="badge <?= mahe_e($booking['status']) ?>" style="margin-left:8px;vertical-align:middle;"><?= mahe_e(str_replace('_', ' ', $booking['status'])) ?></span></h1>
   <a href="bookings.php" class="link">&larr; Back to Bookings</a>
 </div>
