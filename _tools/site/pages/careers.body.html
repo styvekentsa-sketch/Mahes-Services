@@ -1,0 +1,78 @@
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <span class="kicker">Careers</span>
+      <h1 class="h-xl">Work with us.</h1>
+      <p class="lead">We are growing across Metro Vancouver and the Fraser Valley, and looking for people who take pride in doing things right.</p>
+      <div class="page-hero__actions"><a href="#open-positions" class="btn btn--dark">See open positions</a><a href="#apply" class="btn btn--line">Apply</a></div>
+    </div>
+  </section>
+
+  <section class="section section--paper section--tight">
+    <div class="wrap cols-3 reveal">
+      <div class="mini"><h3>Clear procedures</h3><p>Every task is written down: you know what is expected from day one.</p></div>
+      <div class="mini"><h3>Ongoing training</h3><p>We train our teams continuously, on safety as much as on technique.</p></div>
+      <div class="mini"><h3>Room to grow</h3><p>A company that is expanding, with new roles opening in every division.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="open-positions">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="h-lg">Open positions</h2><p class="lead">Cleaning teams, medical couriers, patient transport drivers and office roles.</p></div>
+      <div class="jobs" id="jobsGrid" aria-live="polite"><p id="jobsLoading" style="color:var(--muted)">Loading current openings…</p></div>
+      <div class="jobs-empty" id="jobsEmpty" hidden>
+        <h3>No openings right now</h3>
+        <p>We are always glad to hear from good people. Send a general application and we'll contact you when a role opens.</p>
+        <a href="#apply" class="btn btn--dark btn--sm">Send a general application</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="apply">
+    <div class="wrap form-wrap">
+      <div class="form-card">
+        <div class="form-intro"><h2>Apply</h2><p>Tell us about yourself. We'll get back to you if there is a fit.</p></div>
+        <div class="apply-banner" id="applyBanner"><span>Applying for: <strong id="applyTitle"></strong></span><button type="button" id="applyClear">Send a general application instead</button></div>
+        <form action="forms/careers.php" method="post" class="php-email-form" enctype="multipart/form-data" id="careersForm">
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="job_id" id="jobIdField" value="">
+          <div class="form-grid">
+            <div class="field"><label for="a-name">Full name</label><input id="a-name" type="text" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="a-phone">Phone</label><input id="a-phone" type="tel" name="phone" autocomplete="tel"></div>
+            <div class="field">
+              <label for="a-division">Division</label>
+              <select id="a-division" name="division">
+                <option value="cleaning">Cleaning Teams</option>
+                <option value="medical_courier">Medical Courier</option>
+                <option value="nemt">NEMT Drivers</option>
+                <option value="administration">Administration / Other</option>
+              </select>
+            </div>
+            <div class="field field--full"><label for="a-position">Position</label><input id="a-position" type="text" name="position" placeholder="e.g. Residential Cleaner, Medical Courier Driver, Dispatcher"></div>
+            <div class="field field--full"><label for="a-msg">About you</label><textarea id="a-msg" name="message" rows="5" placeholder="Experience, availability, and why you'd like to join us." required></textarea></div>
+            <div class="field field--full"><label for="a-cv">Résumé / CV <small>(optional)</small></label><input id="a-cv" type="file" name="resume"></div>
+          </div>
+          <div class="loading">Sending…</div>
+          <div class="error-message"></div>
+          <div class="sent-message">Thank you, your application has been received.</div>
+          <div class="form-foot">
+            <p class="consent">By applying you agree to our <a href="privacy.html">Privacy Policy</a>. We keep applications for up to 12 months.</p>
+            <button type="submit" class="btn btn--dark" data-i18n="careers.apply_button">Submit Application</button>
+          </div>
+        </form>
+      </div>
+      <aside class="aside">
+        <div>
+          <h3>Where we hire</h3>
+          <ul class="lines" style="margin-top:16px">
+            <li><strong>Cleaning teams</strong><span>Residential, commercial, post-construction</span></li>
+            <li><strong>Medical courier</strong><span>Drivers and coordinators</span></li>
+            <li><strong>Patient transport</strong><span>NEMT drivers</span></li>
+            <li><strong>Office</strong><span>Administration, dispatch</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>

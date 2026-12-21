@@ -1,0 +1,57 @@
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <h1 class="h-xl">Talk to the right team</h1>
+      <p class="lead">Choose the topic: your message goes straight to the people who handle it.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap form-wrap">
+      <div class="form-card">
+        <div class="choice" id="selector" role="group" aria-label="Topic">
+          <button type="button" data-type="cleaning" aria-pressed="true"><strong>Cleaning</strong><span>Homes, businesses, post-construction</span></button>
+          <button type="button" data-type="medical_courier" aria-pressed="false"><strong>Medical courier</strong><span>Prescriptions, records, supplies</span></button>
+          <button type="button" data-type="nemt" aria-pressed="false"><strong>Patient transport</strong><span>Non-emergency trips</span></button>
+          <button type="button" data-type="general" aria-pressed="false"><strong>Other</strong><span>Partnerships, careers, anything else</span></button>
+        </div>
+        <div class="form-intro">
+          <h2 id="form-title">Cleaning request</h2>
+          <p id="form-sub">Tell us about the space and we'll come back to you with a plan.</p>
+        </div>
+        <form action="forms/contact.php" method="post" class="php-email-form" enctype="multipart/form-data">
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="request_type" id="request_type" value="cleaning">
+          <div class="form-grid">
+            <div class="field"><label for="c-name">Full name</label><input id="c-name" type="text" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel"></div>
+            <div class="field" id="dyn-field">
+              <label for="c-dyn">Property type</label>
+              <select id="c-dyn" name="property_type"><option>Residential</option><option>Commercial Office</option><option>Healthcare Facility</option><option>Institutional / Government</option></select>
+            </div>
+            <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" placeholder="Your needs, timing and any specific requirements." required></textarea></div>
+            <div class="field field--full"><label for="c-file">Document or photo <small>(optional)</small></label><input id="c-file" type="file" name="attachment"></div>
+          </div>
+          <div class="loading">Sending…</div>
+          <div class="error-message"></div>
+          <div class="sent-message">Your message has been received. Thank you!</div>
+          <div class="form-foot">
+            <p class="consent" id="dyn-hint">By sending this form you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+            <button type="submit" class="btn btn--dark">Send</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="aside">
+        <ul class="contact-list">
+          <li><small>Phone</small><a href="tel:+15062698433">+1 (506) 269-8433</a></li>
+          <li><small>Email</small><a href="mailto:mahesservices@gmail.com">mahesservices@gmail.com</a></li>
+          <li><small>Areas</small><span>Vancouver, Surrey, Delta, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge, Langley</span></li>
+          <li><small>Business registration</small><span>FM1071979 (BC)</span></li>
+        </ul>
+        <p class="note">For medical requests, please don't include patient health details in this form.</p>
+      </aside>
+    </div>
+  </section>
+</main>

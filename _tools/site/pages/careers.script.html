@@ -1,0 +1,99 @@
+<script>
+  (function () {
+    var grid = document.getElementById('jobsGrid');
+    var empty = document.getElementById('jobsEmpty');
+    var form = document.getElementById('careersForm');
+    var idField = document.getElementById('jobIdField');
+    var banner = document.getElementById('applyBanner');
+    var bannerTitle = document.getElementById('applyTitle');
+    var division = form.querySelector('[name=division]');
+    var position = form.querySelector('[name=position]');
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function block(title, text) {
+      var d = el('div');
+      d.appendChild(el('h4', null, title));
+      d.appendChild(document.createTextNode(text));
+      return d;
+    }
+    function fmtDate(iso) {
+      var p = (iso || '').split('-');
+      if (p.length !== 3) return iso;
+      var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1] - 1];
+      return m + ' ' + (+p[2]) + ', ' + p[0];
+    }
+    function selectJob(job, scroll) {
+      idField.value = job.id;
+      bannerTitle.textContent = job.title;
+      banner.style.display = 'flex';
+      position.value = job.title;
+      position.readOnly = true;
+      for (var i = 0; i < division.options.length; i++) {
+        if (division.options[i].value === job.category) { division.value = job.category; break; }
+      }
+      if (scroll) document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function clearJob() {
+      idField.value = '';
+      banner.style.display = 'none';
+      position.readOnly = false;
+      position.value = '';
+    }
+    document.getElementById('applyClear').addEventListener('click', clearJob);
+    form.addEventListener('reset', function () { setTimeout(clearJob, 0); });
+
+    function card(job) {
+      var c = el('article', 'job');
+      c.id = 'job-' + job.id;
+      c.appendChild(el('span', 'job__cat', job.category_label));
+      c.appendChild(el('h3', null, job.title));
+      var meta = [job.location, job.type_label, job.pay, job.closes_on ? 'Apply by ' + fmtDate(job.closes_on) : ''].filter(Boolean);
+      if (meta.length) c.appendChild(el('p', 'job__meta', meta.join(' · ')));
+      c.appendChild(el('p', 'job__sum', job.summary));
+      var more = el('div', 'job__more');
+      more.appendChild(block('About the role', job.description));
+      if (job.requirements) more.appendChild(block('Requirements', job.requirements));
+      c.appendChild(more);
+      var a = el('div', 'job__actions');
+      var apply = el('button', 'btn btn--dark btn--sm', 'Apply now');
+      apply.type = 'button';
+      apply.addEventListener('click', function () { selectJob(job, true); });
+      var tog = el('button', 'job__toggle', 'View details');
+      tog.type = 'button';
+      tog.setAttribute('aria-expanded', 'false');
+      tog.addEventListener('click', function () {
+        var open = c.classList.toggle('open');
+        tog.textContent = open ? 'Hide details' : 'View details';
+        tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      a.appendChild(apply);
+      a.appendChild(tog);
+      c.appendChild(a);
+      return c;
+    }
+    function render(list) {
+      grid.innerHTML = '';
+      if (!list.length) { empty.hidden = false; grid.hidden = true; return; }
+      empty.hidden = true;
+      list.forEach(function (j) { grid.appendChild(card(j)); });
+      var want = parseInt((new URLSearchParams(location.search)).get('job'), 10);
+      var hit = list.filter(function (j) { return j.id === want; })[0];
+      if (hit) {
+        var node = document.getElementById('job-' + hit.id);
+        node.classList.add('open');
+        node.querySelector('.job__toggle').textContent = 'Hide details';
+        selectJob(hit, false);
+        node.scrollIntoView({ block: 'center' });
+      }
+    }
+    fetch('api/jobs.php', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { render((d && d.jobs) || []); })
+      .catch(function () { render([]); });
+  })();
+</script>

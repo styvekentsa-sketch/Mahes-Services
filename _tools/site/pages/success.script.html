@@ -1,0 +1,16 @@
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var ref = params.get('ref');
+    if (ref) {
+      var el = document.getElementById('booking-ref');
+      var lb = document.createElement('span'); lb.textContent = 'Your booking reference:'; var rf = document.createElement('strong'); rf.textContent = ref; el.appendChild(lb); el.appendChild(document.createTextNode(' ')); el.appendChild(rf);
+      el.style.display = 'block';
+    }
+    if (params.get('service') === 'medical_courier' && ref) {
+      var link = document.getElementById('track-link');
+      link.href = 'tracking-courier.php?ref=' + encodeURIComponent(ref);
+      link.style.display = 'inline-flex';
+    }
+  })();
+</script>

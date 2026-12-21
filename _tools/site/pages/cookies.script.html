@@ -1,0 +1,12 @@
+<script>
+(function(){
+  function cur(){try{return localStorage.getItem('mahe_lang')||'en';}catch(e){return 'en';}}
+  function show(l){document.querySelectorAll('[data-legal-lang]').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-legal-lang')===l);});
+    var d=document.documentElement; if(d) d.setAttribute('lang',l);
+    var t=document.querySelector('[data-title-'+l+']'); }
+  document.addEventListener('DOMContentLoaded',function(){
+    show(cur());
+    document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-lang'));});});
+  });
+})();
+</script>

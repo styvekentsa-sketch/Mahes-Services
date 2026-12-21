@@ -1,0 +1,67 @@
+<script>
+  // Show "Type of space" only for cleaning; pre-fill service / type from ?service= & ?type=
+  (function () {
+    var select = document.getElementById('serviceSelect');
+    var typeWrap = document.getElementById('cleaningTypeWrap');
+    var typeSelect = document.getElementById('cleaningTypeSelect');
+    if (!select || !typeWrap) return;
+    function sync() { typeWrap.style.display = select.value === 'cleaning' ? '' : 'none'; }
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('service')) select.value = params.get('service');
+    if (params.get('type') && typeSelect) typeSelect.value = params.get('type');
+    sync();
+    select.addEventListener('change', sync);
+  })();
+
+  // Two steps: details -> review -> one POST to forms/booking.php
+  (function () {
+    var form = document.getElementById('bookingForm');
+    var stepDetails = document.getElementById('step-details');
+    var stepReview = document.getElementById('step-review');
+    var progress = document.getElementById('bookingProgress');
+    var reviewBtn = document.getElementById('reviewBtn');
+    var editBtn = document.getElementById('editBtn');
+    if (!form || !stepDetails || !stepReview) return;
+    var serviceLabels = { cleaning: 'Professional Cleaning', medical_courier: 'Medical Courier', nemt: 'Non-Emergency Transport (NEMT)' };
+    function setStep(n) {
+      progress.querySelectorAll('.bp-step').forEach(function (el) {
+        var s = parseInt(el.dataset.step, 10);
+        el.classList.toggle('active', s === n);
+        el.classList.toggle('done', s < n);
+      });
+    }
+    function fill(id, value, fallback) {
+      document.getElementById(id).textContent = (value && String(value).trim()) ? value : (fallback || '—');
+    }
+    function optText(sel) { return sel.value && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : ''; }
+    reviewBtn.addEventListener('click', function () {
+      if (!form.reportValidity()) return;
+      var f = new FormData(form);
+      fill('rv-service', serviceLabels[f.get('service')] || optText(document.getElementById('serviceSelect')));
+      var tw = document.getElementById('rv-type-wrap');
+      if (f.get('service') === 'cleaning' && f.get('cleaning_type')) {
+        tw.style.display = '';
+        fill('rv-type', optText(document.getElementById('cleaningTypeSelect')));
+      } else {
+        tw.style.display = 'none';
+      }
+      fill('rv-name', f.get('name'));
+      fill('rv-email', f.get('email'));
+      fill('rv-phone', f.get('phone'));
+      fill('rv-date', f.get('preferred_date'), 'Not specified');
+      fill('rv-area', optText(document.getElementById('areaSelect')), 'Not specified');
+      fill('rv-address', f.get('address'), 'Not specified');
+      fill('rv-details', f.get('details'));
+      stepDetails.style.display = 'none';
+      stepReview.style.display = 'block';
+      setStep(2);
+      progress.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    editBtn.addEventListener('click', function () {
+      stepReview.style.display = 'none';
+      stepDetails.style.display = 'block';
+      setStep(1);
+      progress.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>

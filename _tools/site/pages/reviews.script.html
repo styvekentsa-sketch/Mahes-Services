@@ -1,0 +1,45 @@
+<script>
+  // Approved reviews from api/reviews.php. Text goes in with textContent (no HTML injection).
+  (function () {
+    var list = document.getElementById('reviews-list');
+    var empty = document.getElementById('reviews-empty');
+    var NS = 'http://www.w3.org/2000/svg';
+    function star(on) {
+      var s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', '0 0 24 24');
+      s.setAttribute('aria-hidden', 'true');
+      s.setAttribute('fill', on ? 'currentColor' : 'none');
+      s.setAttribute('stroke', 'currentColor');
+      s.setAttribute('stroke-width', on ? '0' : '1.5');
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z');
+      s.appendChild(p);
+      return s;
+    }
+    fetch('api/reviews.php', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data.ok || !Array.isArray(data.reviews) || !data.reviews.length) return;
+        if (empty) empty.remove();
+        data.reviews.forEach(function (rv) {
+          var n = Math.max(0, Math.min(5, Number(rv.rating) || 0));
+          var fig = document.createElement('figure');
+          fig.className = 'review';
+          fig.style.margin = '0';
+          var stars = document.createElement('div');
+          stars.className = 'review__stars';
+          stars.setAttribute('aria-label', n + ' out of 5');
+          for (var i = 1; i <= 5; i++) stars.appendChild(star(i <= n));
+          var q = document.createElement('blockquote');
+          q.textContent = '\u201C' + (rv.review || '') + '\u201D';
+          var f = document.createElement('footer');
+          var nm = document.createElement('strong'); nm.textContent = rv.name || 'Client';
+          var sv = document.createElement('span'); sv.textContent = rv.service || '';
+          f.append(nm, sv);
+          fig.append(stars, q, f);
+          list.appendChild(fig);
+        });
+      })
+      .catch(function () {});
+  })();
+</script>

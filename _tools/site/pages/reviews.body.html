@@ -1,0 +1,49 @@
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <h1 class="h-xl">Client reviews</h1>
+      <p class="lead">Every review is read by our team before it is published, so what you see here is genuine.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="reviews" id="reviews-list">
+        <p class="reviews-empty" id="reviews-empty" style="grid-column:1/-1">No reviews yet. Be the first to share your experience below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap form-wrap">
+      <div class="form-card">
+        <div class="form-intro"><h2>Share your experience</h2><p>Your review appears on this page once our team has approved it.</p></div>
+        <form action="forms/review.php" method="post" class="php-email-form">
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-grid">
+            <div class="field"><label for="r-name">Name</label><input id="r-name" type="text" name="name" autocomplete="name" required></div>
+            <div class="field">
+              <label for="r-service">Service used</label>
+              <select id="r-service" name="service"><option>Professional Cleaning</option><option>Medical Courier</option><option>Non-Emergency Transport (NEMT)</option></select>
+            </div>
+            <div class="field field--full">
+              <label for="r-rating">Rating</label>
+              <select id="r-rating" name="rating" required>
+                <option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Fair</option><option value="1">1 — Poor</option>
+              </select>
+            </div>
+            <div class="field field--full"><label for="r-text">Your review</label><textarea id="r-text" name="review" rows="4" required></textarea></div>
+          </div>
+          <div class="loading">Sending…</div>
+          <div class="error-message"></div>
+          <div class="sent-message">Thank you, your review has been sent for approval.</div>
+          <div class="form-foot">
+            <p class="consent">By sending a review you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+            <button type="submit" class="btn btn--dark">Send my review</button>
+          </div>
+        </form>
+      </div>
+      <aside class="aside"><p class="note">Reviews help other families and businesses choose with confidence. Thank you for taking the time.</p></aside>
+    </div>
+  </section>
+</main>

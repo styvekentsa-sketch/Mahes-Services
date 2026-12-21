@@ -43,21 +43,22 @@ $hasMap = $booking && in_array($booking['service_slug'], ['medical_courier', 'ne
 <title>Chat with your team — MAHE'S SERVICES</title>
 <?php if ($hasMap): ?><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><?php endif; ?>
 <style>
+  @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/inter-latin.woff2") format("woff2");}
   *{box-sizing:border-box;}
   html,body{height:100%;margin:0;}
-  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f4f7;color:#1D2733;-webkit-text-size-adjust:100%;}
-  .app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;background:#fff;box-shadow:0 0 30px rgba(26,43,72,.08);}
-  header{background:#1A2B48;color:#fff;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f4f7;color:#1D2733;-webkit-text-size-adjust:100%;}
+  .app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;background:#fff;box-shadow:0 0 30px rgba(20,33,58,.08);}
+  header{background:#14213A;color:#fff;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));}
   .brand{font-weight:800;letter-spacing:.04em;font-size:15px;}
-  .brand span{color:#C5A048;}
+  .brand span{color:#A8843A;}
   .sub{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;}
   .svc{font-size:13px;color:rgba(255,255,255,.8);}
-  .pill{font-size:11.5px;font-weight:700;background:#C5A048;color:#1A2B48;padding:4px 11px;border-radius:100px;}
+  .pill{font-size:11.5px;font-weight:700;background:#A8843A;color:#14213A;padding:4px 11px;border-radius:100px;}
   .pill.done{background:#d1f2ea;color:#0f5132;}
   #mapBox{display:none;position:relative;flex:0 0 auto;height:34vh;min-height:190px;max-height:300px;background:#e8ecf3;border-bottom:1px solid #dfe3ea;}
   #mapBox.on{display:block;}
   #map{position:absolute;inset:0;}
-  #mapMsg{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;background:rgba(26,43,72,.92);color:#fff;font-size:12.5px;padding:7px 12px;border-radius:10px;text-align:center;}
+  #mapMsg{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;background:rgba(20,33,58,.92);color:#fff;font-size:12.5px;padding:7px 12px;border-radius:10px;text-align:center;}
   #msgs{flex:1;min-height:0;overflow-y:auto;padding:14px;background:#f3f4f7;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch;}
   .empty{margin:auto;text-align:center;color:#8b93a1;font-size:14px;padding:0 20px;}
   .cm{max-width:84%;display:flex;flex-direction:column;gap:2px;}
@@ -65,19 +66,19 @@ $hasMap = $booking && in_array($booking['service_slug'], ['medical_courier', 'ne
   .cm.sys{align-self:center;max-width:94%;align-items:center;}
   .who{font-size:11px;font-weight:700;color:#6b7280;padding:0 4px;}
   .bubble{background:#fff;border:1px solid #e6e8ec;border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;}
-  .cm.mine .bubble{background:#1A2B48;border-color:#1A2B48;color:#fff;border-radius:16px 16px 4px 16px;}
+  .cm.mine .bubble{background:#14213A;border-color:#14213A;color:#fff;border-radius:16px 16px 4px 16px;}
   .cm.sys .bubble{background:#e8ecf3;border-color:#e8ecf3;color:#445;font-size:13px;text-align:center;border-radius:12px;}
   .bubble a{color:inherit;font-weight:700;text-decoration:underline;}
   .tm{font-size:10.5px;color:#9aa1ad;padding:0 4px;}
   #hint{padding:6px 14px 0;font-size:12.5px;color:#b42318;min-height:18px;background:#fff;}
   form{display:flex;gap:8px;align-items:flex-end;padding:8px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eef0f3;}
   textarea{flex:1;min-width:0;resize:none;border:1px solid #d9dde4;border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;max-height:120px;}
-  button{flex-shrink:0;min-height:46px;border:0;border-radius:12px;background:#1A2B48;color:#fff;font-weight:700;font-size:15px;padding:0 20px;cursor:pointer;font-family:inherit;}
+  button{flex-shrink:0;min-height:46px;border:0;border-radius:12px;background:#14213A;color:#fff;font-weight:700;font-size:15px;padding:0 20px;cursor:pointer;font-family:inherit;}
   button:disabled{opacity:.5;}
   .note{padding:0 14px 8px;font-size:11.5px;color:#8b93a1;background:#fff;text-align:center;}
   .closed{padding:16px;text-align:center;font-size:14px;color:#6b7280;background:#fff;border-top:1px solid #eef0f3;}
   .invalid{max-width:460px;margin:80px auto;padding:0 22px;text-align:center;}
-  .invalid h1{font-size:21px;color:#1A2B48;}
+  .invalid h1{font-size:21px;color:#14213A;}
   .invalid p{color:#6b7280;line-height:1.55;}
 </style>
 </head>

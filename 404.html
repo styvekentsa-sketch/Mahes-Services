@@ -44,194 +44,114 @@
   <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#14213A">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=20261020" rel="stylesheet">
-
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/assets/css/site.css?v=mxx6dkk4" rel="stylesheet">
 </head>
-<body class="index-page">
-
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- ============================================================
-     MAHE'S SERVICES — SHARED HEADER
-     This file is the source of truth for the site nav. It is
-     duplicated into every page for now (static HTML). When this
-     project migrates to PHP, replace the duplicated block in each
-     page with: <?php include __DIR__ . '/includes/header.php'; ?>
-     PATHS BELOW ARE ROOT-RELATIVE — pages inside /services/ use
-     the ".." prefixed version (see header note in those files).
-     data-i18n="key" attributes are picked up by assets/js/i18n.js
-     for the EN/FR language switcher.
-============================================================= -->
-<header id="header" class="header d-flex align-items-center sticky-top">
-  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-      <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES logo" style="height: 45px; width: auto; margin-right: 10px;">
-      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a href="/" class="brand" aria-label="MAHE'S SERVICES, home">
+      <img src="/assets/img/icons/icon-96.png" alt="" width="40" height="40">
+      <span>MAHE'S SERVICES</span>
     </a>
-
-    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html" class="" data-i18n="nav.home">Home</a></li>
-        <li><a href="about.html" class="" data-i18n="nav.about">About Us</a></li>
-        <li class="dropdown"><a href="services/index.html" class=""><span data-i18n="nav.services">Our Services</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-          <ul>
-            <li><a href="services/professional-cleaning.html"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> <span data-i18n="nav.cleaning">Professional Cleaning</span></a></li>
-            <li><a href="services/logistics.html"><i class="bi bi-truck" aria-hidden="true"></i> <span data-i18n="nav.logistics">Logistics (Medical Courier &amp; NEMT)</span></a></li>
-          </ul>
-        </li>
-        <li><a href="reviews.html" class="" data-i18n="nav.reviews">Reviews</a></li>
-        <li><a href="contact.html" class="" data-i18n="nav.contact">Contact</a></li>
-      </ul>
-      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav__group">
+        <button type="button" aria-expanded="false" aria-controls="nav-services"><span data-i18n="nav.services">Services</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav__menu" id="nav-services">
+          <a href="/services/professional-cleaning.html"><strong>Professional cleaning</strong><small>Homes, businesses, healthcare, post-construction</small></a>
+          <a href="/services/logistics.html"><strong>Medical courier &amp; NEMT</strong><small>Deliveries and non-emergency patient transport</small></a>
+          <a href="/services/index.html"><strong>All services</strong><small>Overview of both divisions</small></a>
+        </div>
+      </div>
+      <a href="/about.html" data-i18n="nav.about">About</a>
+      <a href="/reviews.html" data-i18n="nav.reviews">Reviews</a>
+      <a href="/careers.html" data-i18n="nav.careers">Careers</a>
+      <a href="/contact.html" data-i18n="nav.contact">Contact</a>
+      <a href="/booking.html" class="btn btn--dark nav__cta" data-i18n="nav.book">Book a service</a>
     </nav>
-
-    <div class="header-actions d-flex align-items-center">
-      <div class="lang-switcher d-flex align-items-center me-3" role="group" aria-label="Language / Langue">
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language / Langue">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
       </div>
-      <div class="header-social-links d-none d-sm-flex align-items-center me-3">
-        <a href="#" title="Facebook" aria-label="MAHE'S SERVICES on Facebook" class="facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-        <a href="#" title="Instagram" aria-label="MAHE'S SERVICES on Instagram" class="instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-        <a href="#" title="LinkedIn" aria-label="MAHE'S SERVICES on LinkedIn" class="linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-      </div>
-      <a href="booking.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.book">Book Service</a>
-      <a href="careers.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.join_team" style="background:transparent; border:1.5px solid var(--brand-navy, #1A2B48); color:var(--brand-navy, #1A2B48); margin-left:8px;">Join the Team</a>
+      <a href="/booking.html" class="btn btn--dark btn--sm" data-i18n="nav.book">Book a service</a>
+      <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
     </div>
-
   </div>
 </header>
 
-
-  <main class="main" id="main-content">
-
-    <section class="py-5" style="min-height:64vh; display:flex; align-items:center;">
-      <div class="container">
-        <div class="row align-items-center justify-content-center g-5">
-          <div class="col-lg-5 text-center">
-            <img loading="lazy" decoding="async" src="assets/img/illustrations/404.svg" alt="" class="img-fluid" style="max-width:340px;" aria-hidden="true">
-          </div>
-          <div class="col-lg-6">
-            <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Page Not Found</span>
-            <h1 class="fw-bold mt-2 mb-3" style="font-family:'Montserrat'; font-size:32px;">We Couldn't Find That Page</h1>
-            <p class="text-muted mb-4">The page you're looking for may have moved or no longer exists. Here are a few places to go instead:</p>
-            <div class="d-flex flex-column gap-2 mb-4">
-              <a href="index.html" class="text-decoration-none"><i class="bi bi-house-door me-2" style="color:var(--brand-gold);"></i>Home</a>
-              <a href="services/index.html" class="text-decoration-none"><i class="bi bi-grid me-2" style="color:var(--brand-gold);"></i>Our Services</a>
-              <a href="booking.html" class="text-decoration-none"><i class="bi bi-calendar-check me-2" style="color:var(--brand-gold);"></i>Book a Service</a>
-              <a href="careers.html" class="text-decoration-none"><i class="bi bi-briefcase me-2" style="color:var(--brand-gold);"></i>Careers</a>
-              <a href="contact.html" class="text-decoration-none"><i class="bi bi-envelope me-2" style="color:var(--brand-gold);"></i>Contact Us</a>
-            </div>
-            <a href="index.html" class="btn" style="background:var(--brand-gold); color:#fff; border-radius:var(--radius-sm); padding:11px 28px; font-weight:600;">Back to Home</a>
-          </div>
-        </div>
+<main id="main">
+  <section class="wrap">
+    <div class="status">
+      <span class="kicker">Error 404</span>
+      <h1 class="h-lg">This page doesn't exist.</h1>
+      <p class="lead">It may have moved, or the address may be wrong.</p>
+      <div class="status__actions"><a href="/" class="btn btn--dark">Back to home</a></div>
+      <div class="links-row">
+        <a href="/services/index.html">Services</a>
+        <a href="/booking.html">Book a service</a>
+        <a href="/careers.html">Careers</a>
+        <a href="/contact.html">Contact</a>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-  </main>
-
-<!-- ============================================================
-     MAHE'S SERVICES — SHARED FOOTER
-     Source of truth; duplicated per page until PHP migration.
-     Contact details below are PLACEHOLDERS — the corporate profile
-     PDF does not supply a phone number, email, or street address
-     (only "British Columbia, Canada"). Replace before launch.
-     data-i18n="key" attributes are picked up by assets/js/i18n.js.
-============================================================= -->
-<footer id="footer" class="footer dark-background">
-
-  <div class="container footer-top">
-    <div class="row gy-4 justify-content-between">
-
-      <div class="col-lg-4 col-md-6 footer-about">
-        <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-          <img loading="lazy" decoding="async" src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
-          <span class="sitename">MAHE'S <span>SERVICES</span></span>
-        </a>
-        <p class="mt-3 mb-0" style="color:#B9C6D2; font-size:14px; line-height:1.7; max-width:320px;" data-i18n="footer.about">
-          A British Columbia multi-service company providing professional cleaning, medical courier,
-          and non-emergency medical transportation to businesses, healthcare organizations,
-          and public institutions.
-        </p>
-        <div class="footer-contact pt-3">
-          <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong data-i18n="footer.region_label">Region:</strong> <span data-i18n="footer.region_value">Metro Vancouver &amp; Fraser Valley, BC</span></p>
-          <p class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><strong data-i18n="footer.phone_label">Phone:</strong> <span>+1 (506) 269-8433</span></p>
-          <p class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><strong data-i18n="footer.email_label">Email:</strong> <span>mahesservices@gmail.com</span></p>
-          <p class="mb-3"><i class="bi bi-patch-check-fill text-gold me-2"></i><strong data-i18n="footer.reg_label">Business Registration:</strong> FM1071979 &middot; <span data-i18n="footer.certs">TDG &amp; WHMIS Certified</span></p>
-        </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="/" class="brand"><img src="/assets/img/icons/icon-96.png" alt="" width="40" height="40"><span>MAHE'S SERVICES</span></a>
+        <p>Professional cleaning, medical courier and non-emergency medical transport in Metro Vancouver and the Fraser Valley.</p>
       </div>
-
-      <div class="col-lg-2 col-md-6 footer-links">
-        <h4 data-i18n="footer.company">Company</h4>
+      <div class="footer__col">
+        <h4>Services</h4>
         <ul>
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
-          <li><a href="reviews.html" data-i18n="nav.reviews">Reviews</a></li>
-          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
-        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="/services/professional-cleaning.html">Professional cleaning</a></li>
+          <li><a href="/services/logistics.html#courier">Medical courier</a></li>
+          <li><a href="/services/logistics.html#nemt">Non-emergency transport</a></li>
+          <li><a href="/booking.html">Book a service</a></li>
         </ul>
       </div>
-
-      <div class="col-lg-3 col-md-6 footer-links">
-        <h4 data-i18n="footer.divisions">Our Services</h4>
+      <div class="footer__col">
+        <h4>Company</h4>
         <ul>
-          <li><a href="services/professional-cleaning.html" data-i18n="nav.cleaning">Professional Cleaning</a></li>
-          <li><a href="services/logistics.html#medical-courier" data-i18n="footer.medical_courier">Medical Courier</a></li>
-          <li><a href="services/logistics.html#nemt" data-i18n="footer.nemt">Non-Emergency Transport (NEMT)</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/reviews.html">Reviews</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
       </div>
-
-      <div class="col-lg-3 col-md-6 footer-links footer-cta-block">
-        <h4 data-i18n="footer.need_service">Need a Service?</h4>
-        <p class="cta-desc" data-i18n="footer.need_service_desc">Tell us what you need and we'll route your request to the right team.</p>
-        <a href="booking.html" class="footer-btn-cta mt-1" data-i18n="nav.book">Book a Service</a>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15062698433">+1 (506) 269-8433</a></li>
+          <li><a href="mailto:mahesservices@gmail.com">mahesservices@gmail.com</a></li>
+          <li>BC registration FM1071979</li>
+          <li>TDG &amp; WHMIS certified</li>
+        </ul>
       </div>
-
+    </div>
+    <p class="footer__areas"><strong>Areas we serve</strong>Vancouver · Surrey · Delta · Burnaby · Coquitlam · Port Coquitlam · Port Moody · Maple Ridge · Langley</p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> MAHE'S SERVICES</span>
+      <nav aria-label="Legal">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/cookies.html">Cookies</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/admin/" rel="nofollow" data-i18n="footer.staff_login">Staff login</a>
+      </nav>
     </div>
   </div>
-
-  <div class="container footer-areas-row">
-    <h4 data-i18n="footer.areas">Areas We Serve</h4>
-    <div class="footer-areas-list"><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Vancouver</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Surrey</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Delta</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Burnaby</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Moody</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Maple Ridge</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Langley</span></div>
-  </div>
-
-  <div class="container copyright text-center mt-4">
-    <p>© Copyright <strong class="px-1 sitename">MAHE'S SERVICES</strong> <span data-i18n="footer.rights">All Rights Reserved</span></p>
-    <p class="footer-legal" style="font-size:13px;margin:6px 0 0;"><a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &middot; <a href="cookies.html" style="color:inherit;text-decoration:underline;">Cookie Notice</a> &middot; <a href="terms.html" style="color:inherit;text-decoration:underline;">Terms &amp; Conditions</a> &middot; <a href="/admin/" rel="nofollow" style="color:inherit;text-decoration:underline;white-space:nowrap;"><i class="bi bi-lock-fill" aria-hidden="true"></i> <span data-i18n="footer.staff_login">Staff Login</span></a></p>
-    <div class="credits" data-i18n="footer.credits">
-      Professional Cleaning &middot; Medical Courier &middot; Non-Emergency Transport (NEMT)
-    </div>
-  </div>
-
 </footer>
 
-
-  <!-- Mobile-only sticky call/book bar — kept out of the tab order on
-       desktop (d-md-none) since the header's "Book Service" button and
-       phone link already cover larger screens. -->
-  <div class="mobile-sticky-bar d-md-none" role="navigation" aria-label="Quick actions">
-    <a href="tel:+15062698433"><i class="bi bi-telephone-fill" aria-hidden="true"></i> <span data-i18n="nav.call">Call</span></a>
-    <a href="careers.html"><i class="bi bi-briefcase" aria-hidden="true"></i> <span data-i18n="nav.join_team">Join the Team</span></a>
-    <a href="booking.html" class="msb-cta"><i class="bi bi-calendar-check" aria-hidden="true"></i> <span data-i18n="nav.book">Book Service</span></a>
-  </div>
-
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Scroll back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
-  <div id="preloader"></div>
-
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js"></script>
-
+<script src="/assets/js/i18n.js?v=mxx6dkk4"></script>
+<script src="/assets/js/site.js?v=mxx6dkk4"></script>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

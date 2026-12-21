@@ -1,0 +1,112 @@
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <h1 class="h-xl">Book a service</h1>
+      <p class="lead">Tell us what you need. We confirm the details and the schedule with you before anything is booked. No payment online.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap form-wrap">
+      <div class="form-card">
+        <div class="progress" id="bookingProgress">
+          <div class="bp-step active" data-step="1"><span class="bp-num">1</span><span>Details</span></div>
+          <span class="bp-line"></span>
+          <div class="bp-step" data-step="2"><span class="bp-num">2</span><span>Review</span></div>
+          <span class="bp-line"></span>
+          <div class="bp-step" data-step="3"><span class="bp-num">3</span><span>Sent</span></div>
+        </div>
+        <form action="forms/booking.php" method="post" class="php-email-form" enctype="multipart/form-data" id="bookingForm">
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="step-details">
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="serviceSelect">Service</label>
+                <select name="service" id="serviceSelect" required>
+                  <option value="">Choose a service…</option>
+                  <option value="cleaning">Professional Cleaning</option>
+                  <option value="medical_courier">Medical Courier</option>
+                  <option value="nemt">Non-Emergency Transport (NEMT)</option>
+                </select>
+              </div>
+              <div class="field field--full" id="cleaningTypeWrap">
+                <label for="cleaningTypeSelect">Type of space</label>
+                <select name="cleaning_type" id="cleaningTypeSelect">
+                  <option value="">Select a type…</option>
+                  <option value="homes">Homes &amp; Residential Buildings</option>
+                  <option value="malls">Shopping Malls</option>
+                  <option value="schools">Schools</option>
+                  <option value="hospitals">Hospitals</option>
+                  <option value="post_construction">Post-Construction Sites</option>
+                  <option value="other">Other Similar Spaces</option>
+                </select>
+              </div>
+              <div class="field"><label for="b-name">Full name</label><input id="b-name" type="text" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="b-email">Email</label><input id="b-email" type="email" name="email" autocomplete="email" required></div>
+              <div class="field"><label for="b-phone">Phone</label><input id="b-phone" type="tel" name="phone" autocomplete="tel" required></div>
+              <div class="field"><label for="b-date">Preferred date</label><input id="b-date" type="date" name="preferred_date"></div>
+              <div class="field">
+                <label for="areaSelect">City</label>
+                <select name="area" id="areaSelect">
+                  <option value="">Select your city…</option>
+                  <option value="vancouver">Vancouver</option><option value="surrey">Surrey</option><option value="delta">Delta</option><option value="burnaby">Burnaby</option><option value="coquitlam">Coquitlam</option><option value="port-coquitlam">Port Coquitlam</option><option value="port-moody">Port Moody</option><option value="maple-ridge">Maple Ridge</option><option value="langley">Langley</option>
+                  <option value="other">Other / Not Listed</option>
+                </select>
+              </div>
+              <div class="field"><label for="b-address">Address</label><input id="b-address" type="text" name="address" placeholder="Street address, city" autocomplete="street-address"></div>
+              <div class="field field--full"><label for="b-details">Details</label><textarea id="b-details" name="details" rows="5" placeholder="Describe the space, the delivery or the trip, and any timing constraints." required></textarea></div>
+              <div class="field field--full">
+                <label for="b-files">Photos or documents <small>(optional)</small></label>
+                <input id="b-files" type="file" name="attachment[]" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/jpeg,image/png,image/webp,application/pdf">
+              </div>
+            </div>
+            <div class="form-foot">
+              <span class="consent">You can check everything on the next step before sending.</span>
+              <button type="button" id="reviewBtn" class="btn btn--dark">Review my request</button>
+            </div>
+          </div>
+
+          <div id="step-review" style="display:none">
+            <div class="form-intro"><h2>Check your request</h2><p>Go back to change anything before you send it.</p></div>
+            <dl class="summary">
+              <div><dt>Service</dt><dd id="rv-service">—</dd></div>
+              <div id="rv-type-wrap"><dt>Type of space</dt><dd id="rv-type">—</dd></div>
+              <div><dt>Name</dt><dd id="rv-name">—</dd></div>
+              <div><dt>Email</dt><dd id="rv-email">—</dd></div>
+              <div><dt>Phone</dt><dd id="rv-phone">—</dd></div>
+              <div><dt>Preferred date</dt><dd id="rv-date">—</dd></div>
+              <div><dt>City</dt><dd id="rv-area">—</dd></div>
+              <div><dt>Address</dt><dd id="rv-address">—</dd></div>
+              <div class="full"><dt>Details</dt><dd id="rv-details">—</dd></div>
+            </dl>
+            <div class="loading">Sending…</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your request has been received.</div>
+            <div class="form-foot">
+              <p class="consent">By sending this request you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>. No payment is taken on this website.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" id="editBtn" class="btn btn--line">Edit</button>
+                <button type="submit" class="btn btn--dark">Send my request</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="aside">
+        <div>
+          <h3>What happens next</h3>
+          <ol>
+            <li>We read your request and check the scope and the schedule.</li>
+            <li>Someone from our team calls or emails you.</li>
+            <li>The service is booked and confirmed with you.</li>
+          </ol>
+        </div>
+        <ul class="contact-list">
+          <li><small>Urgent? Call us</small><a href="tel:+15062698433">+1 (506) 269-8433</a></li>
+          <li><small>Email</small><a href="mailto:mahesservices@gmail.com">mahesservices@gmail.com</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>

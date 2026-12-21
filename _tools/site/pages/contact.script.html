@@ -1,0 +1,26 @@
+<script>
+  (function () {
+    var copy = {
+      cleaning: { title: 'Cleaning request', sub: "Tell us about the space and we'll come back to you with a plan.",
+        field: '<label for="c-dyn">Property type</label><select id="c-dyn" name="property_type"><option>Residential</option><option>Commercial Office</option><option>Healthcare Facility</option><option>Institutional / Government</option></select>' },
+      medical_courier: { title: 'Medical courier request', sub: 'For healthcare facilities and organisations. Please leave out patient health details.',
+        field: '<label for="c-dyn">Facility / organisation</label><input id="c-dyn" type="text" name="facility" placeholder="Hospital, clinic or facility name">' },
+      nemt: { title: 'Patient transport request', sub: 'For patients, families and referring facilities. Please leave out patient health details.',
+        field: '<label for="c-dyn">Trip type</label><select id="c-dyn" name="trip_type"><option>Medical Appointment</option><option>Dialysis / Recurring Treatment</option><option>Hospital Discharge / Transfer</option><option>Other</option></select>' },
+      general: { title: 'General question', sub: 'Partnerships, careers or anything else.',
+        field: '<label for="c-dyn">Topic</label><select id="c-dyn" name="topic"><option>Partnership</option><option>Careers</option><option>Media / Press</option><option>Other</option></select>' }
+    };
+    var buttons = document.querySelectorAll('#selector button');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        var c = copy[btn.dataset.type];
+        document.getElementById('form-title').textContent = c.title;
+        document.getElementById('form-sub').textContent = c.sub;
+        document.getElementById('dyn-field').innerHTML = c.field;
+        document.getElementById('request_type').value = btn.dataset.type;
+      });
+    });
+  })();
+</script>

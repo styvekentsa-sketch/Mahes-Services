@@ -12,29 +12,39 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Trip Status — MAHE'S SERVICES</title>
-<link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-<link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-<link href="assets/css/main.css?v=20261020" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#14213A">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="assets/css/site.css?v=20261221" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-  body { background: #f8f6f1; }
-  .wrap { max-width: 480px; margin: 60px auto; padding: 0 16px; }
-  .step { display:flex; align-items:center; gap:12px; padding:10px 0; }
-  .step .dot { width:28px; height:28px; border-radius:50%; background:#e9ecef; color:#889; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
-  .step.done .dot { background:var(--brand-gold); color:#fff; }
-  .step.current .dot { background:var(--brand-navy); color:#fff; }
-  #nemt-map { height: 300px; border-radius: var(--radius-md); border: 1px solid #eee; margin-top: 16px; }
+  body { background: var(--paper); }
+  .trip { max-width: 480px; margin: 0 auto; padding: clamp(40px, 8vw, 72px) 20px; }
+  .trip__logo { display: flex; justify-content: center; margin-bottom: 28px; }
+  .trip__card { padding: 32px 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+  .trip__card h1 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0; }
+  .trip__ref { margin: 6px 0 20px; font-size: 0.875rem; color: var(--muted); }
+  .trip__msg { margin: 0; color: var(--muted); text-align: center; }
+  .trip__msg.err { color: #B42318; }
+  .tstep { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
+  .tstep .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 600; flex-shrink: 0; }
+  .tstep.done .dot { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .tstep.current { color: var(--ink); font-weight: 600; }
+  .tstep.current .dot { background: var(--ink); border-color: var(--ink); color: #fff; }
+  #nemt-map { height: 300px; border-radius: var(--radius); border: 1px solid var(--line); margin-top: 16px; z-index: 0; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="text-center mb-4">
-    <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" style="height:40px;">
+<main class="trip">
+  <div class="trip__logo">
+    <a href="./" class="brand"><img src="assets/img/icons/icon-96.png" alt="" width="40" height="40"><span>MAHE'S SERVICES</span></a>
   </div>
-  <div id="content" class="p-4 bg-white rounded shadow-sm border text-center">
-    <p class="text-muted">Loading trip status…</p>
+  <div id="content" class="trip__card">
+    <p class="trip__msg">Loading trip status…</p>
   </div>
-</div>
+</main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -47,7 +57,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
   let map = null, marker = null, pollTimer = null;
 
   function renderError(message) {
-    content.innerHTML = '<p class="text-danger mb-0">' + message + '</p>';
+    content.innerHTML = '<p class="trip__msg err">' + message + '</p>';
   }
 
   function renderStatus(data) {
@@ -55,14 +65,14 @@ require_once __DIR__ . '/includes/bootstrap.php';
     let stepsHtml = '';
     STEPS.forEach((s, i) => {
       const cls = idx === -1 ? '' : (i < idx ? 'done' : (i === idx ? 'current' : ''));
-      stepsHtml += '<div class="step ' + cls + '"><div class="dot">' + (i < idx ? '✓' : (i + 1)) + '</div><span>' + LABELS[s] + '</span></div>';
+      stepsHtml += '<div class="tstep ' + cls + '"><div class="dot">' + (i < idx ? '&#10003;' : (i + 1)) + '</div><span>' + LABELS[s] + '</span></div>';
     });
 
     content.innerHTML =
-      '<h1 class="fw-bold" style="font-size:20px;">Trip Status</h1>' +
-      '<p class="text-muted small mb-3">' + data.reference + '</p>' +
-      '<div class="text-start" style="max-width:280px;margin:0 auto;">' + stepsHtml + '</div>' +
-      (data.status === 'in_progress' ? '<div id="nemt-map"></div><p class="text-muted small mt-2" id="noPosition" style="display:none;">Live position isn\'t available right now.</p>' : '');
+      '<h1>Trip status</h1>' +
+      '<p class="trip__ref">' + data.reference + '</p>' +
+      '<div>' + stepsHtml + '</div>' +
+      (data.status === 'in_progress' ? '<div id="nemt-map"></div><p class="trip__ref" id="noPosition" style="display:none;">Live position isn\'t available right now.</p>' : '');
 
     if (data.status === 'in_progress' && data.position) {
       document.getElementById('noPosition').style.display = 'none';

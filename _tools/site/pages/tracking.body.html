@@ -1,0 +1,35 @@
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Medical courier</span>
+      <h1 class="h-xl">Track your delivery</h1>
+      <p class="lead">Enter your booking reference to see the status and the courier's position.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:clamp(64px,9vw,120px)">
+    <div class="wrap"><div class="track">
+      <div class="form-card">
+        <div class="field">
+          <label for="refInput">Booking reference</label>
+          <div class="track__row">
+            <input type="text" id="refInput" placeholder="MAH-2026-XXXXXX" autocomplete="off">
+            <button id="trackBtn" type="button" class="btn btn--dark">Track</button>
+          </div>
+          <p id="trackError" class="track__error" style="display:none"></p>
+        </div>
+      </div>
+      <div id="result" style="display:none">
+        <div class="track__card">
+          <div class="track__head">
+            <strong id="resRef"></strong>
+            <span id="resStatus" class="pill"></span>
+          </div>
+          <p class="track__meta" id="resService"></p>
+          <p class="track__meta">Last updated: <span id="resUpdated">—</span></p>
+        </div>
+        <div id="courier-map" class="track__map"></div>
+        <p class="track__meta" id="noPosition" style="display:none;text-align:center">Live position isn't available for this delivery right now.</p>
+      </div>
+    </div></div>
+  </section>
+</main>

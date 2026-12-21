@@ -1,0 +1,72 @@
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  let map = null, marker = null, pollTimer = null;
+
+  function statusClass(s) { return s || 'pending'; }
+
+  function renderResult(data) {
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('resRef').textContent = data.reference;
+    document.getElementById('resService').textContent = data.service_name;
+    const pill = document.getElementById('resStatus');
+    pill.textContent = data.status.replace('_', ' ');
+    pill.className = 'pill pill--' + statusClass(data.status);
+
+    if (data.position) {
+      document.getElementById('noPosition').style.display = 'none';
+      document.getElementById('resUpdated').textContent = data.position.updated_at || '—';
+      if (!map) {
+        map = L.map('courier-map').setView([data.position.lat, data.position.lng], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+        marker = L.marker([data.position.lat, data.position.lng]).addTo(map);
+      } else {
+        marker.setLatLng([data.position.lat, data.position.lng]);
+        map.panTo([data.position.lat, data.position.lng]);
+      }
+    } else {
+      document.getElementById('noPosition').style.display = 'block';
+    }
+  }
+
+  function poll(reference) {
+    fetch('api/tracking-courier.php?reference=' + encodeURIComponent(reference))
+      .then(r => r.json())
+      .then(data => {
+        if (!data.ok) {
+          document.getElementById('trackError').textContent = data.error || 'Delivery not found.';
+          document.getElementById('trackError').style.display = 'block';
+          document.getElementById('result').style.display = 'none';
+          if (pollTimer) clearInterval(pollTimer);
+          return;
+        }
+        document.getElementById('trackError').style.display = 'none';
+        renderResult(data);
+        // Only keep polling while the delivery is actually moving.
+        if (data.status !== 'assigned' && data.status !== 'in_progress' && pollTimer) {
+          clearInterval(pollTimer);
+        }
+      })
+      .catch(() => {
+        document.getElementById('trackError').textContent = 'Something went wrong. Please try again shortly.';
+        document.getElementById('trackError').style.display = 'block';
+      });
+  }
+
+  document.getElementById('trackBtn').addEventListener('click', function () {
+    const ref = document.getElementById('refInput').value.trim();
+    if (!ref) return;
+    if (pollTimer) clearInterval(pollTimer);
+    poll(ref);
+    pollTimer = setInterval(() => poll(ref), 12000); // poll every 12s — see spec §7
+  });
+
+  // Support a pre-filled ?ref= from the booking confirmation page
+  const params = new URLSearchParams(window.location.search);
+  const prefill = params.get('ref');
+  if (prefill) {
+    document.getElementById('refInput').value = prefill;
+    document.getElementById('trackBtn').click();
+  }
+})();
+</script>

@@ -43,387 +43,278 @@
   <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#14213A">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=20261020" rel="stylesheet">
-
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="assets/css/site.css?v=mxx6dkk4" rel="stylesheet">
 </head>
-<body class="index-page">
-
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- ============================================================
-     MAHE'S SERVICES — SHARED HEADER
-     This file is the source of truth for the site nav. It is
-     duplicated into every page for now (static HTML). When this
-     project migrates to PHP, replace the duplicated block in each
-     page with: <?php include __DIR__ . '/includes/header.php'; ?>
-     PATHS BELOW ARE ROOT-RELATIVE — pages inside /services/ use
-     the ".." prefixed version (see header note in those files).
-     data-i18n="key" attributes are picked up by assets/js/i18n.js
-     for the EN/FR language switcher.
-============================================================= -->
-<header id="header" class="header d-flex align-items-center sticky-top">
-  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-      <img src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES logo" style="height: 45px; width: auto; margin-right: 10px;">
-      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a href="./" class="brand" aria-label="MAHE'S SERVICES, home">
+      <img src="./assets/img/icons/icon-96.png" alt="" width="40" height="40">
+      <span>MAHE'S SERVICES</span>
     </a>
-
-    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html" class="" data-i18n="nav.home">Home</a></li>
-        <li><a href="about.html" class="" data-i18n="nav.about">About Us</a></li>
-        <li class="dropdown"><a href="services/index.html" class=""><span data-i18n="nav.services">Our Services</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-          <ul>
-            <li><a href="services/professional-cleaning.html"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> <span data-i18n="nav.cleaning">Professional Cleaning</span></a></li>
-            <li><a href="services/logistics.html"><i class="bi bi-truck" aria-hidden="true"></i> <span data-i18n="nav.logistics">Logistics (Medical Courier &amp; NEMT)</span></a></li>
-          </ul>
-        </li>
-        <li><a href="reviews.html" class="" data-i18n="nav.reviews">Reviews</a></li>
-        <li><a href="contact.html" class="" data-i18n="nav.contact">Contact</a></li>
-      </ul>
-      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav__group">
+        <button type="button" aria-expanded="false" aria-controls="nav-services"><span data-i18n="nav.services">Services</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav__menu" id="nav-services">
+          <a href="./services/professional-cleaning.html"><strong>Professional cleaning</strong><small>Homes, businesses, healthcare, post-construction</small></a>
+          <a href="./services/logistics.html"><strong>Medical courier &amp; NEMT</strong><small>Deliveries and non-emergency patient transport</small></a>
+          <a href="./services/index.html"><strong>All services</strong><small>Overview of both divisions</small></a>
+        </div>
+      </div>
+      <a href="./about.html" data-i18n="nav.about">About</a>
+      <a href="./reviews.html" data-i18n="nav.reviews">Reviews</a>
+      <a href="./careers.html" data-i18n="nav.careers">Careers</a>
+      <a href="./contact.html" data-i18n="nav.contact">Contact</a>
+      <a href="./booking.html" class="btn btn--dark nav__cta" data-i18n="nav.book">Book a service</a>
     </nav>
-
-    <div class="header-actions d-flex align-items-center">
-      <div class="lang-switcher d-flex align-items-center me-3" role="group" aria-label="Language / Langue">
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language / Langue">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
       </div>
-      <div class="header-social-links d-none d-sm-flex align-items-center me-3">
-        <a href="#" title="Facebook" aria-label="MAHE'S SERVICES on Facebook" class="facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-        <a href="#" title="Instagram" aria-label="MAHE'S SERVICES on Instagram" class="instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-        <a href="#" title="LinkedIn" aria-label="MAHE'S SERVICES on LinkedIn" class="linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-      </div>
-      <a href="booking.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.book">Book Service</a>
-      <a href="careers.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.join_team" style="background:transparent; border:1.5px solid var(--brand-navy, #1A2B48); color:var(--brand-navy, #1A2B48); margin-left:8px;">Join the Team</a>
+      <a href="./booking.html" class="btn btn--dark btn--sm" data-i18n="nav.book">Book a service</a>
+      <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
     </div>
-
   </div>
 </header>
 
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <h1 class="h-xl">Book a service</h1>
+      <p class="lead">Tell us what you need. We confirm the details and the schedule with you before anything is booked. No payment online.</p>
+    </div>
+  </section>
 
-  <main class="main" id="main-content">
-
-    <section class="dynamic-hero" style="padding:70px 0 40px;">
-      <div class="container">
-        <span style="color: var(--brand-gold-light); letter-spacing: 3px; font-weight: 600; text-transform: uppercase; font-size:12px;">Book a Service</span>
-        <h1 class="fw-bold mt-2" style="font-family: 'Montserrat', sans-serif; font-size: 34px; color: #ffffff;">Request Your Service</h1>
-        <p class="text-white-50 mt-2" style="max-width:600px;">Select a division, tell us the details, and our team will confirm scheduling with you directly. This is a service request &mdash; not an instant online booking with live payment.</p>
-      </div>
-    </section>
-
-    <section class="py-5">
-      <div class="container">
-
-        <div class="booking-progress" id="bookingProgress">
-          <div class="bp-step active" data-step="1"><div class="bp-num">1</div><span class="bp-label">Details</span></div>
-          <div class="bp-line"></div>
-          <div class="bp-step" data-step="2"><div class="bp-num">2</div><span class="bp-label">Review</span></div>
-          <div class="bp-line"></div>
-          <div class="bp-step" data-step="3"><div class="bp-num">3</div><span class="bp-label">Confirmed</span></div>
+  <section class="section" style="padding-top:0">
+    <div class="wrap form-wrap">
+      <div class="form-card">
+        <div class="progress" id="bookingProgress">
+          <div class="bp-step active" data-step="1"><span class="bp-num">1</span><span>Details</span></div>
+          <span class="bp-line"></span>
+          <div class="bp-step" data-step="2"><span class="bp-num">2</span><span>Review</span></div>
+          <span class="bp-line"></span>
+          <div class="bp-step" data-step="3"><span class="bp-num">3</span><span>Sent</span></div>
         </div>
-
-        <div class="row g-4">
-          <div class="col-lg-8">
-            <div class="p-4 p-md-5 bg-white rounded shadow-sm border">
-              <form action="forms/booking.php" method="post" class="php-email-form" enctype="multipart/form-data" id="bookingForm">
-                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-                <div id="step-details">
-                  <div class="row g-3">
-                    <div class="col-12">
-                      <label class="form-label small fw-bold">Service Division</label>
-                      <select name="service" id="serviceSelect" class="form-select" required>
-                        <option value="">Choose a service&hellip;</option>
-                        <option value="cleaning">Professional Cleaning</option>
-                        <option value="medical_courier">Medical Courier</option>
-                        <option value="nemt">Non-Emergency Transport (NEMT)</option>
-                      </select>
-                    </div>
-                    <div class="col-12" id="cleaningTypeWrap" style="display:none;">
-                      <label class="form-label small fw-bold">Type of Space</label>
-                      <select name="cleaning_type" id="cleaningTypeSelect" class="form-select">
-                        <option value="">Select a type&hellip;</option>
-                        <option value="homes">Homes &amp; Residential Buildings</option>
-                        <option value="malls">Shopping Malls</option>
-                        <option value="schools">Schools</option>
-                        <option value="hospitals">Hospitals</option>
-                        <option value="post_construction">Post-Construction Sites</option>
-                        <option value="other">Other Similar Spaces</option>
-                      </select>
-                    </div>
-                    <div class="col-md-6"><label class="form-label small fw-bold">Full Name</label><input type="text" name="name" class="form-control" required></div>
-                    <div class="col-md-6"><label class="form-label small fw-bold">Email</label><input type="email" name="email" class="form-control" required></div>
-                    <div class="col-md-6"><label class="form-label small fw-bold">Phone</label><input type="tel" name="phone" class="form-control" required></div>
-                    <div class="col-md-6"><label class="form-label small fw-bold">Preferred Date</label><input type="date" name="preferred_date" class="form-control"></div>
-                    <div class="col-md-6">
-                      <label class="form-label small fw-bold">Service Area</label>
-                      <select name="area" id="areaSelect" class="form-select">
-                        <option value="">Select your city&hellip;</option>
-                        <option value="vancouver">Vancouver</option><option value="surrey">Surrey</option><option value="delta">Delta</option><option value="burnaby">Burnaby</option><option value="coquitlam">Coquitlam</option><option value="port-coquitlam">Port Coquitlam</option><option value="port-moody">Port Moody</option><option value="maple-ridge">Maple Ridge</option><option value="langley">Langley</option>
-                        <option value="other">Other / Not Listed</option>
-                      </select>
-                    </div>
-                    <div class="col-12"><label class="form-label small fw-bold">Location / Facility Address</label><input type="text" name="address" class="form-control" placeholder="Street address, city"></div>
-                    <div class="col-12"><label class="form-label small fw-bold">Service Details</label><textarea name="details" rows="5" class="form-control" placeholder="Describe the space, shipment, or trip need, plus any scheduling constraints." required></textarea></div>
-                    <div class="col-12">
-                      <label class="form-label small fw-bold">Attach Documents or Photos <span class="text-muted fw-normal">(optional)</span></label>
-                      <div class="file-drop"><i class="bi bi-cloud-upload"></i>&nbsp; Site photos, floor plans, RFPs, or reference documents</div>
-                      <input type="file" name="attachment[]" class="form-control form-control-sm mt-2" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/jpeg,image/png,image/webp,application/pdf">
-                    </div>
-                    <div class="col-12 text-center mt-3">
-                      <button type="button" id="reviewBtn" class="btn" style="background:var(--brand-gold); color:#fff; padding:12px 34px; border-radius:var(--radius-sm); font-weight:600;">Review Request <i class="bi bi-arrow-right ms-1"></i></button>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="step-review" style="display:none;">
-                  <h3 class="fw-bold mb-3" style="font-family:'Montserrat'; font-size:18px;"><i class="bi bi-clipboard2-check me-2" style="color:var(--brand-gold);"></i>Review Your Request</h3>
-                  <p class="text-muted small mb-3">Please confirm the details below before submitting. You can go back to make changes.</p>
-                  <div class="review-summary">
-                    <dl class="row m-0">
-                      <div class="col-md-6"><dt>Service</dt><dd id="rv-service">&mdash;</dd></div>
-                      <div class="col-md-6" id="rv-type-wrap" style="display:none;"><dt>Type of Space</dt><dd id="rv-type">&mdash;</dd></div>
-                      <div class="col-md-6"><dt>Name</dt><dd id="rv-name">&mdash;</dd></div>
-                      <div class="col-md-6"><dt>Email</dt><dd id="rv-email">&mdash;</dd></div>
-                      <div class="col-md-6"><dt>Phone</dt><dd id="rv-phone">&mdash;</dd></div>
-                      <div class="col-md-6"><dt>Preferred Date</dt><dd id="rv-date">&mdash;</dd></div>
-                      <div class="col-md-6"><dt>Service Area</dt><dd id="rv-area">&mdash;</dd></div>
-                      <div class="col-12"><dt>Address</dt><dd id="rv-address">&mdash;</dd></div>
-                      <div class="col-12"><dt>Service Details</dt><dd id="rv-details">&mdash;</dd></div>
-                    </dl>
-                  </div>
-                  <div class="text-center mt-4">
-                    <div class="loading mb-3">Sending...</div>
-                    <p class="small text-muted mb-3 legal-consent">By submitting this request you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>. <span>No payment is taken on this website.</span></p>
-                    <div class="error-message mb-3"></div>
-                    <div class="sent-message mb-3">Your request has been received.</div>
-                    <button type="button" id="editBtn" class="btn btn-outline-dark me-2" style="padding:12px 28px; border-radius:var(--radius-sm);"><i class="bi bi-pencil me-1"></i> Edit</button>
-                    <button type="submit" class="btn" style="background:var(--brand-gold); color:#fff; padding:12px 34px; border-radius:var(--radius-sm); font-weight:600;">Confirm &amp; Submit</button>
-                  </div>
-                </div>
-              </form>
+        <form action="forms/booking.php" method="post" class="php-email-form" enctype="multipart/form-data" id="bookingForm">
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="step-details">
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="serviceSelect">Service</label>
+                <select name="service" id="serviceSelect" required>
+                  <option value="">Choose a service…</option>
+                  <option value="cleaning">Professional Cleaning</option>
+                  <option value="medical_courier">Medical Courier</option>
+                  <option value="nemt">Non-Emergency Transport (NEMT)</option>
+                </select>
+              </div>
+              <div class="field field--full" id="cleaningTypeWrap">
+                <label for="cleaningTypeSelect">Type of space</label>
+                <select name="cleaning_type" id="cleaningTypeSelect">
+                  <option value="">Select a type…</option>
+                  <option value="homes">Homes &amp; Residential Buildings</option>
+                  <option value="malls">Shopping Malls</option>
+                  <option value="schools">Schools</option>
+                  <option value="hospitals">Hospitals</option>
+                  <option value="post_construction">Post-Construction Sites</option>
+                  <option value="other">Other Similar Spaces</option>
+                </select>
+              </div>
+              <div class="field"><label for="b-name">Full name</label><input id="b-name" type="text" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="b-email">Email</label><input id="b-email" type="email" name="email" autocomplete="email" required></div>
+              <div class="field"><label for="b-phone">Phone</label><input id="b-phone" type="tel" name="phone" autocomplete="tel" required></div>
+              <div class="field"><label for="b-date">Preferred date</label><input id="b-date" type="date" name="preferred_date"></div>
+              <div class="field">
+                <label for="areaSelect">City</label>
+                <select name="area" id="areaSelect">
+                  <option value="">Select your city…</option>
+                  <option value="vancouver">Vancouver</option><option value="surrey">Surrey</option><option value="delta">Delta</option><option value="burnaby">Burnaby</option><option value="coquitlam">Coquitlam</option><option value="port-coquitlam">Port Coquitlam</option><option value="port-moody">Port Moody</option><option value="maple-ridge">Maple Ridge</option><option value="langley">Langley</option>
+                  <option value="other">Other / Not Listed</option>
+                </select>
+              </div>
+              <div class="field"><label for="b-address">Address</label><input id="b-address" type="text" name="address" placeholder="Street address, city" autocomplete="street-address"></div>
+              <div class="field field--full"><label for="b-details">Details</label><textarea id="b-details" name="details" rows="5" placeholder="Describe the space, the delivery or the trip, and any timing constraints." required></textarea></div>
+              <div class="field field--full">
+                <label for="b-files">Photos or documents <small>(optional)</small></label>
+                <input id="b-files" type="file" name="attachment[]" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/jpeg,image/png,image/webp,application/pdf">
+              </div>
+            </div>
+            <div class="form-foot">
+              <span class="consent">You can check everything on the next step before sending.</span>
+              <button type="button" id="reviewBtn" class="btn btn--dark">Review my request</button>
             </div>
           </div>
 
-          <div class="col-lg-4">
-            <div class="glass-bento-card p-4" style="background:var(--brand-navy) !important;">
-              <h3 class="text-white fw-bold mb-3" style="font-family:'Montserrat'; font-size:16px;">What Happens Next</h3>
-              <div class="d-flex gap-3 mb-3"><div class="step-num" style="width:28px;height:28px;font-size:13px;">1</div><span class="text-white-50 small">We review your request and confirm scope &amp; scheduling.</span></div>
-              <div class="d-flex gap-3 mb-3"><div class="step-num" style="width:28px;height:28px;font-size:13px;">2</div><span class="text-white-50 small">A team member follows up by phone or email.</span></div>
-              <div class="d-flex gap-3 mb-3"><div class="step-num" style="width:28px;height:28px;font-size:13px;">3</div><span class="text-white-50 small">Service is scheduled and confirmed with you directly.</span></div>
-              <div class="mt-3 pt-3 border-top" style="border-color:rgba(255,255,255,.1)!important;">
-                <span class="d-block text-white-50" style="font-size:11px; text-transform:uppercase;">Need it urgently?</span>
-                <span class="text-white small">Call +1 (506) 269-8433</span>
+          <div id="step-review" style="display:none">
+            <div class="form-intro"><h2>Check your request</h2><p>Go back to change anything before you send it.</p></div>
+            <dl class="summary">
+              <div><dt>Service</dt><dd id="rv-service">—</dd></div>
+              <div id="rv-type-wrap"><dt>Type of space</dt><dd id="rv-type">—</dd></div>
+              <div><dt>Name</dt><dd id="rv-name">—</dd></div>
+              <div><dt>Email</dt><dd id="rv-email">—</dd></div>
+              <div><dt>Phone</dt><dd id="rv-phone">—</dd></div>
+              <div><dt>Preferred date</dt><dd id="rv-date">—</dd></div>
+              <div><dt>City</dt><dd id="rv-area">—</dd></div>
+              <div><dt>Address</dt><dd id="rv-address">—</dd></div>
+              <div class="full"><dt>Details</dt><dd id="rv-details">—</dd></div>
+            </dl>
+            <div class="loading">Sending…</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your request has been received.</div>
+            <div class="form-foot">
+              <p class="consent">By sending this request you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>. No payment is taken on this website.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" id="editBtn" class="btn btn--line">Edit</button>
+                <button type="submit" class="btn btn--dark">Send my request</button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-<!-- ============================================================
-     MAHE'S SERVICES — SHARED FOOTER
-     Source of truth; duplicated per page until PHP migration.
-     Contact details below are PLACEHOLDERS — the corporate profile
-     PDF does not supply a phone number, email, or street address
-     (only "British Columbia, Canada"). Replace before launch.
-     data-i18n="key" attributes are picked up by assets/js/i18n.js.
-============================================================= -->
-<footer id="footer" class="footer dark-background">
-
-  <div class="container footer-top">
-    <div class="row gy-4 justify-content-between">
-
-      <div class="col-lg-4 col-md-6 footer-about">
-        <a href="index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-          <img loading="lazy" decoding="async" src="assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
-          <span class="sitename">MAHE'S <span>SERVICES</span></span>
-        </a>
-        <p class="mt-3 mb-0" style="color:#B9C6D2; font-size:14px; line-height:1.7; max-width:320px;" data-i18n="footer.about">
-          A British Columbia multi-service company providing professional cleaning, medical courier,
-          and non-emergency medical transportation to businesses, healthcare organizations,
-          and public institutions.
-        </p>
-        <div class="footer-contact pt-3">
-          <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong data-i18n="footer.region_label">Region:</strong> <span data-i18n="footer.region_value">Metro Vancouver &amp; Fraser Valley, BC</span></p>
-          <p class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><strong data-i18n="footer.phone_label">Phone:</strong> <span>+1 (506) 269-8433</span></p>
-          <p class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><strong data-i18n="footer.email_label">Email:</strong> <span>mahesservices@gmail.com</span></p>
-          <p class="mb-3"><i class="bi bi-patch-check-fill text-gold me-2"></i><strong data-i18n="footer.reg_label">Business Registration:</strong> FM1071979 &middot; <span data-i18n="footer.certs">TDG &amp; WHMIS Certified</span></p>
-        </div>
+        </form>
       </div>
 
-      <div class="col-lg-2 col-md-6 footer-links">
-        <h4 data-i18n="footer.company">Company</h4>
+      <aside class="aside">
+        <div>
+          <h3>What happens next</h3>
+          <ol>
+            <li>We read your request and check the scope and the schedule.</li>
+            <li>Someone from our team calls or emails you.</li>
+            <li>The service is booked and confirmed with you.</li>
+          </ol>
+        </div>
+        <ul class="contact-list">
+          <li><small>Urgent? Call us</small><a href="tel:+15062698433">+1 (506) 269-8433</a></li>
+          <li><small>Email</small><a href="mailto:mahesservices@gmail.com">mahesservices@gmail.com</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="./" class="brand"><img src="./assets/img/icons/icon-96.png" alt="" width="40" height="40"><span>MAHE'S SERVICES</span></a>
+        <p>Professional cleaning, medical courier and non-emergency medical transport in Metro Vancouver and the Fraser Valley.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Services</h4>
         <ul>
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
-          <li><a href="reviews.html" data-i18n="nav.reviews">Reviews</a></li>
-          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
-        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="./services/professional-cleaning.html">Professional cleaning</a></li>
+          <li><a href="./services/logistics.html#courier">Medical courier</a></li>
+          <li><a href="./services/logistics.html#nemt">Non-emergency transport</a></li>
+          <li><a href="./booking.html">Book a service</a></li>
         </ul>
       </div>
-
-      <div class="col-lg-3 col-md-6 footer-links">
-        <h4 data-i18n="footer.divisions">Our Services</h4>
+      <div class="footer__col">
+        <h4>Company</h4>
         <ul>
-          <li><a href="services/professional-cleaning.html" data-i18n="nav.cleaning">Professional Cleaning</a></li>
-          <li><a href="services/logistics.html#medical-courier" data-i18n="footer.medical_courier">Medical Courier</a></li>
-          <li><a href="services/logistics.html#nemt" data-i18n="footer.nemt">Non-Emergency Transport (NEMT)</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./reviews.html">Reviews</a></li>
+          <li><a href="./careers.html">Careers</a></li>
+          <li><a href="./contact.html">Contact</a></li>
         </ul>
       </div>
-
-      <div class="col-lg-3 col-md-6 footer-links footer-cta-block">
-        <h4 data-i18n="footer.need_service">Need a Service?</h4>
-        <p class="cta-desc" data-i18n="footer.need_service_desc">Tell us what you need and we'll route your request to the right team.</p>
-        <a href="booking.html" class="footer-btn-cta mt-1" data-i18n="nav.book">Book a Service</a>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15062698433">+1 (506) 269-8433</a></li>
+          <li><a href="mailto:mahesservices@gmail.com">mahesservices@gmail.com</a></li>
+          <li>BC registration FM1071979</li>
+          <li>TDG &amp; WHMIS certified</li>
+        </ul>
       </div>
-
+    </div>
+    <p class="footer__areas"><strong>Areas we serve</strong>Vancouver · Surrey · Delta · Burnaby · Coquitlam · Port Coquitlam · Port Moody · Maple Ridge · Langley</p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> MAHE'S SERVICES</span>
+      <nav aria-label="Legal">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./cookies.html">Cookies</a>
+        <a href="./terms.html">Terms</a>
+        <a href="/admin/" rel="nofollow" data-i18n="footer.staff_login">Staff login</a>
+      </nav>
     </div>
   </div>
-
-  <div class="container footer-areas-row">
-    <h4 data-i18n="footer.areas">Areas We Serve</h4>
-    <div class="footer-areas-list"><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Vancouver</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Surrey</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Delta</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Burnaby</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Moody</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Maple Ridge</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Langley</span></div>
-  </div>
-
-  <div class="container copyright text-center mt-4">
-    <p>© Copyright <strong class="px-1 sitename">MAHE'S SERVICES</strong> <span data-i18n="footer.rights">All Rights Reserved</span></p>
-    <p class="footer-legal" style="font-size:13px;margin:6px 0 0;"><a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &middot; <a href="cookies.html" style="color:inherit;text-decoration:underline;">Cookie Notice</a> &middot; <a href="terms.html" style="color:inherit;text-decoration:underline;">Terms &amp; Conditions</a> &middot; <a href="/admin/" rel="nofollow" style="color:inherit;text-decoration:underline;white-space:nowrap;"><i class="bi bi-lock-fill" aria-hidden="true"></i> <span data-i18n="footer.staff_login">Staff Login</span></a></p>
-    <div class="credits" data-i18n="footer.credits">
-      Professional Cleaning &middot; Medical Courier &middot; Non-Emergency Transport (NEMT)
-    </div>
-  </div>
-
 </footer>
 
+<script src="assets/vendor/php-email-form/validate.js"></script>
+<script src="assets/js/i18n.js?v=mxx6dkk4"></script>
+<script src="assets/js/site.js?v=mxx6dkk4"></script>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+<script>
+  // Show "Type of space" only for cleaning; pre-fill service / type from ?service= & ?type=
+  (function () {
+    var select = document.getElementById('serviceSelect');
+    var typeWrap = document.getElementById('cleaningTypeWrap');
+    var typeSelect = document.getElementById('cleaningTypeSelect');
+    if (!select || !typeWrap) return;
+    function sync() { typeWrap.style.display = select.value === 'cleaning' ? '' : 'none'; }
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('service')) select.value = params.get('service');
+    if (params.get('type') && typeSelect) typeSelect.value = params.get('type');
+    sync();
+    select.addEventListener('change', sync);
+  })();
 
-  <!-- Mobile-only sticky call/book bar — kept out of the tab order on
-       desktop (d-md-none) since the header's "Book Service" button and
-       phone link already cover larger screens. -->
-  <div class="mobile-sticky-bar d-md-none" role="navigation" aria-label="Quick actions">
-    <a href="tel:+15062698433"><i class="bi bi-telephone-fill" aria-hidden="true"></i> <span data-i18n="nav.call">Call</span></a>
-    <a href="careers.html"><i class="bi bi-briefcase" aria-hidden="true"></i> <span data-i18n="nav.join_team">Join the Team</span></a>
-    <a href="booking.html" class="msb-cta"><i class="bi bi-calendar-check" aria-hidden="true"></i> <span data-i18n="nav.book">Book Service</span></a>
-  </div>
-
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Scroll back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
-  <div id="preloader"></div>
-
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js"></script>
-
-  <script>
-    // Toggle the "Type of Space" field on/off depending on whether
-    // Professional Cleaning is selected, and pre-fill service/type from
-    // ?service= and ?type= query params (used by the clickable cleaning
-    // type cards and logistics cards on the service pages).
-    (function() {
-      const select = document.getElementById('serviceSelect');
-      const typeWrap = document.getElementById('cleaningTypeWrap');
-      const typeSelect = document.getElementById('cleaningTypeSelect');
-      if (!select || !typeWrap) return;
-
-      function syncTypeVisibility() {
-        typeWrap.style.display = select.value === 'cleaning' ? 'block' : 'none';
-      }
-
-      const params = new URLSearchParams(window.location.search);
-      const service = params.get('service');
-      if (service) select.value = service;
-      const type = params.get('type');
-      if (type && typeSelect) typeSelect.value = type;
-      syncTypeVisibility();
-
-      select.addEventListener('change', syncTypeVisibility);
-    })();
-
-    // Two-step booking flow: fill details -> review a plain-language
-    // summary -> confirm & submit. Purely client-side gating in front
-    // of the same single POST to forms/booking.php — no extra requests.
-    (function() {
-      const form = document.getElementById('bookingForm');
-      const stepDetails = document.getElementById('step-details');
-      const stepReview = document.getElementById('step-review');
-      const progress = document.getElementById('bookingProgress');
-      const reviewBtn = document.getElementById('reviewBtn');
-      const editBtn = document.getElementById('editBtn');
-      if (!form || !stepDetails || !stepReview) return;
-
-      const serviceLabels = {
-        cleaning: 'Professional Cleaning',
-        medical_courier: 'Medical Courier',
-        nemt: 'Non-Emergency Transport (NEMT)'
-      };
-      const cleaningTypeLabels = {
-        homes: 'Homes & Residential Buildings',
-        malls: 'Shopping Malls',
-        schools: 'Schools',
-        hospitals: 'Hospitals',
-        post_construction: 'Post-Construction Sites',
-        other: 'Other Similar Spaces'
-      };
-
-      function setStep(n) {
-        progress.querySelectorAll('.bp-step').forEach(el => {
-          const s = parseInt(el.dataset.step, 10);
-          el.classList.toggle('active', s === n);
-          el.classList.toggle('done', s < n);
-        });
-      }
-
-      function fill(id, value, fallback) {
-        document.getElementById(id).textContent = (value && value.trim()) ? value : (fallback || '—');
-      }
-
-      reviewBtn.addEventListener('click', () => {
-        if (!form.reportValidity()) return; // native required-field validation first
-        const f = new FormData(form);
-        fill('rv-service', serviceLabels[f.get('service')] || f.get('service'));
-        const typeWrap = document.getElementById('rv-type-wrap');
-        if (f.get('service') === 'cleaning' && f.get('cleaning_type')) {
-          typeWrap.style.display = 'block';
-          fill('rv-type', cleaningTypeLabels[f.get('cleaning_type')] || f.get('cleaning_type'));
-        } else {
-          typeWrap.style.display = 'none';
-        }
-        fill('rv-name', f.get('name'));
-        fill('rv-email', f.get('email'));
-        fill('rv-phone', f.get('phone'));
-        fill('rv-date', f.get('preferred_date'), 'Not specified');
-        const areaSelect = document.getElementById('areaSelect');
-        const areaText = areaSelect.options[areaSelect.selectedIndex] ? areaSelect.options[areaSelect.selectedIndex].text : '';
-        fill('rv-area', areaSelect.value ? areaText : '', 'Not specified');
-        fill('rv-address', f.get('address'), 'Not specified');
-        fill('rv-details', f.get('details'));
-        stepDetails.style.display = 'none';
-        stepReview.style.display = 'block';
-        setStep(2);
-        stepReview.scrollIntoView({behavior:'smooth', block:'start'});
+  // Two steps: details -> review -> one POST to forms/booking.php
+  (function () {
+    var form = document.getElementById('bookingForm');
+    var stepDetails = document.getElementById('step-details');
+    var stepReview = document.getElementById('step-review');
+    var progress = document.getElementById('bookingProgress');
+    var reviewBtn = document.getElementById('reviewBtn');
+    var editBtn = document.getElementById('editBtn');
+    if (!form || !stepDetails || !stepReview) return;
+    var serviceLabels = { cleaning: 'Professional Cleaning', medical_courier: 'Medical Courier', nemt: 'Non-Emergency Transport (NEMT)' };
+    function setStep(n) {
+      progress.querySelectorAll('.bp-step').forEach(function (el) {
+        var s = parseInt(el.dataset.step, 10);
+        el.classList.toggle('active', s === n);
+        el.classList.toggle('done', s < n);
       });
-
-      editBtn.addEventListener('click', () => {
-        stepReview.style.display = 'none';
-        stepDetails.style.display = 'block';
-        setStep(1);
-        stepDetails.scrollIntoView({behavior:'smooth', block:'start'});
-      });
-    })();
-  </script>
-
+    }
+    function fill(id, value, fallback) {
+      document.getElementById(id).textContent = (value && String(value).trim()) ? value : (fallback || '—');
+    }
+    function optText(sel) { return sel.value && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : ''; }
+    reviewBtn.addEventListener('click', function () {
+      if (!form.reportValidity()) return;
+      var f = new FormData(form);
+      fill('rv-service', serviceLabels[f.get('service')] || optText(document.getElementById('serviceSelect')));
+      var tw = document.getElementById('rv-type-wrap');
+      if (f.get('service') === 'cleaning' && f.get('cleaning_type')) {
+        tw.style.display = '';
+        fill('rv-type', optText(document.getElementById('cleaningTypeSelect')));
+      } else {
+        tw.style.display = 'none';
+      }
+      fill('rv-name', f.get('name'));
+      fill('rv-email', f.get('email'));
+      fill('rv-phone', f.get('phone'));
+      fill('rv-date', f.get('preferred_date'), 'Not specified');
+      fill('rv-area', optText(document.getElementById('areaSelect')), 'Not specified');
+      fill('rv-address', f.get('address'), 'Not specified');
+      fill('rv-details', f.get('details'));
+      stepDetails.style.display = 'none';
+      stepReview.style.display = 'block';
+      setStep(2);
+      progress.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    editBtn.addEventListener('click', function () {
+      stepReview.style.display = 'none';
+      stepDetails.style.display = 'block';
+      setStep(1);
+      progress.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>
 </body>
 </html>

@@ -43,573 +43,169 @@
   <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#14213A">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="../assets/css/main.css?v=20261020" rel="stylesheet">
-
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="../assets/css/site.css?v=mxx6dkk4" rel="stylesheet">
 </head>
-<body class="index-page">
-
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- ============================================================
-     MAHE'S SERVICES — SHARED HEADER
-     This file is the source of truth for the site nav. It is
-     duplicated into every page for now (static HTML). When this
-     project migrates to PHP, replace the duplicated block in each
-     page with: <?php include __DIR__ . '/includes/header.php'; ?>
-     PATHS BELOW ARE ROOT-RELATIVE — pages inside /services/ use
-     the ".." prefixed version (see header note in those files).
-     data-i18n="key" attributes are picked up by assets/js/i18n.js
-     for the EN/FR language switcher.
-============================================================= -->
-<header id="header" class="header d-flex align-items-center sticky-top">
-  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-    <a href="../index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-      <img src="../assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES logo" style="height: 45px; width: auto; margin-right: 10px;">
-      <h1 class="sitename" style="display: inline-block; vertical-align: middle; margin: 0;">MAHE'S <br> <span>SERVICES</span></h1>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a href="../" class="brand" aria-label="MAHE'S SERVICES, home">
+      <img src="../assets/img/icons/icon-96.png" alt="" width="40" height="40">
+      <span>MAHE'S SERVICES</span>
     </a>
-
-    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
-      <ul>
-        <li><a href="../index.html" class="" data-i18n="nav.home">Home</a></li>
-        <li><a href="../about.html" class="" data-i18n="nav.about">About Us</a></li>
-        <li class="dropdown"><a href="../services/index.html" class="active"><span data-i18n="nav.services">Our Services</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-          <ul>
-            <li><a href="../services/professional-cleaning.html"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> <span data-i18n="nav.cleaning">Professional Cleaning</span></a></li>
-            <li><a href="../services/logistics.html"><i class="bi bi-truck" aria-hidden="true"></i> <span data-i18n="nav.logistics">Logistics (Medical Courier &amp; NEMT)</span></a></li>
-          </ul>
-        </li>
-        <li><a href="../reviews.html" class="" data-i18n="nav.reviews">Reviews</a></li>
-        <li><a href="../contact.html" class="" data-i18n="nav.contact">Contact</a></li>
-      </ul>
-      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <div class="nav__group is-active">
+        <button type="button" aria-expanded="false" aria-controls="nav-services"><span data-i18n="nav.services">Services</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav__menu" id="nav-services">
+          <a href="../services/professional-cleaning.html"><strong>Professional cleaning</strong><small>Homes, businesses, healthcare, post-construction</small></a>
+          <a href="../services/logistics.html"><strong>Medical courier &amp; NEMT</strong><small>Deliveries and non-emergency patient transport</small></a>
+          <a href="../services/index.html"><strong>All services</strong><small>Overview of both divisions</small></a>
+        </div>
+      </div>
+      <a href="../about.html" data-i18n="nav.about">About</a>
+      <a href="../reviews.html" data-i18n="nav.reviews">Reviews</a>
+      <a href="../careers.html" data-i18n="nav.careers">Careers</a>
+      <a href="../contact.html" data-i18n="nav.contact">Contact</a>
+      <a href="../booking.html" class="btn btn--dark nav__cta" data-i18n="nav.book">Book a service</a>
     </nav>
-
-    <div class="header-actions d-flex align-items-center">
-      <div class="lang-switcher d-flex align-items-center me-3" role="group" aria-label="Language / Langue">
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language / Langue">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
       </div>
-      <div class="header-social-links d-none d-sm-flex align-items-center me-3">
-        <a href="#" title="Facebook" aria-label="MAHE'S SERVICES on Facebook" class="facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-        <a href="#" title="Instagram" aria-label="MAHE'S SERVICES on Instagram" class="instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-        <a href="#" title="LinkedIn" aria-label="MAHE'S SERVICES on LinkedIn" class="linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-      </div>
-      <a href="../booking.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.book">Book Service</a>
-      <a href="../careers.html" class="btn-cta d-none d-md-inline-block" data-i18n="nav.join_team" style="background:transparent; border:1.5px solid var(--brand-navy, #1A2B48); color:var(--brand-navy, #1A2B48); margin-left:8px;">Join the Team</a>
+      <a href="../booking.html" class="btn btn--dark btn--sm" data-i18n="nav.book">Book a service</a>
+      <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
     </div>
-
   </div>
 </header>
 
-
-  <main class="main" id="main-content">
-
-    <section class="dynamic-hero" style="background: linear-gradient(rgba(11,18,38,.22),rgba(11,18,38,.5)), url('../assets/img/cleaning/cleaning-hero.jpg') center/cover;">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-8">
-            <span style="color: var(--brand-gold-light); letter-spacing: 3px; font-weight: 600; text-transform: uppercase; font-size:12px; text-shadow:0 1px 6px rgba(0,0,0,.6);">MAHE'S SERVICES Division</span>
-            <h1 class="fw-bold mt-2" style="font-family: 'Montserrat', sans-serif; font-size: 34px; color: #ffffff; text-shadow:0 2px 14px rgba(0,0,0,.65);">Professional Cleaning</h1>
-            <p class="mt-2 mb-4" style="max-width:560px; color:rgba(255,255,255,.92); text-shadow:0 1px 8px rgba(0,0,0,.55);">MAHE'S CLEANING is the specialized cleaning division of MAHE'S SERVICES, creating clean, healthy and safe environments through efficient, professional service delivery.</p>
-            <div class="d-flex gap-3 flex-wrap">
-              <a href="../booking.html?service=cleaning" class="btn" style="background:var(--brand-gold); color:#fff; border-radius:var(--radius-sm); padding:11px 26px; font-weight:600;">Book This Service</a>
-              <a href="../contact.html" class="btn btn-outline-light" style="border-radius:var(--radius-sm); border-color:var(--brand-gold); padding:11px 26px;">Ask a Question</a>
-            </div>
-          </div>
-          <div class="col-lg-4 text-center d-none d-lg-block">
-            <div class="div-icon mx-auto" style="background:rgba(197,160,72,.15); color:var(--brand-gold); width:110px; height:110px; font-size:44px;"><i class="bi bi-house-heart-fill"></i></div>
-          </div>
-        </div>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap reveal">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="index.html">Services</a><span aria-hidden="true">/</span><span>Cleaning</span></nav>
+      <h1 class="h-xl">Professional cleaning</h1>
+      <p class="lead">One-time or recurring cleaning for homes, businesses and public buildings, on a schedule that suits you: day, evening, night or weekend.</p>
+      <div class="page-hero__actions">
+        <a href="../booking.html?service=cleaning" class="btn btn--dark">Book a cleaning</a>
+        <a href="../contact.html" class="btn btn--line">Ask a question</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <nav aria-label="breadcrumb" class="py-2" style="background:#f8f6f1;">
-      <div class="container"><ol class="breadcrumb m-0 small">
-        <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none">Home</a></li>
-        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Services</a></li>
-        <li class="breadcrumb-item active">Professional Cleaning</li>
-      </ol></div>
-    </nav>
+  <div class="wrap reveal"><img class="banner-img" src="../assets/img/cleaning/cleaning-commercial-office.jpg" alt="Office cleaning" width="1400" height="600"></div>
 
-    <section class="py-5 bg-white">
-      <div class="container">
-        <div class="section-title text-center mb-5" data-aos="fade-up">
-          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;" data-i18n="cleaning.types_eyebrow">Types of Spaces We Clean</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;" data-i18n="cleaning.types_title">Choose the Type of Space to Book</h2>
-          <p class="text-muted mt-2 mb-0">Tap a card below to jump straight into a pre-filled booking request for that type of cleaning.</p>
-        </div>
-        
-        <div class="row g-3 justify-content-center">
-          <div class="col-md-4" data-aos="fade-up">
-            <a href="../booking.html?service=cleaning&amp;type=homes" class="text-decoration-none">
-              <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border text-center overflow-hidden" style="transition:var(--transition);" onmouseover="this.style.borderColor='var(--brand-gold)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='#dee2e6'; this.style.transform='none';">
-                <div class="img-zoom-wrapper"><img loading="lazy" decoding="async" src="../assets/img/cleaning/cleaning-residential-window.jpg" class="w-100" style="height:160px; object-fit:cover;" alt="Homes &amp; Residential Buildings"></div>
-                <div class="p-4">
-                <h4 class="fw-bold" style="font-family:'Montserrat'; font-size:17px; color:var(--heading-color);">Homes &amp; Residential Buildings</h4>
-                <p class="text-muted small mb-2">Houses, apartments, condominiums and rental properties &mdash; one-time or recurring.</p>
-                <span class="small fw-bold" style="color:var(--brand-gold);">Book This <i class="bi bi-arrow-right"></i></span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <a href="../booking.html?service=cleaning&amp;type=malls" class="text-decoration-none">
-              <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border text-center overflow-hidden" style="transition:var(--transition);" onmouseover="this.style.borderColor='var(--brand-gold)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='#dee2e6'; this.style.transform='none';">
-                <div class="img-zoom-wrapper"><img loading="lazy" decoding="async" src="../assets/img/cleaning/cleaning-commercial-office.jpg" class="w-100" style="height:160px; object-fit:cover;" alt="Shopping Malls"></div>
-                <div class="p-4">
-                <h4 class="fw-bold" style="font-family:'Montserrat'; font-size:17px; color:var(--heading-color);">Shopping Malls</h4>
-                <p class="text-muted small mb-2">Common areas, entryways, washrooms and high-traffic retail spaces.</p>
-                <span class="small fw-bold" style="color:var(--brand-gold);">Book This <i class="bi bi-arrow-right"></i></span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <a href="../booking.html?service=cleaning&amp;type=schools" class="text-decoration-none">
-              <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border text-center overflow-hidden" style="transition:var(--transition);" onmouseover="this.style.borderColor='var(--brand-gold)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='#dee2e6'; this.style.transform='none';">
-                <div class="img-zoom-wrapper"><img loading="lazy" decoding="async" src="../assets/img/cleaning/cleaning-residential-hallway.jpg" class="w-100" style="height:160px; object-fit:cover;" alt="Schools"></div>
-                <div class="p-4">
-                <h4 class="fw-bold" style="font-family:'Montserrat'; font-size:17px; color:var(--heading-color);">Schools</h4>
-                <p class="text-muted small mb-2">Classrooms, hallways, gymnasiums and shared spaces at schools, colleges and universities.</p>
-                <span class="small fw-bold" style="color:var(--brand-gold);">Book This <i class="bi bi-arrow-right"></i></span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <a href="../booking.html?service=cleaning&amp;type=hospitals" class="text-decoration-none">
-              <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border text-center overflow-hidden" style="transition:var(--transition);" onmouseover="this.style.borderColor='var(--brand-gold)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='#dee2e6'; this.style.transform='none';">
-                <div class="img-zoom-wrapper"><img loading="lazy" decoding="async" src="../assets/img/cleaning/cleaning-hospital-facility.jpg" class="w-100" style="height:160px; object-fit:cover;" alt="Hospitals"></div>
-                <div class="p-4">
-                <h4 class="fw-bold" style="font-family:'Montserrat'; font-size:17px; color:var(--heading-color);">Hospitals</h4>
-                <p class="text-muted small mb-2">Healthcare-grade cleaning for hospitals, medical clinics and rehabilitation facilities.</p>
-                <span class="small fw-bold" style="color:var(--brand-gold);">Book This <i class="bi bi-arrow-right"></i></span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <a href="../booking.html?service=cleaning&amp;type=post_construction" class="text-decoration-none">
-              <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border text-center overflow-hidden" style="transition:var(--transition);" onmouseover="this.style.borderColor='var(--brand-gold)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='#dee2e6'; this.style.transform='none';">
-                <div class="img-zoom-wrapper"><img loading="lazy" decoding="async" src="../assets/img/cleaning/cleaning-post-construction-deep-clean.jpg" class="w-100" style="height:160px; object-fit:cover;" alt="Post-Construction Sites"></div>
-                <div class="p-4">
-                <h4 class="fw-bold" style="font-family:'Montserrat'; font-size:17px; color:var(--heading-color);">Post-Construction Sites</h4>
-                <p class="text-muted small mb-2">End-of-construction cleaning &mdash; dust and debris removal, surface, window and floor prep before occupancy.</p>
-                <span class="small fw-bold" style="color:var(--brand-gold);">Book This <i class="bi bi-arrow-right"></i></span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <a href="../booking.html?service=cleaning&amp;type=other" class="text-decoration-none">
-              <div class="bento-card h-100 p-0 bg-white rounded shadow-sm border text-center overflow-hidden" style="transition:var(--transition);" onmouseover="this.style.borderColor='var(--brand-gold)'; this.style.transform='translateY(-4px)';" onmouseout="this.style.borderColor='#dee2e6'; this.style.transform='none';">
-                <div class="img-zoom-wrapper"><img loading="lazy" decoding="async" src="../assets/img/cleaning/cleaning-hero.jpg" class="w-100" style="height:160px; object-fit:cover;" alt="Other Similar Spaces"></div>
-                <div class="p-4">
-                <h4 class="fw-bold" style="font-family:'Montserrat'; font-size:17px; color:var(--heading-color);">Other Similar Spaces</h4>
-                <p class="text-muted small mb-2">Offices, restaurants, government and municipal facilities, and other spaces not listed above.</p>
-                <span class="small fw-bold" style="color:var(--brand-gold);">Book This <i class="bi bi-arrow-right"></i></span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
+  <section class="section" id="types">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 class="h-lg">What do you need cleaned?</h2>
+        <p class="lead">Pick a type of space to start a booking with it already selected.</p>
       </div>
-    </section>
-
-    <section class="py-5 bg-white">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            
-            <span style="color: var(--brand-gold); font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Division Overview</span>
-            <h2 class="fw-bold text-navy mt-1 mb-4" style="font-family: 'Montserrat'; font-size: 28px;">Excellence Through Professional Cleaning</h2>
-            <p class="text-muted" style="line-height:1.85;">We provide professional cleaning for homes and residential buildings, shopping malls, schools, hospitals, post-construction sites, and other similar spaces &mdash; tailored to the specific requirements of each client. Every cleaning program is customized to meet each client's operational requirements, guided by five core principles: Safety, Quality, Professionalism, Reliability and Customer Satisfaction.</p>
-            <p class="text-muted" style="line-height:1.85;">Cleaning schedules are flexible &mdash; daily, weekly, bi-weekly or monthly, with daytime, evening, overnight or weekend service &mdash; developed jointly with the client to minimize operational interruptions.</p>
-    
-          </div>
-        </div>
+      <div class="tiles reveal">
+        <a class="tile" href="../booking.html?service=cleaning&amp;type=homes"><strong>Homes</strong><span>Houses, apartments, condos and rentals, including move-in and move-out.</span><em>Book</em></a>
+        <a class="tile" href="../booking.html?service=cleaning&amp;type=malls"><strong>Shopping malls</strong><span>Entrances, common areas, washrooms and busy retail spaces.</span><em>Book</em></a>
+        <a class="tile" href="../booking.html?service=cleaning&amp;type=schools"><strong>Schools</strong><span>Classrooms, hallways, gyms and cafeterias.</span><em>Book</em></a>
+        <a class="tile" href="../booking.html?service=cleaning&amp;type=hospitals"><strong>Healthcare</strong><span>Hospitals, clinics, labs and rehab centres, with infection-prevention methods.</span><em>Book</em></a>
+        <a class="tile" href="../booking.html?service=cleaning&amp;type=post_construction"><strong>Post-construction</strong><span>Dust and debris removal, windows and floors, final clean before move-in.</span><em>Book</em></a>
+        <a class="tile" href="../booking.html?service=cleaning&amp;type=other"><strong>Something else</strong><span>Offices, restaurants, government buildings and more.</span><em>Book</em></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="py-5 light-background">
-      <div class="container">
-        <div class="section-title text-center mb-5" data-aos="fade-up">
-          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">What's Included</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">Our Cleaning Categories</h2>
-        </div>
-        <div class="row g-3">
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="d-flex gap-3 p-3 rounded h-100" style="background:#f8f6f1;">
-              <i class="bi bi-check2-circle fs-4 flex-shrink-0" style="color:var(--brand-gold);"></i>
-              <div><span class="fw-bold small d-block" style="font-family:'Montserrat';">Homes &amp; Residential Buildings</span><span class="text-muted small">Houses, apartments, condominiums, rental properties and private residences &mdash; one-time or recurring.</span></div>
-            </div>
-          </div>
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="d-flex gap-3 p-3 rounded h-100" style="background:#f8f6f1;">
-              <i class="bi bi-check2-circle fs-4 flex-shrink-0" style="color:var(--brand-gold);"></i>
-              <div><span class="fw-bold small d-block" style="font-family:'Montserrat';">Shopping Malls</span><span class="text-muted small">Common areas, entryways, washrooms and high-traffic retail spaces kept presentable throughout the day.</span></div>
-            </div>
-          </div>
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="d-flex gap-3 p-3 rounded h-100" style="background:#f8f6f1;">
-              <i class="bi bi-check2-circle fs-4 flex-shrink-0" style="color:var(--brand-gold);"></i>
-              <div><span class="fw-bold small d-block" style="font-family:'Montserrat';">Schools</span><span class="text-muted small">Classrooms, hallways, gymnasiums, cafeterias and shared spaces at schools, colleges and universities.</span></div>
-            </div>
-          </div>
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="d-flex gap-3 p-3 rounded h-100" style="background:#f8f6f1;">
-              <i class="bi bi-check2-circle fs-4 flex-shrink-0" style="color:var(--brand-gold);"></i>
-              <div><span class="fw-bold small d-block" style="font-family:'Montserrat';">Hospitals</span><span class="text-muted small">Medical clinics, dental clinics, laboratories, rehabilitation centres and hospital facilities, adapted for infection prevention.</span></div>
-            </div>
-          </div>
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="d-flex gap-3 p-3 rounded h-100" style="background:#f8f6f1;">
-              <i class="bi bi-check2-circle fs-4 flex-shrink-0" style="color:var(--brand-gold);"></i>
-              <div><span class="fw-bold small d-block" style="font-family:'Montserrat';">Post-Construction Sites</span><span class="text-muted small">Dust removal, surface and window cleaning, floor prep, debris removal, final occupancy cleaning.</span></div>
-            </div>
-          </div>
-          <div class="col-md-6" data-aos="fade-up">
-            <div class="d-flex gap-3 p-3 rounded h-100" style="background:#f8f6f1;">
-              <i class="bi bi-check2-circle fs-4 flex-shrink-0" style="color:var(--brand-gold);"></i>
-              <div><span class="fw-bold small d-block" style="font-family:'Montserrat';">Other Similar Spaces</span><span class="text-muted small">Offices, retail stores, restaurants, government and municipal buildings, community centres and more.</span></div>
-            </div>
-          </div>
-        </div>
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="h-lg">How we work</h2><p class="lead">The same six steps on every job.</p></div>
+      <div class="cols-3 reveal">
+        <div class="mini"><h3>1. Your request</h3><p>The place, the type of cleaning, how often, and how to get in.</p></div>
+        <div class="mini"><h3>2. Site visit</h3><p>We look at the layout, the surfaces and any safety points.</p></div>
+        <div class="mini"><h3>3. Plan</h3><p>Staff, equipment, products, duration and quality checks.</p></div>
+        <div class="mini"><h3>4. Cleaning</h3><p>Our team follows our written procedures.</p></div>
+        <div class="mini"><h3>5. Inspection</h3><p>We check every task before we leave.</p></div>
+        <div class="mini"><h3>6. Follow-up</h3><p>We ask for your feedback and act on it.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="py-5 bg-white">
-      <div class="container">
-        <div class="section-title text-center mb-5" data-aos="fade-up">
-          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Our Process</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">How It Works</h2>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-          <div class="d-flex gap-3 mb-4" data-aos="fade-up">
-            <div class="step-num">1</div>
-            <div><span class="fw-bold d-block" style="font-family:'Montserrat';">Service Request</span><span class="text-muted small">We gather client information, site location, type and frequency of cleaning, access procedures and any special or safety requirements.</span></div>
-          </div>
-          <div class="d-flex gap-3 mb-4" data-aos="fade-up">
-            <div class="step-num">2</div>
-            <div><span class="fw-bold d-block" style="font-family:'Montserrat';">Site Assessment</span><span class="text-muted small">We evaluate building layout, surface types, areas needing special attention, safety hazards and equipment requirements.</span></div>
-          </div>
-          <div class="d-flex gap-3 mb-4" data-aos="fade-up">
-            <div class="step-num">3</div>
-            <div><span class="fw-bold d-block" style="font-family:'Montserrat';">Planning</span><span class="text-muted small">We determine staffing, equipment, products, estimated duration and quality control procedures.</span></div>
-          </div>
-          <div class="d-flex gap-3 mb-4" data-aos="fade-up">
-            <div class="step-num">4</div>
-            <div><span class="fw-bold d-block" style="font-family:'Montserrat';">Service Delivery</span><span class="text-muted small">Cleaning personnel perform all tasks according to MAHE'S SERVICES Standard Operating Procedures.</span></div>
-          </div>
-          <div class="d-flex gap-3 mb-4" data-aos="fade-up">
-            <div class="step-num">5</div>
-            <div><span class="fw-bold d-block" style="font-family:'Montserrat';">Quality Inspection</span><span class="text-muted small">We verify overall cleanliness, task completion, compliance with requirements and work-area safety.</span></div>
-          </div>
-          <div class="d-flex gap-3 mb-4" data-aos="fade-up">
-            <div class="step-num">6</div>
-            <div><span class="fw-bold d-block" style="font-family:'Montserrat';">Customer Follow-Up</span><span class="text-muted small">Feedback is encouraged and documented to support continuous improvement.</span></div>
-          </div>
-          </div>
-        </div>
+  <section class="section">
+    <div class="wrap faq">
+      <h2 class="h-lg reveal">Questions</h2>
+      <div class="faq__list reveal">
+        <details open><summary>Do you bring your own products and equipment?</summary><p>Yes. Our teams arrive with everything needed for the job.</p></details>
+        <details><summary>One-time or recurring?</summary><p>Both: one-time cleans (including post-construction and move-in / move-out) or a daily, weekly, bi-weekly or monthly schedule.</p></details>
+        <details><summary>Do you clean healthcare facilities?</summary><p>Yes: clinics, dental offices, laboratories, rehab centres and hospitals, using infection-prevention methods.</p></details>
+        <details><summary>Can you work outside business hours?</summary><p>Yes. We set the schedule with you, including evenings, nights and weekends, so your activity is not disrupted.</p></details>
       </div>
-    </section>
-
-    <section class="py-5" style="background: linear-gradient(rgba(26,43,72,0.92), rgba(11,18,38,0.96)), url('../assets/img/cleaning/cleaning-hospital-facility.jpg') center/cover fixed;">
-      <div class="container" data-aos="fade-up">
-        <div class="section-title text-center mb-5">
-          <span style="color: var(--brand-gold-light); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Why Choose This Division</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px; color:#fff;">Built for Reliability</h2>
-        </div>
-        <div class="row g-3">
-          <div class="col-6 col-md-3" data-aos="zoom-in">
-            <div class="glass-bento-card p-3 h-100 text-center">
-              <i class="bi bi-clipboard2-check fs-3 mb-2 d-block" style="color:var(--brand-gold);"></i>
-              <span class="text-white small">Standardized operating procedures</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-3" data-aos="zoom-in">
-            <div class="glass-bento-card p-3 h-100 text-center">
-              <i class="bi bi-shield-check fs-3 mb-2 d-block" style="color:var(--brand-gold);"></i>
-              <span class="text-white small">Health &amp; Safety integrated into every task</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-3" data-aos="zoom-in">
-            <div class="glass-bento-card p-3 h-100 text-center">
-              <i class="bi bi-arrow-repeat fs-3 mb-2 d-block" style="color:var(--brand-gold);"></i>
-              <span class="text-white small">Continuous employee training</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-3" data-aos="zoom-in">
-            <div class="glass-bento-card p-3 h-100 text-center">
-              <i class="bi bi-chat-dots fs-3 mb-2 d-block" style="color:var(--brand-gold);"></i>
-              <span class="text-white small">Transparent communication</span>
-            </div>
-          </div>
-        </div>
+    </div>
+  </section>
+  <section class="section cta">
+    <div class="wrap cta__in reveal">
+      <div>
+        <h2 class="h-lg">Tell us what you need.</h2>
+        <p>We get back to you to confirm the details before anything is booked.</p>
       </div>
-    </section>
-
-    <section class="py-5 light-background">
-      <div class="container">
-        <div class="section-title text-center mb-5" data-aos="fade-up">
-          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Common Questions</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">FAQ &mdash; Professional Cleaning</h2>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="faq-item open">
-              <div class="faq-q">Do you bring your own cleaning supplies and equipment? <i class="bi bi-chevron-down"></i></div>
-              <div class="faq-a">Yes — our teams arrive fully equipped with the products and equipment needed for your scheduled clean.</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">Can I get a one-time clean, or only recurring service? <i class="bi bi-chevron-down"></i></div>
-              <div class="faq-a">Both. We offer one-time cleans (including post-construction and move-in/move-out) as well as recurring schedules — daily, weekly, bi-weekly, or monthly.</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">Do you clean occupied construction sites or only finished builds? <i class="bi bi-chevron-down"></i></div>
-              <div class="faq-a">Our post-construction cleaning is for the final detail clean before occupancy — dust and debris removal, surface and window cleaning, and floor prep once major construction work is complete.</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">Do you clean hospitals and other healthcare facilities? <i class="bi bi-chevron-down"></i></div>
-              <div class="faq-a">Yes — our Hospitals category covers medical clinics, dental clinics, laboratories, rehabilitation centres and hospital facilities, with cleaning adapted for infection prevention.</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">Is my facility's cleaning schedule customizable around business hours? <i class="bi bi-chevron-down"></i></div>
-              <div class="faq-a">Yes — daytime, evening, overnight, or weekend service is developed jointly with you to minimize disruption to your operations.</div>
-            </div>
-          </div>
-        </div>
+      <div class="cta__actions">
+        <a href="../booking.html" class="btn btn--light">Book a service</a>
+        <a href="../contact.html" class="btn btn--line-light">Contact us</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="py-5 bg-white">
-      <div class="container text-center" data-aos="fade-up">
-        <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Who We Serve</span>
-        <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px; margin-bottom:20px;">Client Categories</h2>
-        
-        <div class="row g-4 mb-4">
-          <div class="col-md-4" data-aos="fade-up">
-            <div class="client-type-card">
-              <div class="ct-icon" style="background:rgba(197,160,72,0.12); color:var(--brand-gold);"><i class="bi bi-house-heart"></i></div>
-              <h4>Homes &amp; Residential Buildings</h4>
-              <p class="text-muted small mb-2">Homeowners and residents who want a spotless, healthy living space.</p>
-              <ul><li>Houses &amp; townhomes</li><li>Apartments &amp; condominiums</li><li>Rental &amp; move-in/move-out cleans</li><li>One-time or recurring schedules</li></ul>
-            </div>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <div class="client-type-card">
-              <div class="ct-icon" style="background:rgba(26,43,72,0.1); color:var(--brand-navy);"><i class="bi bi-bag-check"></i></div>
-              <h4>Malls, Schools &amp; Hospitals</h4>
-              <p class="text-muted small mb-2">Organizations and institutions that need reliable, scheduled cleaning.</p>
-              <ul><li>Shopping malls &amp; retail centres</li><li>Schools, colleges &amp; universities</li><li>Hospitals &amp; medical clinics</li><li>Offices &amp; government facilities</li></ul>
-            </div>
-          </div>
-          <div class="col-md-4" data-aos="fade-up">
-            <div class="client-type-card">
-              <div class="ct-icon" style="background:rgba(26,43,72,0.1); color:var(--brand-navy);"><i class="bi bi-building-add"></i></div>
-              <h4>Post-Construction Sites</h4>
-              <p class="text-muted small mb-2">Post-construction cleanup before a new build is ready for occupancy.</p>
-              <ul><li>Dust &amp; debris removal</li><li>Surface, window &amp; floor prep</li><li>Final detail clean before handover</li><li>Residential &amp; commercial developments</li></ul>
-            </div>
-          </div>
-        </div>
-        
-        <a href="../booking.html?service=cleaning" class="btn btn-lg" style="background:var(--brand-gold); color:#fff; border-radius:var(--radius-sm); padding:12px 32px; font-weight:600;">Book Professional Cleaning</a>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="../" class="brand"><img src="../assets/img/icons/icon-96.png" alt="" width="40" height="40"><span>MAHE'S SERVICES</span></a>
+        <p>Professional cleaning, medical courier and non-emergency medical transport in Metro Vancouver and the Fraser Valley.</p>
       </div>
-    </section>
-    
-    <section class="section py-5 bg-white" id="service-areas">
-      <div class="container">
-        <div class="section-title text-center mb-5" data-aos="fade-up">
-          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Where We Operate</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">Proudly Serving Metro Vancouver &amp; the Fraser Valley</h2>
-          <p class="text-muted mt-2 mb-0">MAHE'S SERVICES currently operates across the following 9 municipalities in British Columbia:</p>
-        </div>
-        <div class="row g-3 justify-content-center">
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Vancouver</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Surrey</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Delta</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Burnaby</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Coquitlam</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="250">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Port Coquitlam</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Port Moody</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="350">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Maple Ridge</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
-            <div class="area-card">
-              <i class="bi bi-geo-alt-fill"></i>
-              <span>Langley</span>
-            </div>
-          </div>
-        </div>
-        <p class="text-muted small text-center mt-4 mb-0">Don't see your area listed? <a href="../contact.html" style="color:var(--brand-gold); font-weight:600;">Contact us</a> — we may still be able to help.</p>
-      </div>
-    </section>
-
-    <section class="py-5 light-background">
-      <div class="container">
-        <div class="section-title text-center mb-4" data-aos="fade-up">
-          <span style="color: var(--brand-gold); text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:700;">Keep Exploring</span>
-          <h2 style="font-family:'Montserrat'; font-weight:700; margin-top:5px;">Our Other Services</h2>
-        </div>
-        <div class="row g-3 justify-content-center">
-          <div class="col-md-6" data-aos="fade-up">
-            <a href="logistics.html" class="text-decoration-none d-flex align-items-center gap-3 p-3 rounded border h-100" style="background:#fff; transition:var(--transition);">
-              <div class="div-icon" style="background:rgba(26,43,72,0.08); color:var(--brand-navy); width:48px; height:48px; font-size:20px; flex-shrink:0;"><i class="bi bi-truck"></i></div>
-              <div>
-                <span class="fw-bold d-block" style="font-family:'Montserrat'; font-size:15px; color:var(--heading-color);">Logistics (Medical Courier &amp; NEMT)</span>
-                <span class="small" style="color:var(--brand-gold);">Explore this service <i class="bi bi-arrow-right"></i></span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-<!-- ============================================================
-     MAHE'S SERVICES — SHARED FOOTER
-     Source of truth; duplicated per page until PHP migration.
-     Contact details below are PLACEHOLDERS — the corporate profile
-     PDF does not supply a phone number, email, or street address
-     (only "British Columbia, Canada"). Replace before launch.
-     data-i18n="key" attributes are picked up by assets/js/i18n.js.
-============================================================= -->
-<footer id="footer" class="footer dark-background">
-
-  <div class="container footer-top">
-    <div class="row gy-4 justify-content-between">
-
-      <div class="col-lg-4 col-md-6 footer-about">
-        <a href="../index.html" class="logo d-flex align-items-center" style="text-decoration: none;">
-          <img loading="lazy" decoding="async" src="../assets/img/logo-mahe.jpeg" alt="MAHE'S SERVICES" class="footer-brand-logo">
-          <span class="sitename">MAHE'S <span>SERVICES</span></span>
-        </a>
-        <p class="mt-3 mb-0" style="color:#B9C6D2; font-size:14px; line-height:1.7; max-width:320px;" data-i18n="footer.about">
-          A British Columbia multi-service company providing professional cleaning, medical courier,
-          and non-emergency medical transportation to businesses, healthcare organizations,
-          and public institutions.
-        </p>
-        <div class="footer-contact pt-3">
-          <p class="mb-2"><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong data-i18n="footer.region_label">Region:</strong> <span data-i18n="footer.region_value">Metro Vancouver &amp; Fraser Valley, BC</span></p>
-          <p class="mb-2"><i class="bi bi-telephone-fill text-gold me-2"></i><strong data-i18n="footer.phone_label">Phone:</strong> <span>+1 (506) 269-8433</span></p>
-          <p class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><strong data-i18n="footer.email_label">Email:</strong> <span>mahesservices@gmail.com</span></p>
-          <p class="mb-3"><i class="bi bi-patch-check-fill text-gold me-2"></i><strong data-i18n="footer.reg_label">Business Registration:</strong> FM1071979 &middot; <span data-i18n="footer.certs">TDG &amp; WHMIS Certified</span></p>
-        </div>
-      </div>
-
-      <div class="col-lg-2 col-md-6 footer-links">
-        <h4 data-i18n="footer.company">Company</h4>
+      <div class="footer__col">
+        <h4>Services</h4>
         <ul>
-          <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="../about.html" data-i18n="nav.about">About Us</a></li>
-          <li><a href="../reviews.html" data-i18n="nav.reviews">Reviews</a></li>
-          <li><a href="../careers.html" data-i18n="nav.careers">Careers</a></li>
-        <li><a href="../contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="../services/professional-cleaning.html">Professional cleaning</a></li>
+          <li><a href="../services/logistics.html#courier">Medical courier</a></li>
+          <li><a href="../services/logistics.html#nemt">Non-emergency transport</a></li>
+          <li><a href="../booking.html">Book a service</a></li>
         </ul>
       </div>
-
-      <div class="col-lg-3 col-md-6 footer-links">
-        <h4 data-i18n="footer.divisions">Our Services</h4>
+      <div class="footer__col">
+        <h4>Company</h4>
         <ul>
-          <li><a href="../services/professional-cleaning.html" data-i18n="nav.cleaning">Professional Cleaning</a></li>
-          <li><a href="../services/logistics.html#medical-courier" data-i18n="footer.medical_courier">Medical Courier</a></li>
-          <li><a href="../services/logistics.html#nemt" data-i18n="footer.nemt">Non-Emergency Transport (NEMT)</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../reviews.html">Reviews</a></li>
+          <li><a href="../careers.html">Careers</a></li>
+          <li><a href="../contact.html">Contact</a></li>
         </ul>
       </div>
-
-      <div class="col-lg-3 col-md-6 footer-links footer-cta-block">
-        <h4 data-i18n="footer.need_service">Need a Service?</h4>
-        <p class="cta-desc" data-i18n="footer.need_service_desc">Tell us what you need and we'll route your request to the right team.</p>
-        <a href="../booking.html" class="footer-btn-cta mt-1" data-i18n="nav.book">Book a Service</a>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15062698433">+1 (506) 269-8433</a></li>
+          <li><a href="mailto:mahesservices@gmail.com">mahesservices@gmail.com</a></li>
+          <li>BC registration FM1071979</li>
+          <li>TDG &amp; WHMIS certified</li>
+        </ul>
       </div>
-
+    </div>
+    <p class="footer__areas"><strong>Areas we serve</strong>Vancouver · Surrey · Delta · Burnaby · Coquitlam · Port Coquitlam · Port Moody · Maple Ridge · Langley</p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> MAHE'S SERVICES</span>
+      <nav aria-label="Legal">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../cookies.html">Cookies</a>
+        <a href="../terms.html">Terms</a>
+        <a href="/admin/" rel="nofollow" data-i18n="footer.staff_login">Staff login</a>
+      </nav>
     </div>
   </div>
-
-  <div class="container footer-areas-row">
-    <h4 data-i18n="footer.areas">Areas We Serve</h4>
-    <div class="footer-areas-list"><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Vancouver</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Surrey</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Delta</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Burnaby</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Coquitlam</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Port Moody</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Maple Ridge</span><span class="footer-area-pill"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i> Langley</span></div>
-  </div>
-
-  <div class="container copyright text-center mt-4">
-    <p>© Copyright <strong class="px-1 sitename">MAHE'S SERVICES</strong> <span data-i18n="footer.rights">All Rights Reserved</span></p>
-    <p class="footer-legal" style="font-size:13px;margin:6px 0 0;"><a href="../privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &middot; <a href="../cookies.html" style="color:inherit;text-decoration:underline;">Cookie Notice</a> &middot; <a href="../terms.html" style="color:inherit;text-decoration:underline;">Terms &amp; Conditions</a> &middot; <a href="/admin/" rel="nofollow" style="color:inherit;text-decoration:underline;white-space:nowrap;"><i class="bi bi-lock-fill" aria-hidden="true"></i> <span data-i18n="footer.staff_login">Staff Login</span></a></p>
-    <div class="credits" data-i18n="footer.credits">
-      Professional Cleaning &middot; Medical Courier &middot; Non-Emergency Transport (NEMT)
-    </div>
-  </div>
-
 </footer>
 
-
-  <!-- Mobile-only sticky call/book bar — kept out of the tab order on
-       desktop (d-md-none) since the header's "Book Service" button and
-       phone link already cover larger screens. -->
-  <div class="mobile-sticky-bar d-md-none" role="navigation" aria-label="Quick actions">
-    <a href="tel:+15062698433"><i class="bi bi-telephone-fill" aria-hidden="true"></i> <span data-i18n="nav.call">Call</span></a>
-    <a href="../careers.html"><i class="bi bi-briefcase" aria-hidden="true"></i> <span data-i18n="nav.join_team">Join the Team</span></a>
-    <a href="../booking.html" class="msb-cta"><i class="bi bi-calendar-check" aria-hidden="true"></i> <span data-i18n="nav.book">Book Service</span></a>
-  </div>
-
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Scroll back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
-  <div id="preloader"></div>
-
-  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/vendor/php-email-form/validate.js"></script>
-  <script src="../assets/vendor/aos/aos.js"></script>
-  <script src="../assets/js/i18n.js"></script>
-  <script src="../assets/js/main.js"></script>
-
+<script src="../assets/js/i18n.js?v=mxx6dkk4"></script>
+<script src="../assets/js/site.js?v=mxx6dkk4"></script>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

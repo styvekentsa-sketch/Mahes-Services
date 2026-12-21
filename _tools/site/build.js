@@ -9,17 +9,34 @@ const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const T = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 
+const FORM = ['assets/vendor/php-email-form/validate.js'];
 const PAGES = [
   { file: 'index.html', body: 'index', active: 'home' },
+  { file: 'about.html', body: 'about', active: 'about' },
+  { file: 'services/index.html', body: 'services-index', active: 'services' },
+  { file: 'services/professional-cleaning.html', body: 'cleaning', active: 'services' },
+  { file: 'services/logistics.html', body: 'logistics', active: 'services' },
+  { file: 'reviews.html', body: 'reviews', active: 'reviews', js: FORM },
+  { file: 'careers.html', body: 'careers', active: 'careers', js: FORM },
+  { file: 'contact.html', body: 'contact', active: 'contact', js: FORM },
+  { file: 'booking.html', body: 'booking', js: FORM },
+  { file: 'booking-success.html', body: 'success' },
+  { file: 'privacy.html', body: 'privacy' },
+  { file: 'cookies.html', body: 'cookies' },
+  { file: 'terms.html', body: 'terms' },
+  { file: '404.html', body: '404', root: '/' },
+  { file: 'tracking-courier.php', body: 'tracking' },
 ];
+const only = process.argv.slice(2);
 
 const header = T('header.html');
 const footer = T('footer.html');
 const v = Date.now().toString(36);
 
 for (const p of PAGES) {
+  if (only.length && !only.includes(p.file)) continue;
   const file = path.join(ROOT_DIR, p.file);
-  const root = p.file.includes('/') ? '../' : '';
+  const root = p.root || (p.file.includes('/') ? '../' : '');
   const old = fs.readFileSync(file, 'utf8');
   let head = old.slice(0, old.indexOf('</head>'));
   // Old styles out, new ones in
@@ -37,10 +54,11 @@ for (const p of PAGES) {
     .replace('{{ACTIVE_ABOUT}}', act('about')).replace('{{ACTIVE_REVIEWS}}', act('reviews'))
     .replace('{{ACTIVE_CAREERS}}', act('careers')).replace('{{ACTIVE_CONTACT}}', act('contact'));
   const f = footer.replace(/\{\{ROOT\}\}/g, root || './');
-  let body = T(`pages/${p.body}.body.html`);
+  let body = T(`pages/${p.body}.body.html`).replace('{{CTA}}', T('cta.html')).replace(/\{\{ROOT\}\}/g, root || './');
   const scriptFile = path.join(__dirname, 'pages', `${p.body}.script.html`);
   const extra = fs.existsSync(scriptFile) ? fs.readFileSync(scriptFile, 'utf8') : '';
   const html = `${head}</head>\n<body>\n${h}\n${body}\n${f}\n`
+    + (p.js || []).map((j) => `<script src="${root}${j}"></script>\n`).join('')
     + `<script src="${root}assets/js/i18n.js?v=${v}"></script>\n<script src="${root}assets/js/site.js?v=${v}"></script>\n`
     + `<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>\n`
     + extra + '</body>\n</html>\n';
