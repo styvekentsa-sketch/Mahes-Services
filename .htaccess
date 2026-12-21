@@ -20,9 +20,13 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.) [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Optional: always use the www address. Remove the two leading # and put YOUR domain:
-# RewriteCond %{HTTP_HOST} ^yourdomain\.com$ [NC]
-# RewriteRule ^ https://www.yourdomain.com%{REQUEST_URI} [L,R=301]
+# One address for Google: mahesservices.com -> www.mahesservices.com (same as the canonical links and the sitemap)
+RewriteCond %{HTTP_HOST} ^mahesservices\.com$ [NC]
+RewriteRule ^ https://www.mahesservices.com%{REQUEST_URI} [L,R=301]
+
+# One address per page for Google: /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [L,R=301]
 
 # Short addresses for the staff area: /login, /dashboard, /staff -> /admin/
 RewriteRule ^(login|dashboard|staff)/?$ /admin/ [R=302,L,NC]
