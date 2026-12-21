@@ -106,6 +106,16 @@ final class User
         return $stmt->execute(['name' => $name, 'email' => $email, 'phone' => $phone ?: null, 'id' => $id]);
     }
 
+    /** True if $password is this (active) user's current password — used by "Change my password". */
+    public static function verifyPassword(int $id, string $password): bool
+    {
+        $stmt = Database::pdo()->prepare('SELECT password_hash, active FROM users WHERE id = :id LIMIT 1');
+        $stmt->execute(['id' => $id]);
+        $row = $stmt->fetch();
+
+        return $row && $row['active'] && password_verify($password, $row['password_hash']);
+    }
+
     /** Set a new password directly — used by the admin's "Reset Password" action instead of creating a new account. */
     public static function resetPassword(int $id, string $newPassword): bool
     {

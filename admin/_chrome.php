@@ -136,7 +136,8 @@ function mahe_admin_head(string $title, string $active, array $user): void
     display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
     color:rgba(255,255,255,.65); text-decoration:none;
   }
-  .sidebar-footer a.logout:hover{color:#fff;}
+  .sidebar-footer a.logout:hover,.sidebar-footer a.logout.current{color:#fff;}
+  .sidebar-footer a.logout.current i{color:var(--gold);}
 
   .sidebar-overlay{display:none; position:fixed; inset:0; background:rgba(11,18,38,.55); z-index:39;}
 
@@ -251,6 +252,7 @@ function mahe_admin_head(string $title, string $active, array $user): void
           <div class="role"><?= mahe_e(str_replace('_', ' ', $user['role'])) ?></div>
         </div>
       </div>
+      <a href="change-password.php" class="logout<?= $active === 'change_password' ? ' current' : '' ?>" style="margin-bottom:8px;"><i class="bi bi-key"></i> Change My Password</a>
       <a href="logout.php" class="logout"><i class="bi bi-box-arrow-right"></i> Log Out</a>
     </div>
   </div>

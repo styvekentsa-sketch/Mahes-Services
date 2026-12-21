@@ -172,6 +172,7 @@ $serviceIcons = ['cleaning' => 'bi-house-heart-fill', 'medical_courier' => 'bi-h
       <div class="brand"><img src="../assets/img/logo-mahe.jpeg" alt=""><div>MAHE'S SERVICES<small>Operator portal</small></div></div>
       <div class="hero-actions">
         <a class="msgs" href="messages.php"><i class="bi bi-chat-dots-fill"></i> Messages <span class="dot<?= $staffUnread > 0 ? ' show' : '' ?>" id="staffDot"><?= (int) $staffUnread ?></span></a>
+        <a class="logout" href="password.php" title="Change my password" aria-label="Change my password"><i class="bi bi-key"></i></a>
         <a class="logout" href="../admin/logout.php"><i class="bi bi-box-arrow-right"></i> Log out</a>
       </div>
     </div>
