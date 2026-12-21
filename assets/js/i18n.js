@@ -48,6 +48,7 @@
       "footer.areas": "Régions desservies",
       "footer.rights": "Tous droits réservés",
       "footer.credits": "Nettoyage professionnel · Coursier médical · Transport médical non urgent (TNU)",
+      "footer.staff_login": "Espace équipe",
 
       // ---- Home ----
       "home.hero_eyebrow": "Des solutions fiables. Un service professionnel.",

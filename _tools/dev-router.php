@@ -22,8 +22,15 @@ if (is_readable($local)) {
     }
 }
 
-// Mêmes interdictions que le .htaccess (dossiers internes, fichiers cachés).
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
+
+// Adresses courtes de l'espace équipe, comme dans le .htaccess.
+if (preg_match('#^/(login|dashboard|staff)/?$#i', $path)) {
+    header('Location: /admin/', true, 302);
+    return true;
+}
+
+// Mêmes interdictions que le .htaccess (dossiers internes, fichiers cachés).
 if (preg_match('#^/(classes|config|includes|database|docs|_tools|data)(/|$)#', $path)
     || preg_match('#(^|/)\.(?!well-known/)#', $path)
     || preg_match('#\.(sql|md|log|bak|ini|sh|py|example|lock)$#i', $path)) {

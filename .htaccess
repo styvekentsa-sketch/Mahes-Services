@@ -24,6 +24,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # RewriteCond %{HTTP_HOST} ^yourdomain\.com$ [NC]
 # RewriteRule ^ https://www.yourdomain.com%{REQUEST_URI} [L,R=301]
 
+# Short addresses for the staff area: /login, /dashboard, /staff -> /admin/
+RewriteRule ^(login|dashboard|staff)/?$ /admin/ [R=302,L,NC]
+
 # Internal folders (code, settings, database files, uploads)
 RewriteRule ^(classes|config|includes|database|docs|_tools|data)(/|$) - [F,L]
 # Hidden files (.env, .git, ...) except /.well-known/ (used for SSL certificates)
