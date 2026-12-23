@@ -1013,7 +1013,12 @@
   var STORAGE_KEY = "mahe_lang";
 
   function currentLang() {
-    return localStorage.getItem(STORAGE_KEY) || "en";
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "fr") return saved;
+    // First visit: follow the browser language, so French browsers land on our
+    // own French version instead of Chrome's machine translation.
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return /^fr\b/i.test(nav) ? "fr" : "en";
   }
 
   var autoOriginals = new WeakMap();

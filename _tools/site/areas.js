@@ -78,6 +78,7 @@ function head({ title, titleFr, desc, url, file, jsonld }) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">

@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <html lang="en">
 <head>
 <meta charset="utf-8">
+  <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Track Your Delivery — MAHE'S SERVICES</title>
 <meta name="description" content="Track your MAHE'S SERVICES Medical Courier delivery in real time.">
@@ -14,7 +15,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <meta name="theme-color" content="#14213A">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="assets/css/site.css?v=mxzxv4qi" rel="stylesheet">
+  <link href="assets/css/site.css?v=mxzxyz28" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -137,8 +138,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=mxzxv4qi"></script>
-<script src="assets/js/site.js?v=mxzxv4qi"></script>
+<script src="assets/js/i18n.js?v=mxzxyz28"></script>
+<script src="assets/js/site.js?v=mxzxyz28"></script>
 <script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
