@@ -134,7 +134,6 @@ function mahe_invoice_meta(array $inv, string $doc): array
         if (!empty($inv['payment_reference'])) {
             $rows[] = [mahe_inv_t($l, 'pay_ref'), (string) $inv['payment_reference']];
         }
-        $rows[] = [mahe_inv_t($l, 'for_invoice'), (string) $inv['number']];
     } else {
         $rows[] = [mahe_inv_t($l, 'number'), $inv['number'] ?: 'DRAFT'];
         $rows[] = [mahe_inv_t($l, 'date'), mahe_inv_date($inv['issue_date'], $l)];
@@ -162,6 +161,17 @@ function mahe_invoice_pay_lines(array $inv): array
    HTML (client page and admin preview). Styles: .idoc in assets/css/invoice.css
    ========================================================================== */
 
+/** Quantity and unit price only matter when a line is not a single unit. */
+function mahe_items_need_qty(array $items): bool
+{
+    foreach ($items as $it) {
+        if (abs((float) $it['quantity'] - 1) > 0.0001) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function mahe_invoice_html(array $inv, array $items, string $doc): string
 {
     $l = $inv['lang'];
@@ -184,7 +194,6 @@ function mahe_invoice_html(array $inv, array $items, string $doc): string
     </div>
     <div class="idoc__title">
       <h1><?= $e(mahe_inv_t($l, $doc)) ?></h1>
-      <p><?= $e($doc === 'receipt' ? $inv['receipt_number'] : ($inv['number'] ?: 'DRAFT')) ?></p>
       <?= $stamp ?>
     </div>
   </header>
@@ -204,12 +213,13 @@ function mahe_invoice_html(array $inv, array $items, string $doc): string
     </dl>
   </section>
 
+  <?php $showQty = mahe_items_need_qty($items); ?>
   <div class="idoc__table-wrap">
   <table class="idoc__table no-stack">
-    <thead><tr><th><?= $e(mahe_inv_t($l, 'description')) ?></th><th class="num"><?= $e(mahe_inv_t($l, 'qty')) ?></th><th class="num"><?= $e(mahe_inv_t($l, 'unit')) ?></th><th class="num"><?= $e(mahe_inv_t($l, 'amount')) ?></th></tr></thead>
+    <thead><tr><th><?= $e(mahe_inv_t($l, 'description')) ?></th><?php if ($showQty): ?><th class="num idoc__q"><?= $e(mahe_inv_t($l, 'qty')) ?></th><th class="num idoc__q"><?= $e(mahe_inv_t($l, 'unit')) ?></th><?php endif; ?><th class="num"><?= $e(mahe_inv_t($l, 'amount')) ?></th></tr></thead>
     <tbody>
     <?php foreach ($items as $it): ?>
-      <tr><td><?= $e($it['description']) ?><span class="idoc__sub"><?= $e(mahe_qty($it['quantity']) . ' × ' . mahe_money($it['unit_price'], $l)) ?></span></td><td class="num"><?= $e(mahe_qty($it['quantity'])) ?></td><td class="num"><?= $e(mahe_money($it['unit_price'], $l)) ?></td><td class="num"><?= $e(mahe_money($it['amount'], $l)) ?></td></tr>
+      <tr><td><?= $e($it['description']) ?><?php if ($showQty): ?><span class="idoc__sub"><?= $e(mahe_qty($it['quantity']) . ' × ' . mahe_money($it['unit_price'], $l)) ?></span></td><td class="num idoc__q"><?= $e(mahe_qty($it['quantity'])) ?></td><td class="num idoc__q"><?= $e(mahe_money($it['unit_price'], $l)) ?><?php endif; ?></td><td class="num"><?= $e(mahe_money($it['amount'], $l)) ?></td></tr>
     <?php endforeach; ?>
     </tbody>
   </table>
@@ -228,13 +238,12 @@ function mahe_invoice_html(array $inv, array $items, string $doc): string
       <p class="idoc__thanks"><?= $e(mahe_inv_t($l, $doc === 'receipt' ? 'thanks_receipt' : 'thanks_invoice')) ?></p>
     </div>
     <dl class="idoc__totals">
-      <div><dt><?= $e(mahe_inv_t($l, 'subtotal')) ?></dt><dd><?= $e(mahe_money($inv['subtotal'], $l)) ?></dd></div>
       <?php if ((float) $inv['tax_rate'] > 0): ?>
+        <div><dt><?= $e(mahe_inv_t($l, 'subtotal')) ?></dt><dd><?= $e(mahe_money($inv['subtotal'], $l)) ?></dd></div>
         <div><dt><?= $e($inv['tax_label'] . ' (' . mahe_qty($inv['tax_rate']) . ' %)') ?></dt><dd><?= $e(mahe_money($inv['tax_amount'], $l)) ?></dd></div>
       <?php endif; ?>
       <?php if ($doc === 'receipt'): ?>
         <div class="idoc__grand"><dt><?= $e(mahe_inv_t($l, 'amount_paid')) ?></dt><dd><?= $e(mahe_money($inv['total'], $l)) ?></dd></div>
-        <div><dt><?= $e(mahe_inv_t($l, 'balance')) ?></dt><dd><?= $e(mahe_money(0, $l)) ?></dd></div>
       <?php else: ?>
         <div class="idoc__grand"><dt><?= $e(mahe_inv_t($l, $status === 'paid' ? 'total' : 'amount_due')) ?></dt><dd><?= $e(mahe_money($inv['total'], $l)) ?></dd></div>
       <?php endif; ?>
@@ -279,9 +288,7 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
         }
         $pdf->textColor($M + 21, 21.5, $b['name'], 13, 'bold', 'left', $ink);
         $pdf->textColor($M + 21, 27, $b['tagline'], 8, 'regular', 'left', $muted);
-        $pdf->textColor($R, 23, mahe_inv_t($l, $doc), 20, 'bold', 'right', $ink);
-        $num = $doc === 'receipt' ? (string) $inv['receipt_number'] : ($inv['number'] ?: 'DRAFT');
-        $pdf->textColor($R, 29.5, $num, 9.5, 'regular', 'right', $gold);
+        $pdf->textColor($R, 26, mahe_inv_t($l, $doc), 20, 'bold', 'right', $ink);
         $pdf->lineColor($M, 37, $R, 37, 0.3, $line);
     };
     $drawHead();
@@ -322,18 +329,21 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
     $cQty = 132.0;
     $cUnit = 165.0;
     $cAmt = $R - 3;
-    $tableHead = static function (float $y) use ($pdf, $l, $M, $R, $ink, $cDesc, $cQty, $cUnit, $cAmt): float {
+    $showQty = mahe_items_need_qty($items);
+    $tableHead = static function (float $y) use ($pdf, $l, $M, $R, $ink, $cDesc, $cQty, $cUnit, $cAmt, $showQty): float {
         $pdf->rectColor($M, $y, $R - $M, 8, $ink);
         $white = [255, 255, 255];
         $pdf->textColor($cDesc, $y + 5.4, mahe_inv_t($l, 'description'), 8.5, 'bold', 'left', $white);
-        $pdf->textColor($cQty, $y + 5.4, mahe_inv_t($l, 'qty'), 8.5, 'bold', 'right', $white);
-        $pdf->textColor($cUnit, $y + 5.4, mahe_inv_t($l, 'unit'), 8.5, 'bold', 'right', $white);
+        if ($showQty) {
+            $pdf->textColor($cQty, $y + 5.4, mahe_inv_t($l, 'qty'), 8.5, 'bold', 'right', $white);
+            $pdf->textColor($cUnit, $y + 5.4, mahe_inv_t($l, 'unit'), 8.5, 'bold', 'right', $white);
+        }
         $pdf->textColor($cAmt, $y + 5.4, mahe_inv_t($l, 'amount'), 8.5, 'bold', 'right', $white);
         return $y + 8;
     };
     $y = $tableHead($y);
     foreach ($items as $it) {
-        $rows = $pdf->wrap((string) $it['description'], 9.5, false, 92);
+        $rows = $pdf->wrap((string) $it['description'], 9.5, false, $showQty ? 92 : 140);
         $h = count($rows) * 4.6 + 4.4;
         if ($y + $h > 236) {
             $pdf->addPage();
@@ -345,21 +355,23 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
             $pdf->textColor($cDesc, $ty, $t, 9.5, 'regular', 'left', $ink);
             $ty += 4.6;
         }
-        $pdf->textColor($cQty, $y + 5.6, mahe_qty($it['quantity']), 9.5, 'regular', 'right', $ink);
-        $pdf->textColor($cUnit, $y + 5.6, mahe_money($it['unit_price'], $l), 9.5, 'regular', 'right', $ink);
+        if ($showQty) {
+            $pdf->textColor($cQty, $y + 5.6, mahe_qty($it['quantity']), 9.5, 'regular', 'right', $ink);
+            $pdf->textColor($cUnit, $y + 5.6, mahe_money($it['unit_price'], $l), 9.5, 'regular', 'right', $ink);
+        }
         $pdf->textColor($cAmt, $y + 5.6, mahe_money($it['amount'], $l), 9.5, 'bold', 'right', $ink);
         $y += $h;
         $pdf->lineColor($M, $y, $R, $y, 0.25, $line);
     }
 
     // Totals
-    $totals = [[mahe_inv_t($l, 'subtotal'), mahe_money($inv['subtotal'], $l), false]];
+    $totals = [];
     if ((float) $inv['tax_rate'] > 0) {
+        $totals[] = [mahe_inv_t($l, 'subtotal'), mahe_money($inv['subtotal'], $l), false];
         $totals[] = [$inv['tax_label'] . ' (' . mahe_qty($inv['tax_rate']) . ' %)', mahe_money($inv['tax_amount'], $l), false];
     }
     if ($doc === 'receipt') {
         $totals[] = [mahe_inv_t($l, 'amount_paid'), mahe_money($inv['total'], $l), true];
-        $totals[] = [mahe_inv_t($l, 'balance'), mahe_money(0, $l), false];
     } else {
         $totals[] = [mahe_inv_t($l, $inv['status'] === 'paid' ? 'total' : 'amount_due'), mahe_money($inv['total'], $l), true];
     }
