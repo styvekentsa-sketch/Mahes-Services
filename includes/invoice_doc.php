@@ -161,6 +161,27 @@ function mahe_invoice_pay_lines(array $inv): array
    HTML (client page and admin preview). Styles: .idoc in assets/css/invoice.css
    ========================================================================== */
 
+/** Phone number as people write it: (604) 555-0100, +1 (604) 555-0100 or +237 677 794 269. */
+function mahe_phone_display(string $raw): string
+{
+    $raw = trim($raw);
+    $d = preg_replace('/\D+/', '', $raw);
+    if ($d === '' || strlen($d) < 7) {
+        return $raw;
+    }
+    if (strlen($d) === 10) {
+        return sprintf('(%s) %s-%s', substr($d, 0, 3), substr($d, 3, 3), substr($d, 6));
+    }
+    if (strlen($d) === 11 && $d[0] === '1') {
+        return sprintf('+1 (%s) %s-%s', substr($d, 1, 3), substr($d, 4, 3), substr($d, 7));
+    }
+    if (str_starts_with($raw, '+') || strlen($d) > 11) {
+        $cc = strlen($d) === 12 ? substr($d, 0, 3) : substr($d, 0, strlen($d) - 9);
+        return '+' . $cc . ' ' . trim(chunk_split(substr($d, strlen($cc)), 3, ' '));
+    }
+    return $raw;
+}
+
 /** Quantity and unit price only matter when a line is not a single unit. */
 function mahe_items_need_qty(array $items): bool
 {
@@ -202,7 +223,7 @@ function mahe_invoice_html(array $inv, array $items, string $doc): string
     <div>
       <h2><?= $e(mahe_inv_t($l, $doc === 'receipt' ? 'received_from' : 'bill_to')) ?></h2>
       <p class="idoc__client"><?= $e($inv['bill_name']) ?></p>
-      <?php foreach (array_filter([$inv['bill_address'], $inv['bill_email'], $inv['bill_phone']]) as $line): ?>
+      <?php foreach (array_filter([$inv['bill_address'], $inv['bill_email'], mahe_phone_display((string) $inv['bill_phone'])]) as $line): ?>
         <p><?= $e($line) ?></p>
       <?php endforeach; ?>
     </div>
@@ -228,8 +249,10 @@ function mahe_invoice_html(array $inv, array $items, string $doc): string
   <div class="idoc__bottom">
     <div class="idoc__notes">
       <?php if ($doc === 'invoice' && in_array($inv['status'], ['draft', 'open'], true)): ?>
-        <h2><?= $e(mahe_inv_t($l, 'how_to_pay')) ?></h2>
-        <ul><?php foreach (mahe_invoice_pay_lines($inv) as $p): ?><li><?= $e($p) ?></li><?php endforeach; ?></ul>
+        <div class="idoc__pay">
+          <h2><?= $e(mahe_inv_t($l, 'how_to_pay')) ?></h2>
+          <ul><?php foreach (mahe_invoice_pay_lines($inv) as $p): ?><li><?= $e($p) ?></li><?php endforeach; ?></ul>
+        </div>
       <?php endif; ?>
       <?php if (!empty($inv['notes']) && $doc === 'invoice'): ?>
         <h2><?= $e(mahe_inv_t($l, 'notes')) ?></h2>
@@ -282,7 +305,9 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
     $logo = MahePdf::jpegFile(__DIR__ . '/../assets/img/invoice-logo.jpg');
 
     // Header
-    $drawHead = static function () use ($pdf, $logo, $b, $l, $doc, $inv, $M, $R, $ink, $muted, $gold, $line): void {
+    $drawHead = static function () use ($pdf, $logo, $b, $l, $doc, $inv, $W, $M, $R, $ink, $muted, $gold, $line): void {
+        $pdf->rectColor(0, 0, $W * 0.72, 3, $ink);
+        $pdf->rectColor($W * 0.72, 0, $W * 0.28, 3, $gold);
         if ($logo) {
             $pdf->image($logo, $M, 15, 17, 15.2);
         }
@@ -310,7 +335,7 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
         $pdf->textColor($M, $y, $t, 11, 'bold', 'left', $ink);
         $y += 5.2;
     }
-    foreach (array_filter([$inv['bill_address'], $inv['bill_email'], $inv['bill_phone']]) as $info) {
+    foreach (array_filter([$inv['bill_address'], $inv['bill_email'], mahe_phone_display((string) $inv['bill_phone'])]) as $info) {
         foreach ($pdf->wrap((string) $info, 9, false, 88, 2) as $t) {
             $pdf->textColor($M, $y, $t, 9, 'regular', 'left', $muted);
             $y += 4.6;
@@ -375,7 +400,9 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
     } else {
         $totals[] = [mahe_inv_t($l, $inv['status'] === 'paid' ? 'total' : 'amount_due'), mahe_money($inv['total'], $l), true];
     }
-    $boxH = count($totals) * 7 + 5;
+    $minor = array_values(array_filter($totals, static fn ($t) => !$t[2]));
+    $grandRow = array_values(array_filter($totals, static fn ($t) => $t[2]))[0];
+    $boxH = ($minor ? count($minor) * 7 + 3 : 0) + 12;
     if ($y + 6 + $boxH > 250) {
         $pdf->addPage();
         $drawHead();
@@ -383,13 +410,20 @@ function mahe_invoice_pdf(array $inv, array $items, string $doc): string
     }
     $bx = 122.0;
     $by = $y + 6;
-    $pdf->rectColor($bx, $by, $R - $bx, $boxH, $paper);
-    $ty = $by + 7;
-    foreach ($totals as [$k, $v, $grand]) {
-        $pdf->textColor($bx + 4, $ty, $k, $grand ? 10 : 9, $grand ? 'bold' : 'regular', 'left', $grand ? $ink : $muted);
-        $pdf->textColor($R - 4, $ty, $v, $grand ? 12 : 9, 'bold', 'right', $ink);
-        $ty += 7;
+    $ty = $by;
+    if ($minor) {
+        $pdf->rectColor($bx, $by, $R - $bx, count($minor) * 7 + 3, $paper);
+        $ty = $by + 6;
+        foreach ($minor as [$k, $v]) {
+            $pdf->textColor($bx + 4, $ty, $k, 9, 'regular', 'left', $muted);
+            $pdf->textColor($R - 4, $ty, $v, 9, 'bold', 'right', $ink);
+            $ty += 7;
+        }
+        $ty = $by + count($minor) * 7 + 3;
     }
+    $pdf->rectColor($bx, $ty, $R - $bx, 12, $ink);
+    $pdf->textColor($bx + 4, $ty + 7.6, $grandRow[0], 10, 'bold', 'left', [255, 255, 255]);
+    $pdf->textColor($R - 4, $ty + 7.9, $grandRow[1], 13, 'bold', 'right', [255, 255, 255]);
 
     // Payment instructions / notes (left of the totals, then below)
     $ny = $by + 4;
