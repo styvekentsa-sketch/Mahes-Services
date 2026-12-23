@@ -12,4 +12,16 @@
   <url><loc>https://www.mahesservices.com/privacy.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.mahesservices.com/cookies.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.mahesservices.com/terms.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
+  <!-- areas -->
+  <url><loc>https://www.mahesservices.com/areas/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/vancouver.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/surrey.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/delta.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/burnaby.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/coquitlam.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/port-coquitlam.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/port-moody.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/maple-ridge.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.mahesservices.com/areas/langley.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <!-- /areas -->
 </urlset>

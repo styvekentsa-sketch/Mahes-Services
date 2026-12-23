@@ -232,6 +232,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer__col li + li { margin-top: 10px; }
 .footer__areas { padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 0.875rem; line-height: 1.8; }
 .footer__areas strong { color: #fff; font-weight: 600; margin-right: 8px; }
+.footer__areas a { color: inherit; }
+.footer__areas a:hover { color: #fff; text-decoration: underline; }
+.area-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.area-links a { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; color: var(--ink); background: #fff; transition: border-color .2s; }
+.area-links a:hover { border-color: var(--ink); }
+.lines li strong a { color: inherit; }
+.lines li strong a:hover { text-decoration: underline; }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 28px; font-size: 0.8125rem; }
 .footer__bottom nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 

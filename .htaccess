@@ -27,6 +27,8 @@ RewriteRule ^ https://www.mahesservices.com%{REQUEST_URI} [L,R=301]
 # One address per page for Google: /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [L,R=301]
+RewriteCond %{THE_REQUEST} \s/areas/index\.html[\s?] [NC]
+RewriteRule ^areas/index\.html$ /areas/ [L,R=301]
 
 # Short addresses for the staff area: /login, /dashboard, /staff -> /admin/
 RewriteRule ^(login|dashboard|staff)/?$ /admin/ [R=302,L,NC]

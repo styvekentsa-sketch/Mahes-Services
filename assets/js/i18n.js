@@ -735,7 +735,7 @@
   "Medical supplies loaded into a delivery van": "Fournitures médicales chargées dans une camionnette de livraison",
   "About us": "À propos de nous",
   "A local company built on careful work.": "Une entreprise locale fondée sur le travail soigné.",
-  "MAHE'S SERVICES cleans buildings and moves medical goods and patients across Metro Vancouver and the Fraser Valley, for families, businesses and healthcare teams.": "MAHE'S SERVICES nettoie des bâtiments et transporte des produits médicaux et des patients dans le Grand Vancouver et la vallée du Fraser, pour les familles, les entreprises et les équipes de santé.",
+  "MAHE'S SERVICES, also known as Mahes Services, cleans buildings and moves medical goods and patients across Metro Vancouver and the Fraser Valley, for families, businesses and healthcare teams.": "MAHE'S SERVICES, aussi appelée Mahes Services, nettoie des bâtiments et transporte des produits médicaux et des patients dans le Grand Vancouver et la vallée du Fraser, pour les familles, les entreprises et les équipes de santé.",
   "A word from our president": "Le mot du président",
   "We started this company to offer services people can rely on, every time: done properly, safely, and in line with Canadian rules.": "Nous avons créé cette entreprise pour offrir des services sur lesquels on peut compter à chaque fois : bien faits, en toute sécurité et conformes aux règles canadiennes.",
   "We train our teams, follow written procedures and keep our promises, because long-term trust matters more to us than size. Our commitments:": "Nous formons nos équipes, suivons des procédures écrites et tenons nos promesses, car la confiance à long terme compte plus pour nous que la taille. Nos engagements :",
@@ -1001,6 +1001,14 @@
     "/terms.html": "Conditions générales — MAHE'S SERVICES",
     "/tracking-courier.php": "Suivre votre livraison — MAHE'S SERVICES"
   };
+
+  // Pages with their own French (e.g. the city pages, assets/js/i18n-areas.js) add it here
+  if (window.MAHE_FR_EXTRA) {
+    Object.keys(window.MAHE_FR_EXTRA).forEach(function (k) { if (!AUTO_FR[k]) AUTO_FR[k] = window.MAHE_FR_EXTRA[k]; });
+  }
+  if (window.MAHE_FR_TITLES) {
+    AUTO_PAGE_TITLES = Object.assign({}, window.MAHE_FR_TITLES, AUTO_PAGE_TITLES);
+  }
 
   var STORAGE_KEY = "mahe_lang";
 

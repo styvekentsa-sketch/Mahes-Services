@@ -9,6 +9,8 @@
     var params = new URLSearchParams(window.location.search);
     if (params.get('service')) select.value = params.get('service');
     if (params.get('type') && typeSelect) typeSelect.value = params.get('type');
+    var areaSelect = document.getElementById('areaSelect');
+    if (params.get('area') && areaSelect && areaSelect.querySelector('option[value="' + params.get('area').replace(/[^a-z-]/g, '') + '"]')) areaSelect.value = params.get('area');
     sync();
     select.addEventListener('change', sync);
   })();

@@ -27,13 +27,13 @@ const PAGES = [
   { file: '404.html', body: '404', root: '/' },
   { file: 'tracking-courier.php', body: 'tracking' },
 ];
-const only = process.argv.slice(2);
-
 const header = T('header.html');
 const footer = T('footer.html');
 const v = Date.now().toString(36);
 
-for (const p of PAGES) {
+/** Builds the pages given (default: all of PAGES). A page may give its body as html instead of a file. */
+function build(pages, only = []) {
+for (const p of pages) {
   if (only.length && !only.includes(p.file)) continue;
   const file = path.join(ROOT_DIR, p.file);
   const root = p.root || (p.file.includes('/') ? '../' : '');
@@ -54,8 +54,8 @@ for (const p of PAGES) {
     .replace('{{ACTIVE_ABOUT}}', act('about')).replace('{{ACTIVE_REVIEWS}}', act('reviews'))
     .replace('{{ACTIVE_CAREERS}}', act('careers')).replace('{{ACTIVE_CONTACT}}', act('contact'));
   const f = footer.replace(/\{\{ROOT\}\}/g, root || './');
-  let body = T(`pages/${p.body}.body.html`).replace('{{CTA}}', T('cta.html')).replace(/\{\{ROOT\}\}/g, root || './');
-  const scriptFile = path.join(__dirname, 'pages', `${p.body}.script.html`);
+  let body = (p.html !== undefined ? p.html : T(`pages/${p.body}.body.html`)).replace('{{CTA}}', T('cta.html')).replace(/\{\{ROOT\}\}/g, root || './');
+  const scriptFile = path.join(__dirname, 'pages', `${p.body || '-'}.script.html`);
   const extra = fs.existsSync(scriptFile) ? fs.readFileSync(scriptFile, 'utf8') : '';
   const html = `${head}</head>\n<body>\n${h}\n${body}\n${f}\n`
     + (p.js || []).map((j) => `<script src="${root}${j}"></script>\n`).join('')
@@ -65,3 +65,7 @@ for (const p of PAGES) {
   fs.writeFileSync(file, html);
   console.log('built', p.file);
 }
+}
+
+module.exports = { build, PAGES, ROOT_DIR };
+if (require.main === module) build(PAGES, process.argv.slice(2));
